@@ -93,12 +93,14 @@ for (const [width, height] of [[1366, 768], [1440, 900], [1280, 720], [390, 844]
     const geometry = await page.evaluate(() => ({
       width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth,
       scrollHeight: document.documentElement.scrollHeight, height: innerHeight,
+      shell: document.querySelector('.app-shell').getBoundingClientRect().toJSON(),
       viewer: document.querySelector('.viewer-panel').getBoundingClientRect().toJSON(),
       controls: document.querySelector('.control-panel').getBoundingClientRect().toJSON(),
       detail: document.querySelector('.detail-panel').getBoundingClientRect().toJSON(),
     }));
     expect(geometry.scrollWidth).toBeLessThanOrEqual(width + 1);
-    if (width > 980) { expect(geometry.scrollHeight).toBeLessThanOrEqual(height + 1); expect(geometry.viewer.height).toBeGreaterThan(500); }
+    // The chamber workspace still fits one desktop screen; supplemental theory follows below it.
+    if (width > 980) { expect(geometry.shell.height).toBeLessThanOrEqual(height + 1); expect(geometry.viewer.height).toBeGreaterThan(500); }
     else { expect(geometry.detail.top).toBeGreaterThan(geometry.viewer.bottom - 1); expect(geometry.controls.top).toBeGreaterThan(geometry.detail.bottom - 1); }
     await page.screenshot({ path: path.join(screenshots, `webgl-${width}x${height}.png`), fullPage: width < 641 });
     expect(exceptions).toEqual([]);
