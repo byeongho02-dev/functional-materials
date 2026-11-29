@@ -87,4 +87,3 @@ test('each step supplies a causal statement, reading, scientific labels and a di
   assert.match(model.steps[5].caption, /상태밀도/);
   assert.ok(model.steps[5].theory.some(p => p.includes('3.52') && p.includes('보편')));
 });
-

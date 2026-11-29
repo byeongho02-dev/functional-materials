@@ -419,4 +419,3 @@
   if (!hasRAF) { $('#cp-play').disabled = true; $('#cp-lattice').disabled = true; }
   renderInfo(false); resize();
 })(globalThis);
-

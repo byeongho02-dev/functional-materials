@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 for(const [width,height]of [[1440,1000],[390,844]])test('platform audit causal regressions and readable theory at '+width,async({page})=>{
-  test.setTimeout(150000);await page.setViewportSize({width,height});await page.emulateMedia({reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  test.setTimeout(150000);await page.setViewportSize({width,height});await page.emulateMedia({reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text()))errors.push(m.text());});
   const input=async(id,value)=>page.locator('#'+id).evaluate((el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));},value);
   const fit=async()=>{expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);expect(await page.locator('button:visible').evaluateAll(es=>es.filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.textContent))).toEqual([]);};
   const shot=async(name,selector)=>page.locator(selector).screenshot({path:'preview/platform-audit/'+width+'/'+name+'.png'});
@@ -27,7 +27,7 @@ test('platform audit memory reuse after repeated lesson navigation',async({page}
     for(let cycle=0;cycle<3;cycle++){
       for(let chapter=0;chapter<8;chapter++){
         const beforeDraws=Number(await page.locator('#viewport').getAttribute('data-draws'));
-        await page.locator('[data-chapter="'+chapter+'"]').click();await page.locator('#viewport').scrollIntoViewIfNeeded();
+        await page.locator('#chapterNav [data-chapter="'+chapter+'"]').click();await page.locator('#viewport').scrollIntoViewIfNeeded();
         await expect.poll(()=>page.locator('#viewport').getAttribute('data-draws').then(Number)).toBeGreaterThan(beforeDraws);
         await expect(page.locator('#viewport')).toHaveAttribute('data-chapter',String(chapter));
         await expect.poll(()=>page.locator('#viewport').getAttribute('data-geometry-count').then(Number)).toBeGreaterThan(0);
