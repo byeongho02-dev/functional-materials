@@ -18,6 +18,7 @@ on:
       - 'tests/mof.test.cjs'
       - 'tests/cooper-pair.test.cjs'
       - 'tests/remaining-models.test.cjs'
+      - 'tests/platform-audit.test.cjs'
       - 'assets/ale-v092-chamber.png'
       - 'scripts/build-fab-static.mjs'
       - 'src/fab3d/**'
@@ -48,7 +49,7 @@ jobs:
       - run: node tests/sim-model.test.js
       - run: npm run test:fab
       - name: Check changed learning scenes first
-        run: npx playwright test --config playwright.pages.config.cjs tests/pages/remaining.spec.cjs
+        run: npx playwright test --config playwright.pages.config.cjs tests/pages/remaining.spec.cjs tests/pages/platform-audit.spec.cjs
       - name: Preserve focused browser report
         if: always()
         run: |
@@ -81,7 +82,13 @@ jobs:
           name: remaining-browser-report
           path: test-results/remaining-browser-results.json
           retention-days: 14
-      - run: npm run test:pages -- --grep-invert "remaining lessons review"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: platform-audit-evidence
+          path: preview/platform-audit/
+          retention-days: 14
+      - run: npm run test:pages -- --grep-invert "remaining lessons review|platform audit "
       - name: Verify committed Pages entry matches the sources
         run: git diff --exit-code -- ale-v092-fab.html
       - uses: actions/upload-artifact@v4
