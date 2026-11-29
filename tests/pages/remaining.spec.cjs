@@ -9,11 +9,14 @@ for(const [width,height]of [[1440,1000],[1280,900],[768,1024],[390,844],[360,800
       expect(await page.evaluate(()=>document.documentElement.scrollWidth),page.url()).toBeLessThanOrEqual(width);
       expect(await page.locator('button:visible').evaluateAll(es=>es.filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.textContent)),page.url()).toEqual([]);
     };
+    const labelFit=async()=>{await expect.poll(()=>page.locator('#objectLabels .object-label').evaluateAll(es=>{const boxes=es.map(e=>({...e.getBoundingClientRect().toJSON(),text:e.textContent})),bad=[];for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];if(a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)bad.push([a.text,b.text]);}return bad;})).toEqual([]);};
     await page.goto('/learning-hydrogen/index.html');await expect(page.locator('#viewport')).toHaveAttribute('data-renderer','webgl');
     for(let c=0;c<8;c++){
       await page.locator('[data-chapter="'+c+'"]').click();await fits();
-      if(c===0){for(const method of ['compressed','liquid','hydride']){await page.locator('[data-method="'+method+'"]').first().click();await expect(page.locator('#sceneModelName')).toContainText(method==='hydride'?'금속수소화물':method==='liquid'?'액체':'압축');if(capture)await page.locator('#hydrogenLab .lab-grid').screenshot({path:'preview/remaining-review/hydrogen/'+size+'/storage-'+method+'.png'});}}
-      if(c===7){await page.locator('#impurity').check();await page.locator('[data-step="3"]').click();await expect(page.locator('#viewport')).toHaveAttribute('data-inside-hydrogen','10');await expect(page.locator('#objectLabels')).toContainText('차단');}
+      await expect(page.locator('#sceneLegend')).toContainText(c===0?'용기':'M · 금속 원자');
+      if(c===0){for(const method of ['compressed','liquid','hydride']){await page.locator('[data-method="'+method+'"]').first().click();await expect(page.locator('#sceneModelName')).toContainText(method==='hydride'?'금속수소화물':method==='liquid'?'액체':'압축');await expect(page.locator('#sceneLegend')).toContainText(method==='hydride'?'M · 금속 원자':'용기');if(capture)await page.locator('#hydrogenLab .lab-grid').screenshot({path:'preview/remaining-review/hydrogen/'+size+'/storage-'+method+'.png'});}}
+      if(c===7){await page.locator('#impurity').check();await page.locator('[data-step="3"]').click();await expect(page.locator('#viewport')).toHaveAttribute('data-inside-hydrogen','10');await expect(page.locator('#objectLabels')).toContainText('차단');await labelFit();const before=await page.locator('#objectLabels').innerHTML();await page.locator('#viewport').focus();await page.keyboard.press('ArrowRight');await expect.poll(()=>page.locator('#objectLabels').innerHTML()).not.toBe(before);await labelFit();await page.keyboard.press('Home');}
+      await labelFit();
       if(capture)await page.locator('#hydrogenLab .lab-grid').screenshot({path:'preview/remaining-review/hydrogen/'+size+'/chapter-'+(c+1)+'.png'});
     }
     await page.goto('/learning-mof/index.html');await expect(page.locator('#viewport')).toHaveAttribute('data-renderer','webgl');

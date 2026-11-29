@@ -6,7 +6,7 @@
   const $=id=>root.querySelector('#'+id),viewport=$('viewport'),canvas=$('hydrogenCanvas'),fallback=$('fallbackScene');
   const media=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
   let state=M.defaults(),reduced=!!media?.matches,visible=true,raf=0,lastTime=0,lastDraw=0,dirty=true,forcePaint=false,renderer=null,scene=null,camera=null,model=null,drag=null,tween=null,plotKey='';
-  let yaw=-.5,pitch=.35,zoom=1,legendMethod='';
+  let yaw=-.5,pitch=.35,zoom=1,legendMode=null;
   const meshes=new Map(),materials=new Map(),labels=new Map(),shared={};
   const text=(id,value)=>{const el=$(id);if(el&&el.textContent!==String(value))el.textContent=String(value);};
   const announce=value=>text('labStatus',value);
@@ -45,7 +45,20 @@
     for(const {p}of sorted){if(p.kind==='sphere'){const q=projection(p.p);frag.append(svg('ellipse',{cx:q[0],cy:q[1],rx:p.r*factor*(p.scale?.[0]||1),ry:p.r*factor*(p.scale?.[1]||1),fill:p.hollow?'none':'url(#hydrogen-'+p.color.slice(1)+')',stroke:p.color,'stroke-width':p.hollow?1.2:.5,opacity:p.opacity}));}else if(p.kind==='bar'){const a=projection(p.a),b=projection(p.b);frag.append(svg('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:p.color,'stroke-width':Math.max(1,p.r*2*factor),'stroke-linecap':'round',opacity:p.opacity}));}else{const pts=[];for(let x=0;x<2;x++)for(let y=0;y<2;y++)for(let z=0;z<2;z++)pts.push(projection(p.p.map((v,i)=>v+([x,y,z][i]-.5)*p.size[i])));for(const ids of [[0,1,3,2],[4,5,7,6],[0,2,6,4],[1,3,7,5]])frag.append(svg('polygon',{points:ids.map(i=>pts[i].slice(0,2).join(',')).join(' '),fill:p.color,opacity:p.opacity,stroke:p.color}));}}
     fallback.replaceChildren(frag);
   }
-  function drawLabels(){const ids=new Set(model.labels.map(l=>l.id));for(const [id,el]of labels)if(!ids.has(id)){el.remove();labels.delete(id);}const w=viewport.clientWidth||640,h=viewport.clientHeight||430;for(const l of model.labels){let el=labels.get(l.id);if(!el){el=document.createElement('span');el.className='object-label';labels.set(l.id,el);$('objectLabels').append(el);}el.textContent=l.text;const p=projection(l.p),box=el.getBoundingClientRect(),half=Math.min(w/2-8,(box.width||Math.min(210,l.text.length*8))/2);el.style.left=M.clamp(p[0],half+7,w-half-7)+'px';el.style.top=M.clamp(p[1],20,h-20)+'px';}}
+  function drawLabels(){
+    const ids=new Set(model.labels.map(l=>l.id));
+    for(const [id,el]of labels)if(!ids.has(id)){el.remove();labels.delete(id);}
+    for(const l of model.labels){let el=labels.get(l.id);if(!el){el=document.createElement('span');el.className='object-label';labels.set(l.id,el);$('objectLabels').append(el);}el.textContent=l.text;}
+    const w=viewport.clientWidth||640,h=viewport.clientHeight||430,placed=[];
+    for(const l of model.labels){
+      const el=labels.get(l.id),box=el.getBoundingClientRect(),bw=box.width||Math.min(210,l.text.length*8),bh=box.height||24,p=projection(l.p);
+      const x=M.clamp(p[0],bw/2+7,w-bw/2-7),low=bh/2+8,high=h-bh/2-40,y=M.clamp(p[1],low,high);
+      const free=cy=>!placed.some(b=>Math.abs(x-b.x)<(bw+b.w)/2+6&&Math.abs(cy-b.y)<(bh+b.h)/2+6);
+      let at=y;
+      for(let shift=0;shift<=h;shift+=8){const choices=shift?[M.clamp(y+shift,low,high),M.clamp(y-shift,low,high)]:[y];const found=choices.find(free);if(found!==undefined){at=found;break;}}
+      placed.push({x,y:at,w:bw,h:bh});el.style.left=x+'px';el.style.top=at+'px';
+    }
+  }
   function currentStep(){if(state.response||state.coordinate!==null){const u=M.coordinate(state),release=state.response?state.response.end<state.response.start:M.drive(state).direction==='release';return release?4:Math.min(3,Math.floor(u));}return state.step;}
   function syncReadout(){
     const step=currentStep(),entry=M.steps[step],u=M.coordinate(state),hydride=state.method==='hydride';text('processTitle',hydride?entry.name:state.method==='liquid'?'액체 속에도 H₂ 분자가 있습니다':'H₂ 분자를 압력 용기에 담습니다');text('scenePosition',hydride?(step+1)+' / 5':'저장 상태 비교');
@@ -66,7 +79,7 @@
     if(model){
       text('sceneModelName',model.name);text('sceneModelScope',model.molecular?'저장 장치 개념도':'공통 격자 모식도');
       text('modelReadout',model.molecular?'용기 안 H₂ 6분자(총 H 원자 12개)를 표시했습니다. 금속 내부에 저장된 원자 H는 없으며, 그림의 분포는 실제 저장 밀도나 압력이 아닙니다.':'같은 H 원자 12개를 계속 추적합니다. 현재 금속 내부에 표시된 H는 '+model.stored+'개입니다. 실제 저장량을 뜻하지 않습니다.'+(state.chapter===7&&state.impurity?' 한 해리 자리를 막아 H₂ 한 쌍이 밖에서 기다리는 예입니다. 10/12를 실제 저장 용량이나 피독률로 환산하지 않습니다.':''));
-      if(legendMethod!==state.method){const entries=model.molecular?[['H₂ · 결합을 유지한 분자',M.colors.hydrogen],['흰 선 · H–H 결합',M.colors.bond],['용기·벽 · 장치의 개념',M.colors.guide]]:[['M · 금속 원자',M.colors.metal],['H · 수소 원자',M.colors.hydrogen],['흰 선 · H–H 결합',M.colors.bond],['초록 윤곽 · 간극',M.colors.site],['보라 · 수소화물 영역',M.colors.hydride],['주황 테 · 같은 한 쌍 추적',M.colors.heat]];const frag=document.createDocumentFragment();for(const [label,color]of entries){const li=document.createElement('li'),icon=document.createElement('i');icon.className='dot';icon.style.background=color;li.append(icon,document.createTextNode(label));frag.append(li);}$('sceneLegend').replaceChildren(frag);legendMethod=state.method;}
+      if(legendMode!==model.molecular){const entries=model.molecular?[['H₂ · 결합을 유지한 분자',M.colors.hydrogen],['흰 선 · H–H 결합',M.colors.bond],['용기·벽 · 장치의 개념',M.colors.guide]]:[['M · 금속 원자',M.colors.metal],['H · 수소 원자',M.colors.hydrogen],['흰 선 · H–H 결합',M.colors.bond],['초록 윤곽 · 간극',M.colors.site],['보라 · 수소화물 영역',M.colors.hydride],['주황 테 · 같은 한 쌍 추적',M.colors.heat]];const frag=document.createDocumentFragment();for(const [label,color]of entries){const li=document.createElement('li'),icon=document.createElement('i');icon.className='dot';icon.style.background=color;li.append(icon,document.createTextNode(label));frag.append(li);}$('sceneLegend').replaceChildren(frag);legendMode=model.molecular;}
       viewport.dataset.hydrogenCount=String(model.parts.filter(p=>p.element==='H').length);viewport.dataset.insideHydrogen=String(model.stored);viewport.dataset.coordinate=M.coordinate(state).toFixed(3);viewport.dataset.moleculeBonds=String(model.parts.filter(p=>p.bondType==='H-H').length);}
   }
   function drawPlot(){
