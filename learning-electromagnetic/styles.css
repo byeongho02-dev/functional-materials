@@ -298,3 +298,5 @@ body:has(> #materialsLab) { margin: 0; background: #080f1c; }
 #materialsLab button, #materialsLab select { min-height:44px; }
 #materialsLab .quiet-button, #materialsLab .text-button, #materialsLab .outline-button { font-size:14px; }
 @media(max-width:620px){ #materialsLab .observe { grid-template-columns:minmax(0,1fr); align-items:start; } #materialsLab .observe > button { justify-self:start; } }
+#materialsLab #superConditions table{font-size:14px}
+#materialsLab #superConditions th{font-size:13px}
