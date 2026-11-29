@@ -158,7 +158,7 @@
       $('sceneWhy').textContent='노란 윤곽은 마디와 링커 사이의 빈 공간을 가리킵니다. 분자가 이용하려면 입구를 통과하고 내부로 접근할 수 있어야 합니다.';
       $('sceneReason').textContent='기공은 원자를 뚫어 만든 구멍이 아니라 골격의 연결 방식이 남긴 공간입니다. 윤곽은 비교 기호이며 실제 기공 경계나 접근 가능한 부피의 계산값이 아닙니다.';
     }else{
-      const chapter=M.chapters[state.chapter];$('sceneTitle').textContent=chapter.scenes[state.step][0];$('sceneWhy').textContent=chapter.scenes[state.step][1];$('sceneReason').textContent=chapter.reasons[state.step];
+      const entry=M.reading(state);$('sceneTitle').textContent=entry.title;$('sceneWhy').textContent=entry.description;$('sceneReason').textContent=entry.reason;
     }
     $('molecularControls').hidden=state.chapter>=3||state.chapter===1;$('componentChoices').hidden=state.chapter===1;
     $('molecularOptions').hidden=state.chapter>=3;$('explodeModel').closest('label').hidden=state.chapter===1||state.chapter===2&&state.step<3;
@@ -239,8 +239,8 @@
     if(Math.abs(viewHeight-target)>1)viewport.style.height=target+'px';
   }
   function updateScene(announce=false){
-    const scenes=M.chapters[state.chapter].scenes,entry=scenes[state.step];
-    $('sceneCount').textContent=`장면 ${state.step+1} / ${scenes.length}`;$('sceneTitle').textContent=entry[0];$('sceneWhy').textContent=entry[1];$('sceneReason').textContent=M.chapters[state.chapter].reasons[state.step];
+    const scenes=M.chapters[state.chapter].scenes,r=M.reading(state),entry=[r.title,r.description];
+    $('sceneCount').textContent=`장면 ${state.step+1} / ${scenes.length}`;$('sceneTitle').textContent=entry[0];$('sceneWhy').textContent=entry[1];$('sceneReason').textContent=r.reason;
     $('previousScene').disabled=state.step===0;$('nextScene').disabled=state.step===scenes.length-1;
     $('playScene').textContent=state.playing?'일시정지':'과정 재생';$('playScene').setAttribute('aria-pressed',String(state.playing));
     const p=Math.round((state.step+state.phase)/scenes.length*100);$('sceneProgress').value=p;$('progressValue').textContent=p+'%';

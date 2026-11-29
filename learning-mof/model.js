@@ -173,6 +173,12 @@
     const note=!a.accessible?'분자가 입구보다 커 진입을 제한한 모형입니다.':count===0?'압력 0의 기준 모형: 기체를 표시하지 않습니다.':step===0?'같은 분자들이 입구를 지나 내부로 이동합니다.':step===1?'대표 12개 중 '+target+'개가 표면으로 이동합니다. 평형 목표값을 반올림한 표현입니다.':exchange?'표면의 한 분자가 떠난 자리를 내부의 다른 분자가 채웁니다. 평형에서도 교환은 이어집니다.':target===0?'대표 12개로 반올림하면 표면 분자가 0개입니다. 양의 작은 흡착량이 없다는 뜻은 아닙니다.':'대표 12개가 모두 표면에 그려집니다. 완전 포화를 뜻하지 않으며 이 경계에서는 교환 연출을 생략합니다.';
     return {positions,target,coverage:a.coverage,accessible:a.accessible,exchange:exchange&&step===2,readout:note+' 진행 막대는 실제 시간이나 흡착 속도가 아닙니다.'};
   }
+  function reading(s){
+    const chapter=chapters[s.chapter],step=clamp(s.step,0,chapter.scenes.length-1);
+    if(s.chapter!==5)return {title:chapter.scenes[step][0],description:chapter.scenes[step][1],reason:chapter.reasons[step]};
+    if(!s.interpenetrate)return {title:'IRMOF-16 · 하나의 독립 골격',description:'현재는 파랑·초록 연결망 하나를 보고 있습니다. 장면을 바꾸어도 두 번째 골격은 자동으로 켜지지 않습니다.',reason:'보라색 두 번째 골격을 켜면 같은 공간을 두 망이 나눠 쓰는 상호관입의 개념과 비교할 수 있습니다. 실제 접근 가능한 기공 부피는 계산하지 않습니다.'};
+    return {title:step===1?'두 번째 망의 위치를 비교':'IRMOF-15 · 두 독립 골격',description:'현재 파랑·초록 망과 보라색 망, 두 연결망을 함께 보고 있습니다. 두 망 사이의 새 배위 결합을 뜻하지 않습니다.',reason:step===1?'보라 망이 움직이는 것은 두 구조를 비교하는 전환입니다. 완성된 결정 안에 골격을 끼워 넣는 실제 공정이 아닙니다.':'두 망은 서로 직접 결합하지 않고 얽혀 있습니다. 남는 공간·입구·안정성 변화는 실제 구조와 조건을 함께 봐야 합니다.'};
+  }
   function scene(s,time=0){
     const parts=[],labels=[];const c=s.chapter,step=s.step;const motion=clamp(time,0,1);
     const ball=(id,p,r,color,opacity=1)=>parts.push({id,kind:'sphere',p,r,color,opacity});
@@ -218,11 +224,14 @@
       gases('gas',pose.positions,.075+.075*s.size);label('ads',[0,2.35,0],!pose.accessible?'입구보다 커서 진입 제한':s.pressure<=0?'상대 압력 0 · 모형 점유율 0':step===1?'내부 골격 표면에 물리흡착':step===2?'탈착과 재흡착 · 동적 교환':'입구 통과와 확산 · 개념 경로');
     }else if(c===8){
       name=applications[s.application].name+' · 구조–기능 모식도';drawNet('application',3.4,[0,0,0],2);wire('appPore',2.95);const points=[];
-      for(let i=0;i<14;i++){const z=(i/13-.5)*5.6,r=step===0?1.1:1.5;points.push([Math.sin(i*2.3)*r,Math.cos(i*2.3)*r,z+(step===0?(1-motion)*1.5:0)]);}gases('appGas',points);
+      for(let i=0;i<14;i++){const z=(i/13-.5)*5.6,r=step===0?1.1:1.5;points.push([Math.sin(i*2.3)*r,Math.cos(i*2.3)*r,z+(step===0?(1-motion)*1.5:0)]);}if(s.application===4)for(let i=0;i<points.length;i++){
+        const base=[Math.sin(i*2.3)*1.1,Math.cos(i*2.3)*1.1,(i/13-.5)*5.6];
+        points[i]=step===0?[base[0],base[1],base[2]+(1-motion)*1.5]:i===0?mix(base,[0,1.4,1.7],step===1?clamp(motion/.75,0,1):1):base;
+      }gases('appGas',points);
       if(s.application===1)for(let i=0;i<6;i++)ball('otherGas'+i,[2.4,Math.sin(i)*1.4,i*.35-.8],.14,colors.white);
       if(s.application===2)for(let i=0;i<6;i++)ball('affinity'+i,[Math.sin(i)*1.5,1.7,Math.cos(i)*1.5],.13,colors.purple);
       if(s.application===3){ball('activeSite',[0,1.7,1.7],.22,colors.purple);label('active',[0,2.4,1.7],'응용에 맞게 설계한 활성점');}
-      if(s.application===4){const response=step===0?0:step===1?motion:1;ball('sensorSite',[0,1.7,1.7],.22,colors.purple);bar('signalPath',[0,1.7,1.7],[2.35,2.1,1.7],colors.cyan,.025);box('sensorSignal',[2.35,2.1,1.7],[.4,.25+response*.7,.15],response?colors.cyan:colors.gray,.8);label('signal',[1.3,2.9,1.7],response?'흡착에 따른 응답 변화':'흡착 전 기준 응답');readout='분자와 감응 부위의 상호작용을 빛·전기 신호로 읽는 개념입니다. 막대 높이는 센서 감도나 실제 측정값이 아닙니다.';}
+      if(s.application===4){const response=step===0?0:step===1?clamp((motion-.75)/.25,0,1):1;ball('sensorSite',[0,1.7,1.7],.22,colors.purple);bar('signalPath',[0,1.7,1.7],[2.35,2.1,1.7],colors.cyan,.025);box('sensorSignal',[2.35,2.1,1.7],[.4,.25+response*.7,.15],response?colors.cyan:colors.gray,.8);label('signal',[1.3,2.9,1.7],response?'흡착에 따른 응답 변화':'흡착 전 기준 응답');readout='대표 분자 하나가 감응 부위에 접근해 머문 뒤 빛·전기 신호가 달라지는 개념입니다. 경로와 응답 속도는 실제 계산값이 아닙니다. 막대 높이는 센서 감도나 실제 측정값이 아닙니다.';}
       if(step===2)label('function',[0,-2.35,0],applications[s.application].metric);
     }else{
       // Chapter 1 and surface-area chapter share the explicit dense/open comparison.
@@ -236,6 +245,6 @@
     if(!labels.length){label('node',[-1.25,-1.9,0],'금속 마디');label('linker',[1,1.9,0],'유기 링커');}
     return {parts,labels,name,readout};
   }
-  const api={colors,families,chapters,applications,defaults,family,volume,adsorption,adsorptionPose,network,scene,clamp};
+  const api={colors,families,chapters,applications,defaults,family,volume,adsorption,adsorptionPose,network,reading,scene,clamp};
   if(typeof module==='object'&&module.exports)module.exports=api;else scope.MOFModel=api;
 })(typeof window==='object'?window:globalThis);
