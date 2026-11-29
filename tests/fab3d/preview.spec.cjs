@@ -63,6 +63,20 @@ test('all camera views, drag orbit, cutaway, transparency, separation and part v
   await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
   await page.mouse.down(); await page.mouse.move(rect.x + rect.width / 2 + 80, rect.y + rect.height / 2 + 30, { steps: 8 }); await page.mouse.up();
   expect(await page.evaluate(() => window.__fab.camera.position.toArray())).not.toEqual(before);
+  // Exercise the persisted lifecycle even on runners that disable the back/forward cache.
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  const heldDraws=await page.evaluate(() => window.__fab.drawCount);
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => window.__fab.drawCount)).toBe(heldDraws);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await expect.poll(() => page.evaluate(() => window.__fab.drawCount)).toBeGreaterThan(heldDraws);
+  await page.goto('about:blank'); await page.goBack();
+  await page.waitForFunction(() => window.__fab?.ready); await pause(page);
+  await page.locator('[data-view="front"]').click();
+  await page.waitForFunction(() => window.__fab.rig.transition === null);
+  const restored=await page.evaluate(() => window.__fab.drawCount);
+  await page.locator('#viewport').focus(); await page.keyboard.press('ArrowRight');
+  await expect.poll(() => page.evaluate(() => window.__fab.drawCount)).toBeGreaterThan(restored);
   expect(exceptions).toEqual([]);
 });
 
@@ -93,12 +107,14 @@ for (const [width, height] of [[1366, 768], [1440, 900], [1280, 720], [390, 844]
     const geometry = await page.evaluate(() => ({
       width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth,
       scrollHeight: document.documentElement.scrollHeight, height: innerHeight,
+      shell: document.querySelector('.app-shell').getBoundingClientRect().toJSON(),
       viewer: document.querySelector('.viewer-panel').getBoundingClientRect().toJSON(),
       controls: document.querySelector('.control-panel').getBoundingClientRect().toJSON(),
       detail: document.querySelector('.detail-panel').getBoundingClientRect().toJSON(),
     }));
     expect(geometry.scrollWidth).toBeLessThanOrEqual(width + 1);
-    if (width > 980) { expect(geometry.scrollHeight).toBeLessThanOrEqual(height + 1); expect(geometry.viewer.height).toBeGreaterThan(500); }
+    // The chamber workspace still fits one desktop screen; supplemental theory follows below it.
+    if (width > 980) { expect(geometry.shell.height).toBeLessThanOrEqual(height + 1); expect(geometry.viewer.height).toBeGreaterThan(500); }
     else { expect(geometry.detail.top).toBeGreaterThan(geometry.viewer.bottom - 1); expect(geometry.controls.top).toBeGreaterThan(geometry.detail.bottom - 1); }
     await page.screenshot({ path: path.join(screenshots, `webgl-${width}x${height}.png`), fullPage: width < 641 });
     expect(exceptions).toEqual([]);
@@ -136,7 +152,7 @@ test('WebGL context loss recovers into a usable software chamber', async ({ page
 test('records actual render performance at three desktop sizes and 0 / 240 / 800 particle budgets', async ({ page, browser }) => {
   test.setTimeout(120000);
   const { exceptions } = await open(page); await pause(page);
-  await page.evaluate(() => { window.__fab.clock.seekStage(0); window.__fab.clock.advanceTo(1.6); });
+  await page.evaluate(() => { window.__fab.clock.seekStage(0); window.__fab.clock.advanceTo(1.6); window.__fab.clock.playing=true; });
   const samples = [];
   for (const [width, height] of [[1366, 768], [1440, 900], [1280, 720]]) {
     await page.setViewportSize({ width, height });
@@ -144,7 +160,7 @@ test('records actual render performance at three desktop sizes and 0 / 240 / 800
       await page.locator('#particle-budget').fill(String(budget));
       const sample = await page.evaluate(async () => {
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        const started = performance.now();
+        const started = performance.now(), firstDraw=window.__fab.drawCount;
         const frames = 6;
         await new Promise(resolve => {
           let count = 0;
@@ -152,7 +168,8 @@ test('records actual render performance at three desktop sizes and 0 / 240 / 800
           requestAnimationFrame(next);
         });
         const elapsed = performance.now() - started;
-        return { fps: Number((frames * 1000 / elapsed).toFixed(2)), frameMs: Number((elapsed / frames).toFixed(2)),
+        const painted=window.__fab.drawCount-firstDraw;
+        return { fps: Number((painted * 1000 / elapsed).toFixed(2)), frameMs: painted?Number((elapsed / painted).toFixed(2)):null, painted,
           activeParticles: window.__fab.particles.length, drawCalls: window.__fab.renderer.info.render.calls,
           triangles: window.__fab.renderer.info.render.triangles };
       });
@@ -168,6 +185,6 @@ test('records actual render performance at three desktop sizes and 0 / 240 / 800
       devicePixelRatio, userAgent: navigator.userAgent, mode: window.__fab.mode };
   });
   writeFileSync(path.join(screenshots, 'performance.json'), JSON.stringify({ browser: browser.version(), hardware,
-    note: 'Observed local measurements, not a hardware FPS guarantee. Paused teaching events at t=1.6 s; six rendered intervals per sample.', samples }, null, 2) + '\n');
+    note: 'Observed local measurements, not a hardware FPS guarantee. Playing teaching events after t=1.6 s; actual renderer-call delta across six requestAnimationFrame intervals per sample.', samples }, null, 2) + '\n');
   expect(exceptions).toEqual([]);
 });

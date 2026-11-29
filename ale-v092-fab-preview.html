@@ -22,8 +22,8 @@
       <div class="panel-heading"><h2>공정 설정</h2><span class="section-number">01 / PROCESS</span></div>
       <div class="control-content">
         <div class="switch-row"><label for="plasma"><b>ICP source</b><small>플라즈마 생성</small></label><input id="plasma" type="checkbox" role="switch" checked></div>
-        <div class="switch-row"><label for="bias"><b>RF bias</b><small>방향성 이온 활성화</small></label><input id="bias" type="checkbox" role="switch" checked></div>
-        <p id="power-note" class="small-note">Source와 bias는 독립적으로 제어됩니다.</p>
+        <div class="switch-row"><label for="bias"><b>RF bias</b><small>이온 입사 에너지 조절</small></label><input id="bias" type="checkbox" role="switch" checked></div>
+        <p id="power-note" class="small-note">두 전원을 따로 조작해 역할을 비교합니다. 실제 플라즈마의 이온 플럭스와 에너지는 서로 영향을 줍니다.</p>
         <div class="range-heading"><label for="particle-budget">Particle budget</label><output id="budget-value" for="particle-budget">240</output></div>
         <input id="particle-budget" type="range" min="0" max="800" step="80" value="240">
         <div class="range-extents"><span>0</span><span>시각화 밀도 · 반응 수와 무관</span><span>800</span></div>
@@ -58,7 +58,7 @@
       <div class="sequence">
         <div class="sequence-title"><h3>ALE process sequence</h3><span>ONE CLOCK / SITE-LINKED EVENTS</span></div>
         <div id="stages" class="stages" aria-label="ALE stages"></div>
-        <div class="playback"><button id="play" class="play-button" aria-label="공정 일시정지"><span id="play-symbol">Ⅱ</span><span id="play-text">일시정지</span></button><button id="reset" class="reset-button" aria-label="공정 초기화">↺</button><div class="clock-readout"><b id="clock">00.00</b><span> / 12.00 s</span><small id="cycle">CYCLE 001</small></div><label class="speed-label" for="speed">속도 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+        <div class="playback"><button id="play" class="play-button" aria-label="공정 일시정지"><span id="play-symbol">Ⅱ</span><span id="play-text">일시정지</span></button><button id="reset" class="reset-button" aria-label="공정 초기화">↺</button><div class="clock-readout"><b id="clock">00.00</b><span> / 12.00 s · 학습 시간</span><small id="cycle">CYCLE 001</small></div><label class="speed-label" for="speed">속도 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
       </div>
     </section>
 
@@ -66,7 +66,7 @@
       <div class="panel-heading"><h2>구조와 표면</h2><span class="section-number">02 / INSPECT</span></div>
       <div class="detail-scroll">
         <section class="part-detail"><span class="eyebrow">SELECTED COMPONENT</span><h3 id="part-title">Removable liner</h3><span id="part-material" class="material-tag">Ceramic · replaceable shield</span><p id="part-description"></p></section>
-        <section class="surface-section"><div class="surface-title"><h3>Surface events</h3><span class="live-badge">LINKED</span></div><p class="surface-scale">원자 개념 확대 · 챔버와 다른 스케일</p><canvas id="surface" aria-label="동일한 공정 시계를 사용하는 16개 표면 site의 개념 확대. 클릭해 site를 선택하세요."></canvas><div class="site-select"><label for="site">Surface site</label><select id="site"></select></div><p id="site-key" class="site-key">C1 / S01</p><ol id="event-list" class="event-list"></ol></section>
+        <section class="surface-section"><div class="surface-title"><h3>Surface events</h3><span class="live-badge">LINKED</span></div><p class="surface-scale">챔버와 다른 스케일의 개념 확대 · 16개 대표 반응 자리 · 실제 원자 수/단층 식각량 아님</p><canvas id="surface" aria-label="동일한 공정 시계를 사용하는 16개 표면 site의 개념 확대. 클릭해 site를 선택하세요."></canvas><div class="site-select"><label for="site">Surface site</label><select id="site"></select></div><p id="site-key" class="site-key">C1 / S01</p><ol id="event-list" class="event-list"></ol></section>
         <div class="stage-description"><span id="stage-description-label">01 / CHLORINATION</span><p id="stage-description"></p></div>
       </div>
       <div class="detail-footer"><span class="status-dot"></span><span>Single process clock · shared event array</span></div>
@@ -75,6 +75,17 @@
 
   <footer class="app-footer"><p><b>모델 범위</b> 공간분포·반응 경로는 교육용 가정이며 검증된 plasma/transport solver가 아닙니다. 200 mm는 기준 웨이퍼 직경이며 내부 부품은 실측 치수가 아닙니다.</p><a href="./docs/fab3d/README.md">공개 문헌 · 모델 설명 ↗</a></footer>
 </div>
+<section class="learning-principles" aria-labelledby="ale-principles-title">
+<h2 id="ale-principles-title">왜 반응을 나누어 반복할까요?</h2>
+<p><strong>ALE(원자층 식각)</strong>는 표면을 바꾸는 반응과 그 층을 제거하는 반응을 분리하고, 각 반응이 스스로 포화되는 <strong>자기 제한성</strong>을 이용합니다. 퍼지는 남은 기상 반응종을 씻어 내 두 단계가 섞이지 않게 합니다.</p>
+<details id="ale-theory"><summary>Source·Bias, 자기 제한과 RIE의 차이</summary>
+<p><strong>Source power</strong>는 전자를 가열해 기체의 이온화·해리와 플라즈마 유지를 돕습니다. <strong>Bias power</strong>는 웨이퍼 부근의 시스(전위가 달라지는 경계층)를 통해 이온 입사 에너지를 조절하는 주된 역할을 합니다. 두 역할은 완전히 분리된 물리량이 아닙니다.</p>
+<p><strong>라디칼</strong>은 홀전자를 가진 종, <strong>이온</strong>은 전하를 띤 입자입니다. 여기서는 중성 Cl 계열 반응종과 Ar⁺의 역할을 비교합니다. Bias OFF에서도 실제 플라즈마–표면 시스에 의해 이온은 입사할 수 있습니다. 화면은 충분한 제거 활성화가 없는 상태를 이온 입사 사건 생략으로 단순화했습니다.</p>
+<p>① 표면 반응 자리를 채워 개질을 포화시킵니다. ② 잔류종을 퍼지합니다. ③ 적절한 이온 조건에서 개질된 층을 우선 제거합니다. ④ 생성물과 잔류종을 배출한 뒤 반복합니다. 모든 가스·표면 조합이 자기 제한성을 보장하는 것은 아닙니다.</p>
+<p>일반적인 <strong>연속 RIE(반응성 이온 식각)</strong>는 반응종 공급과 이온 충격이 함께 이어집니다. ALE는 이 작용을 분리하고 포화 조건을 이용한다는 차이가 있습니다. 실제로는 이온 에너지가 부족하면 제거가 제한되고, 지나치면 기판 스퍼터링 등이 더해질 수 있습니다. 이 화면은 그 <strong>ALE 에너지 window(작동 범위)</strong>를 계산하지 않습니다.</p>
+<p><strong>모형의 한계:</strong> 12초 주기와 소수점 사건 시각은 학습 진행을 위한 임의 시간입니다. 16개는 대표 표면 자리이며, 한 자리당 사건을 예약한 코드 자체가 실제 자기 제한 반응을 검증하지는 않습니다. 입자 수 슬라이더는 시각화 밀도입니다. 플라즈마 밀도·이온 eV·nm/cycle을 예측하지 않습니다.</p>
+<ul><li><a href="https://doi.org/10.1116/1.4913379" target="_blank" rel="noopener noreferrer">Kanarik 등 (2015) · Overview of atomic layer etching in the semiconductor industry</a></li><li><a href="https://doi.org/10.1002/0471724254" target="_blank" rel="noopener noreferrer">Lieberman·Lichtenberg (2005) · Principles of Plasma Discharges and Materials Processing</a></li></ul>
+</details></section>
 <script type="module" src="/src/fab3d/main.js"></script>
 </body>
 </html>
