@@ -63,6 +63,20 @@ test('all camera views, drag orbit, cutaway, transparency, separation and part v
   await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
   await page.mouse.down(); await page.mouse.move(rect.x + rect.width / 2 + 80, rect.y + rect.height / 2 + 30, { steps: 8 }); await page.mouse.up();
   expect(await page.evaluate(() => window.__fab.camera.position.toArray())).not.toEqual(before);
+  // Exercise the persisted lifecycle even on runners that disable the back/forward cache.
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  const heldDraws=await page.evaluate(() => window.__fab.drawCount);
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => window.__fab.drawCount)).toBe(heldDraws);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await expect.poll(() => page.evaluate(() => window.__fab.drawCount)).toBeGreaterThan(heldDraws);
+  await page.goto('about:blank'); await page.goBack();
+  await page.waitForFunction(() => window.__fab?.ready); await pause(page);
+  await page.locator('[data-view="front"]').click();
+  await page.waitForFunction(() => window.__fab.rig.transition === null);
+  const restored=await page.evaluate(() => window.__fab.drawCount);
+  await page.locator('#viewport').focus(); await page.keyboard.press('ArrowRight');
+  await expect.poll(() => page.evaluate(() => window.__fab.drawCount)).toBeGreaterThan(restored);
   expect(exceptions).toEqual([]);
 });
 

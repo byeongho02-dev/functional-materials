@@ -286,8 +286,18 @@ function frame(now) {
 window.__fab = { clock, chamber, camera, get rig() { return rig; }, get mode() { return mode; },
   get drawCount() { return totalDraws; }, get particles() { return liveParticles; }, get renderer() { return renderer; }, get selectedSite() { return selectedSite; }, ready: true };
 frameHandle = requestAnimationFrame(frame);
-window.addEventListener('pagehide', () => {
-  cancelAnimationFrame(frameHandle); controls.dispose(); renderer.dispose(); chamber.dispose();
+let cachedPage = false, disposedPage = false;
+window.addEventListener('pagehide', event => {
+  cancelAnimationFrame(frameHandle);
+  if (event.persisted) { cachedPage = true; return; }
+  if (disposedPage) return;
+  disposedPage = true;
+  controls.dispose(); renderer.dispose(); chamber.dispose();
   environment?.dispose(); particleGeometry.dispose(); particlesMesh.material.dispose(); spriteTexture.dispose();
   siteMarkers.geometry.dispose(); siteMarkers.material.dispose();
-}, { once: true });
+});
+window.addEventListener('pageshow', event => {
+  if (!event.persisted || !cachedPage || disposedPage) return;
+  cachedPage = false; last = performance.now(); dirty = true;
+  frameHandle = requestAnimationFrame(frame);
+});
