@@ -136,7 +136,7 @@ test('WebGL context loss recovers into a usable software chamber', async ({ page
 test('records actual render performance at three desktop sizes and 0 / 240 / 800 particle budgets', async ({ page, browser }) => {
   test.setTimeout(120000);
   const { exceptions } = await open(page); await pause(page);
-  await page.evaluate(() => { window.__fab.clock.seekStage(0); window.__fab.clock.advanceTo(1.6); });
+  await page.evaluate(() => { window.__fab.clock.seekStage(0); window.__fab.clock.advanceTo(1.6); window.__fab.clock.playing=true; });
   const samples = [];
   for (const [width, height] of [[1366, 768], [1440, 900], [1280, 720]]) {
     await page.setViewportSize({ width, height });
@@ -144,7 +144,7 @@ test('records actual render performance at three desktop sizes and 0 / 240 / 800
       await page.locator('#particle-budget').fill(String(budget));
       const sample = await page.evaluate(async () => {
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        const started = performance.now();
+        const started = performance.now(), firstDraw=window.__fab.drawCount;
         const frames = 6;
         await new Promise(resolve => {
           let count = 0;
@@ -152,7 +152,8 @@ test('records actual render performance at three desktop sizes and 0 / 240 / 800
           requestAnimationFrame(next);
         });
         const elapsed = performance.now() - started;
-        return { fps: Number((frames * 1000 / elapsed).toFixed(2)), frameMs: Number((elapsed / frames).toFixed(2)),
+        const painted=window.__fab.drawCount-firstDraw;
+        return { fps: Number((painted * 1000 / elapsed).toFixed(2)), frameMs: painted?Number((elapsed / painted).toFixed(2)):null, painted,
           activeParticles: window.__fab.particles.length, drawCalls: window.__fab.renderer.info.render.calls,
           triangles: window.__fab.renderer.info.render.triangles };
       });
@@ -168,6 +169,6 @@ test('records actual render performance at three desktop sizes and 0 / 240 / 800
       devicePixelRatio, userAgent: navigator.userAgent, mode: window.__fab.mode };
   });
   writeFileSync(path.join(screenshots, 'performance.json'), JSON.stringify({ browser: browser.version(), hardware,
-    note: 'Observed local measurements, not a hardware FPS guarantee. Paused teaching events at t=1.6 s; six rendered intervals per sample.', samples }, null, 2) + '\n');
+    note: 'Observed local measurements, not a hardware FPS guarantee. Playing teaching events after t=1.6 s; actual renderer-call delta across six requestAnimationFrame intervals per sample.', samples }, null, 2) + '\n');
   expect(exceptions).toEqual([]);
 });

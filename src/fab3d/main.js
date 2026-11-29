@@ -169,7 +169,7 @@ function updatePower() {
   clock.setPower({ plasmaOn: $('plasma').checked, biasOn: $('bias').checked });
   $('source-status').textContent = clock.plasmaOn ? 'ICP SOURCE ON' : 'ICP SOURCE OFF';
   $('source-dot').style.background = clock.plasmaOn ? '' : '#687986';
-  $('power-note').textContent = !clock.plasmaOn ? 'Source OFF · 새 입사와 표면 제거가 정지됩니다.' : !clock.biasOn ? 'Bias OFF · 흡착 유지, 방향성 활성화·제거 정지.' : 'Source와 bias는 독립적으로 제어됩니다.';
+  $('power-note').textContent = !clock.plasmaOn ? 'Source OFF · 새 입사와 표면 제거가 정지됩니다.' : !clock.biasOn ? 'Bias OFF · 모형의 제거 활성화는 정지합니다. 실제 이온 입사가 사라진다는 뜻은 아닙니다.' : 'Source는 반응종 공급, bias는 이온 입사 에너지의 역할을 비교합니다. 실제로는 서로 영향을 줍니다.';
   dirty = true;
 }
 $('plasma').addEventListener('change', updatePower);
@@ -192,7 +192,7 @@ SITES.forEach(site => { const option = document.createElement('option'); option.
 function selectSite(id) { selectedSite = id; $('site').value = id; dirty = true; }
 $('site').addEventListener('change', event => selectSite(event.target.value));
 const surfaceView = new SurfaceView($('surface'), selectSite);
-const eventLabels = { arrival: '입사', adsorption: '표면 흡착', activation: '활성화', removal: '제거', exhaust: '배기' };
+const eventLabels = { arrival: '입사', adsorption: '표면 흡착', 'ion-arrival': 'Ar⁺ 입사', activation: '활성화', removal: '제거', exhaust: '배기' };
 for (const [type, label] of Object.entries(eventLabels)) {
   const li = document.createElement('li'); li.dataset.event = type; li.innerHTML = `<span>${label}</span><small>대기</small>`; $('event-list').append(li);
 }
@@ -215,13 +215,18 @@ let last = performance.now();
 let lastSoftware = 0;
 let uiAt = 0;
 let fpsAt = last;
-let renderedFrames = 0;
+let renderedFrames = 0, totalDraws = 0;
 let liveParticles = [];
+let lastPaintState = '';
 let frameHandle;
 document.addEventListener('visibilitychange', () => { last = performance.now(); });
 function frame(now) {
+  const bounds=viewport.getBoundingClientRect();
+  if(document.hidden||bounds.bottom<=0||bounds.top>=innerHeight){last=now;frameHandle=requestAnimationFrame(frame);return;}
   const delta = Math.max(0, (now - last) / 1000); last = now;
   clock.tick(delta);
+  const paintState=[clock.cycle,clock.time,clock.plasmaOn,clock.biasOn,selectedSite].join(':');
+  if(!clock.playing&&paintState!==lastPaintState)dirty=true;
   if (rig.transition) { rig.update(delta); dirty = true; }
   controls.update();
   const exploded = chamber.state.exploded;
@@ -246,9 +251,9 @@ function frame(now) {
   }
   particleGeometry.setDrawRange(0, liveParticles.length);
   particleGeometry.attributes.position.needsUpdate = true; particleGeometry.attributes.color.needsUpdate = true;
-  if (mode === 'webgl' || dirty || (clock.playing && now - lastSoftware > 500)) {
+  if (dirty || (clock.playing && (mode === 'webgl' || now - lastSoftware > 500))) {
     if (mode === 'software') { renderer.render(scene, camera, liveParticles); lastSoftware = now; } else renderer.render(scene, camera);
-    renderedFrames++; dirty = false;
+    renderedFrames++; totalDraws++; lastPaintState=paintState; dirty = false;
   }
   const partWorld = chamber.anchor(selectedPart).project(camera);
   const label = $('part-label');
@@ -279,7 +284,7 @@ function frame(now) {
   frameHandle = requestAnimationFrame(frame);
 }
 window.__fab = { clock, chamber, camera, get rig() { return rig; }, get mode() { return mode; },
-  get particles() { return liveParticles; }, get renderer() { return renderer; }, get selectedSite() { return selectedSite; }, ready: true };
+  get drawCount() { return totalDraws; }, get particles() { return liveParticles; }, get renderer() { return renderer; }, get selectedSite() { return selectedSite; }, ready: true };
 frameHandle = requestAnimationFrame(frame);
 window.addEventListener('pagehide', () => {
   cancelAnimationFrame(frameHandle); controls.dispose(); renderer.dispose(); chamber.dispose();
