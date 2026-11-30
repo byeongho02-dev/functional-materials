@@ -12,9 +12,12 @@ export class CameraRig {
   setView(name, immediate = false) {
     const view = VIEWS[name];
     if (!view) throw new RangeError('Unknown camera view');
+    this.setPose(name, view.position, view.target, immediate);
+  }
+  setPose(name, position, target, immediate = false) {
     this.current = name;
     this.transition = { from: this.camera.position.clone(), fromTarget: this.target.clone(),
-      to: new Vector3(...view.position), toTarget: new Vector3(...view.target), progress: 0 };
+      to: new Vector3(...position), toTarget: new Vector3(...target), progress: 0 };
     if (immediate) this.update(1);
   }
   cancel() { this.transition = null; }

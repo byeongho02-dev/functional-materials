@@ -6,3 +6,76 @@
 @media(max-width:980px){.app-shell{height:auto;min-height:100dvh;padding:0 16px}.app-header{height:78px;gap:18px}.brand{padding-right:15px}.header-meta .preview-badge{display:none}.title-block h1{font-size:21px}.header-meta{gap:0}.workspace{grid-template-columns:210px minmax(0,1fr)}.viewer-panel{min-height:650px}.detail-panel{grid-column:1/-1}.detail-scroll{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:24px;overflow:visible}.surface-section{padding-top:0;border-top:0}.stage-description{margin:0;padding:0;border:0}.detail-footer{display:none}.control-content{max-height:610px}.app-footer{padding:12px 0;align-items:flex-start}.app-footer a{margin-top:3px}.viewer-toolbar h2{display:none}.sequence-title>span{font-size:6px}.camera-tabs button{padding:7px}.view-toggles{gap:3px}}
 @media(max-width:640px){.app-shell{padding:0 10px}.app-header{height:78px;gap:12px}.brand{padding-right:0;border:0}.brand svg{height:31px;width:31px}.brand>span{display:none}.eyebrow{font-size:7px}.title-block h1{font-size:18px;margin-top:5px}h1>span{display:block;font-size:9px;margin:4px 0 0;letter-spacing:.07em}.header-meta a{font-size:9px}.header-meta a>span{margin-left:3px}.workspace{display:flex;flex-direction:column;gap:12px;padding-top:12px}.viewer-panel{order:0;min-height:0}.control-panel{order:2}.detail-panel{order:1}.viewer-toolbar{height:47px;padding:0 12px}.viewer-toolbar .eyebrow{font-size:8px}.viewer-toolbar h2{display:inline;font-size:11px}.renderer-badge{font-size:7px}.camera-toolbar{height:auto;min-height:83px;flex-wrap:wrap;padding:5px 10px;gap:0}.camera-tabs{width:100%;justify-content:space-between}.camera-tabs button{min-height:40px;padding:8px;font-size:10px}.view-toggles{justify-content:flex-end;width:100%;gap:15px;height:31px;font-size:10px}.viewport{height:350px;min-height:350px;flex:auto}.scene-topline{left:12px;right:12px;top:13px;font-size:7px}.scene-caption{left:13px;bottom:47px}.scene-caption b{font-size:8px}.scene-caption small{font-size:8px}.performance{right:12px;bottom:47px;font-size:7px}.performance b{font-size:10px}.scene-legend{left:13px;gap:16px;bottom:17px}.scene-legend span{font-size:8px}.viewer-hint{padding:0 11px;font-size:7px}.viewer-hint i{margin:0 2px}.viewer-hint>span:last-child{font-size:6px}.sequence{padding:13px 10px}.sequence-title{margin-bottom:10px}.sequence-title h3{font-size:10px}.sequence-title>span{font-size:6px}.stages{gap:5px}.stage-button{min-height:75px;padding:8px 5px 10px}.stage-button b{font-size:10px;letter-spacing:-.03em}.stage-button small{font-size:7px}.stage-button .stage-number{font-size:8px}.playback{gap:6px;padding-top:12px}.play-button{min-height:40px;min-width:86px;padding:8px 10px}.reset-button{min-height:40px}.clock-readout{margin-left:3px}.clock-readout b{font-size:12px}.clock-readout>span{font-size:8px}.clock-readout small{display:none}.speed-label{font-size:8px}.speed-label select{min-height:37px;font-size:10px;margin-left:2px;padding:5px}.panel-heading{height:48px}.detail-scroll{display:block;padding:17px}.part-detail p{margin-bottom:17px}.surface-section{border-top:1px solid var(--border);padding-top:18px}#surface{height:155px}.site-select select{min-height:36px;font-size:11px;min-width:85px}.event-list li{min-height:33px;font-size:11px}.event-list small{font-size:9px}.event-list li:after{height:27px;top:19px}.stage-description{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}.detail-footer{display:flex}.control-content{max-height:none;overflow:visible;padding:0 17px 17px}.switch-row{padding:16px 0}.switch-row input{width:40px;height:24px}.switch-row input:before{width:16px;height:16px}.switch-row input:checked:before{transform:translateX(16px)}.switch-row label b{font-size:13px}input[type=range]{height:26px;margin:10px 0}.parts-list{display:grid;grid-template-columns:1fr 1fr;gap:5px}.part-row{min-height:43px}.part-row button{font-size:9px;min-height:41px;padding:6px 2px;gap:4px}.part-row>input{min-width:15px;min-height:15px;margin-left:6px}.part-index{font-size:7px}.left-footer{height:38px}.app-footer{display:block;padding:17px 3px 22px}.app-footer p{font-size:9px;line-height:1.9}.app-footer a{display:inline-block;margin-top:10px}.part-label{font-size:8px;padding:5px 7px}.fallback-note{font-size:9px;top:36px}}
 @media(prefers-reduced-motion:reduce){*,*:before{transition:none!important;scroll-behavior:auto!important}}
+
+/* Vacuum equipment controls. The chamber and learning layouts retain their styles. */
+.equipment-tabs{display:flex;align-items:center;gap:7px;min-height:42px;flex-shrink:0;border-bottom:1px solid var(--border)}
+.equipment-tabs button{border:0;background:transparent;color:#93a8b6;font-size:14px;padding:9px 14px;min-height:40px;border-bottom:2px solid transparent}
+.equipment-tabs button[aria-pressed=true]{color:#d0eee4;border-bottom-color:var(--accent);background:#203633}
+.equipment-tabs>span{margin-left:auto;font-size:11px;letter-spacing:.08em;color:#6e8997}
+.vacuum-workspace{display:grid;grid-template-columns:252px minmax(0,1fr) 270px;gap:12px;padding-top:12px;min-height:0;flex:1}
+.vacuum-workspace button,.vacuum-workspace select{font-size:14px;line-height:1.35}
+.vacuum-workspace button{border-radius:5px;padding:8px 9px;min-height:36px}
+.vacuum-workspace button[aria-pressed=true]{color:#caecdf;background:#2c5146;border-color:#669f87}
+.vac-panel-heading{height:58px;flex-shrink:0;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:9px;border-bottom:1px solid var(--border)}
+.vac-panel-heading h2{font-size:15px;font-weight:500;line-height:1.4}
+.vac-panel-heading>span,.vac-eyebrow{font-size:10px;letter-spacing:.08em;color:#88a6ae}
+.vac-eyebrow{display:block;margin-bottom:3px}
+.vac-control-panel,.vac-state-panel,.vac-diagram-panel{display:flex;flex-direction:column;min-height:0}
+.vac-scroll{overflow:auto;min-height:0;padding:0 13px 14px;scrollbar-width:thin;scrollbar-color:#4a626c transparent}
+.vac-pump-control{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--border);padding:12px 0}
+.vac-pump-control b{font-size:15px;font-weight:500}.vac-pump-control small{display:block;margin-top:5px;font-size:12px;color:#90a6b3}
+.vac-pump-control button{min-width:58px;font:13px ui-monospace,monospace}
+.vac-control-caption{font-size:12px;color:#8fa6ae;line-height:1.6;margin:12px 0}
+.vac-valves{display:flex;flex-direction:column}
+.vac-valve-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #2b3b46}
+.vac-valve-row>div{display:grid;grid-template-columns:49px minmax(0,1fr);column-gap:5px;row-gap:3px}
+.vac-valve-row b{font:13px ui-monospace,monospace;color:#b8d2d6}.vac-valve-row span{font-size:13px;color:#c1d0d8}
+.vac-valve-row small{font-size:11px;grid-column:1/-1;color:#7c98a7}.vac-valve-row button{flex-shrink:0;min-width:53px;font-size:13px;padding:7px}
+.vac-control-footer{margin-top:auto;flex-shrink:0;border-top:1px solid var(--border);padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.vac-control-footer button{font-size:12px;padding:6px;min-height:32px}.vac-control-footer span{font-size:10px;color:#839aa7}
+.vac-view-tabs{display:flex;gap:5px;flex-shrink:0}.vac-view-tabs button{font-size:13px;padding:7px}
+.vac-schematic{flex:1;min-height:280px;overflow:hidden;background:radial-gradient(ellipse at 40% 40%,#20313b,#15232d)}
+.vac-schematic svg{display:block;overflow:visible;touch-action:manipulation}
+.vac-pipe{stroke:#506a78;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.vac-pipe[data-active=true]{stroke:#82c5ae;stroke-dasharray:8 5;stroke-width:2.8}
+.vac-junction{fill:#89a6b1}.vac-vessel rect{fill:#223b48;stroke:#66818d;stroke-width:1.5}
+.vac-diagram-title{fill:#dde9ec;font-size:15px;font-weight:500}
+.vac-diagram-pressure{fill:#a4decd;font:18px ui-monospace,monospace}
+.vac-diagram-meta{fill:#94b0b9;font-size:12px}
+.vac-gauge{fill:#263c47;stroke:#90a4ad;stroke-width:1.5}
+.vac-symbol{cursor:pointer;outline:none}.vac-symbol:focus-visible .vac-valve-symbol,.vac-symbol:focus-visible .vac-pump-symbol{stroke:#eddfb0;stroke-width:3}
+.vac-valve-symbol,.vac-pump-symbol{fill:#354853;stroke:#8da1aa;stroke-width:1.7}
+.vac-symbol[data-on=true] .vac-valve-symbol,.vac-symbol[data-on=true] .vac-pump-symbol{fill:#2c594a;stroke:#a5e3c9}
+.vac-diagram-code{fill:#d7e4e9;font-size:13px;font-weight:500;pointer-events:none;paint-order:stroke;stroke:#172630;stroke-width:3}
+.vac-hit{stroke:none}.vac-symbol:hover .vac-valve-symbol,.vac-symbol:hover .vac-pump-symbol{stroke:#e1f0e7}
+.vac-3d-mount{display:flex;flex-direction:column;flex:1;min-height:280px;overflow:hidden}
+.vac-3d-mount .viewport{min-height:280px;width:100%}
+.vac-3d-options{display:flex;align-items:center;gap:15px;padding:7px 12px;border-top:1px solid var(--border);flex-shrink:0}
+.vac-3d-options button{font-size:12px;min-height:30px;padding:4px 8px}.vac-3d-options label{font-size:13px;display:flex;align-items:center;gap:4px}
+.vac-3d-options>span{font-size:11px;color:#869faa;margin-left:auto}
+.viewport[data-equipment=true] .scene-caption,.viewport[data-equipment=true] .part-label,.viewport[data-equipment=true] .scene-legend,.viewport[data-equipment=true] #stage-tag{display:none}
+.equipment-label{position:absolute;z-index:2;font-size:12px;pointer-events:none;color:#cce6df;background:#172c34dd;border:1px solid #51776e;padding:5px 7px;border-radius:4px;white-space:nowrap}
+.vac-sequence{flex-shrink:0;padding:11px 13px;border-top:1px solid var(--border);background:#1a2933}
+.vac-sequence-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.vac-sequence-header h3{font-size:14px;font-weight:500}
+.vac-sequence-header label{font-size:12px;color:#91a9b3;display:flex;align-items:center;gap:5px}.vac-sequence-header select{background:#243e49;border:1px solid #49626c;color:#d4e5e7;border-radius:4px;padding:4px;font-size:12px}
+.vac-auto-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.vac-auto-actions button{font-size:13px;padding:7px 5px;white-space:nowrap}
+.vac-sequence-state{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#a0c5bc;font-size:12px;min-height:30px;margin-top:6px}
+.vac-sequence-state button{font-size:12px;min-height:29px;padding:4px 7px}
+.vac-message{font-size:12px;line-height:1.6;color:#b3c6cb;min-height:20px}
+.vac-message.rejected{color:#ecc69a}
+.vac-pressure-card{border-bottom:1px solid var(--border);padding:14px 0 11px}
+.vac-pressure-card>span{font-size:14px;color:#c6d8df}.vac-pressure-card>div{display:flex;align-items:baseline;gap:8px;margin:5px 0}
+.vac-pressure-card b{font:22px ui-monospace,monospace;color:#b4e5d5}.vac-pressure-card small{font-size:11px;color:#8fa7b2}
+.vac-backing{display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--border);padding:13px 0;font-size:12px;color:#a1bbc3}
+.vac-backing b{margin-left:auto;font:13px ui-monospace,monospace}.vac-backing small{font-size:10px}
+.vac-transfer{padding:14px 0;border-bottom:1px solid var(--border)}.vac-transfer h3,.vac-history h3{font-size:14px;font-weight:500}
+.vac-wafer-location{font:13px ui-monospace,monospace;color:#b9dece;margin:9px 0}
+.vac-transfer-condition{font-size:12px;color:#94aeb8;line-height:1.7;margin-bottom:10px}
+.vac-transfer-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}.vac-transfer-buttons button{font-size:12px;padding:7px 4px}
+.vac-door-button{width:100%;margin:8px 0}.vac-history{padding-top:14px}.vac-history ol{list-style:none;padding:0;margin:8px 0}
+.vac-history li{font-size:12px;line-height:1.7;color:#8fa9b4;margin:7px 0}
+.vac-model-note{font-size:12px;line-height:1.7;color:#b6a78b;border-top:1px solid var(--border);padding-top:12px;margin-top:15px}
+@media(max-width:1180px) and (min-width:981px){.vacuum-workspace{grid-template-columns:230px minmax(0,1fr) 245px;gap:10px}.vac-panel-heading{padding:9px 11px}.vac-panel-heading h2{font-size:14px}.vac-view-tabs button{font-size:12px;padding:6px}}
+@media(max-width:1050px){.equipment-tabs>span{display:none}}
+@media(max-width:1180px){.app-shell[data-workspace=vacuum]{height:auto;min-height:100dvh}.vacuum-workspace{display:flex;flex-direction:column;padding-top:12px;gap:12px}.vac-diagram-panel{order:0;min-height:650px}.vac-control-panel{order:1}.vac-state-panel{order:2}.vac-scroll{overflow:visible}.vac-control-panel .vac-scroll{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.vac-control-caption,.vac-valves{grid-column:1/-1}.vac-valves{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.vac-state-panel .vac-scroll{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.vac-transfer{grid-column:2;grid-row:1/4}.vac-history,.vac-model-note{grid-column:1/-1}.vac-control-footer span{font-size:12px}.vac-schematic{min-height:350px}}
+@media(max-width:640px){.equipment-tabs{gap:0;justify-content:space-between;min-height:46px}.equipment-tabs button{font-size:13px;min-height:44px;padding:10px}.vacuum-workspace{gap:12px}.vac-diagram-panel{min-height:0}.vac-panel-heading{height:auto;min-height:62px;padding:10px}.vac-panel-heading h2{font-size:14px}.vac-eyebrow{font-size:9px}.vac-view-tabs button{min-height:40px;font-size:12px;padding:6px 8px}.vac-schematic{height:535px;min-height:535px;flex:none}.vac-3d-mount{height:420px;min-height:420px;flex:none}.vac-3d-mount .viewport{height:420px;min-height:420px;flex:none}.vac-3d-options{flex-wrap:wrap;gap:8px}.vac-3d-options>span{display:none}.vac-3d-options button{min-height:40px}.vac-sequence{padding:12px 10px}.vac-auto-actions{grid-template-columns:1fr 1fr;gap:7px}.vac-auto-actions button{min-height:44px;font-size:14px}.vac-sequence-state{margin-top:8px;min-height:36px;font-size:12px}.vac-message{font-size:13px;line-height:1.7}.vac-control-panel .vac-scroll,.vac-state-panel .vac-scroll{display:block;padding:0 15px 16px}.vac-valves{display:flex}.vac-valve-row{padding:11px 0}.vac-valve-row b,.vac-valve-row span{font-size:14px}.vac-valve-row small{font-size:12px}.vac-valve-row>div{grid-template-columns:62px 1fr}.vac-valve-row button{min-height:44px;min-width:65px;font-size:14px}.vac-pump-control{padding:15px 0}.vac-pump-control button{min-height:44px;min-width:65px}.vac-control-footer{padding:10px 14px}.vac-control-footer button{min-height:44px;font-size:13px}.vac-pressure-card{padding-top:17px}.vac-transfer-buttons button{font-size:13px;min-height:44px}.vac-door-button{min-height:44px!important}.vac-wafer-location{font-size:14px}.vac-transfer-condition,.vac-history li,.vac-model-note{font-size:13px}.equipment-label{font-size:10px}}

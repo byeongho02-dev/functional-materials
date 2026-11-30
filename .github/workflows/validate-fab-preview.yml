@@ -54,6 +54,7 @@ jobs:
           name: icp-preview-test-evidence
           path: |
             preview/fab-v092/
+            preview/vacuum/
             test-results/
           retention-days: 14
       - uses: actions/upload-artifact@v4

@@ -6,6 +6,9 @@ import { CameraRig, VIEWS } from './cameras.js';
 import { ProcessClock, SITES, STAGES, sampleParticles } from './process.js';
 import { SoftwareRenderer } from './software.js';
 import { SurfaceView } from './surface.js';
+import { VacuumSystem } from './vacuum-model.js';
+import { createVacuumAssembly, EQUIPMENT_ANCHORS } from './vacuum-geometry.js';
+import { VacuumUI } from './vacuum-ui.js';
 
 const $ = id => document.getElementById(id);
 const viewport = $('viewport');
@@ -13,6 +16,16 @@ const clock = new ProcessClock();
 const chamber = createChamber();
 const scene = new THREE.Scene();
 scene.add(chamber.root);
+const vacuum = new VacuumSystem();
+const vacuumAssembly = createVacuumAssembly(chamber.parts.get('wafer'));
+vacuumAssembly.root.visible = false;
+scene.add(vacuumAssembly.root);
+let workspace = 'chamber';
+let equipmentView = 'schematic';
+let vacuumUI, chamberPose;
+let savedExploded = 0;
+let currentWaferId = vacuum.waferId;
+const partPreferences = new Map(COMPONENTS.map(part => [part.id, true]));
 const camera = new THREE.PerspectiveCamera(37, 1, 0.1, 80);
 camera.position.set(...VIEWS.orbit.position);
 const target = new THREE.Vector3(...VIEWS.orbit.target);
@@ -35,7 +48,7 @@ function attachControls() {
   controls.enableDamping = true;
   controls.dampingFactor = 0.09;
   controls.minDistance = 3.2;
-  controls.maxDistance = 21;
+  controls.maxDistance = workspace === 'vacuum' ? 35 : 21;
   controls.maxPolarAngle = Math.PI * 0.88;
   controls.addEventListener('start', () => rig?.cancel());
   controls.addEventListener('change', () => { dirty = true; });
@@ -122,7 +135,9 @@ function resize() {
   const w = viewport.clientWidth;
   const h = viewport.clientHeight;
   if (!w || !h || !renderer) return;
+  const aspectChanged = Math.abs(camera.aspect - w / h) > 1e-5;
   camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); dirty = true;
+  if (aspectChanged && workspace === 'vacuum' && equipmentView === '3d' && rig?.current === 'equipment') equipmentCamera();
 }
 new ResizeObserver(resize).observe(viewport);
 resize();
@@ -142,7 +157,10 @@ for (const [i, component] of COMPONENTS.entries()) {
   const row = document.createElement('div'); row.className = 'part-row'; row.dataset.part = component.id;
   const input = document.createElement('input'); input.type = 'checkbox'; input.checked = true;
   input.setAttribute('aria-label', `${component.name} 표시`);
-  input.addEventListener('change', () => { chamber.setVisible(component.id, input.checked); dirty = true; });
+  input.addEventListener('change', () => {
+    partPreferences.set(component.id, input.checked);
+    chamber.setVisible(component.id, input.checked); dirty = true;
+  });
   const button = document.createElement('button'); button.title = component.ko;
   const index = document.createElement('span'); index.className = 'part-index'; index.textContent = String(i + 1).padStart(2, '0');
   button.append(index, document.createTextNode(component.name)); button.addEventListener('click', () => selectPart(component.id));
@@ -166,15 +184,26 @@ $('particle-budget').addEventListener('input', event => {
   budget = Number(event.target.value); $('budget-value').textContent = String(budget); $('particle-max').textContent = String(budget); dirty = true;
 });
 function updatePower() {
+  const permission = vacuum.processPermission;
+  if (($('plasma').checked || $('bias').checked) && !permission.ok) {
+    $('plasma').checked = false; $('bias').checked = false;
+    vacuum.notify(permission.reason, true);
+  }
   clock.setPower({ plasmaOn: $('plasma').checked, biasOn: $('bias').checked });
+  vacuum.processPowered = clock.plasmaOn || clock.biasOn;
   $('source-status').textContent = clock.plasmaOn ? 'ICP SOURCE ON' : 'ICP SOURCE OFF';
   $('source-dot').style.background = clock.plasmaOn ? '' : '#687986';
   $('power-note').textContent = !clock.plasmaOn ? 'Source OFF · 새 입사와 표면 제거가 정지됩니다.' : !clock.biasOn ? 'Bias OFF · 흡착 유지, 방향성 활성화·제거 정지.' : 'Source와 bias는 독립적으로 제어됩니다.';
+  if (!permission.ok) $('power-note').textContent = permission.reason;
   dirty = true;
 }
 $('plasma').addEventListener('change', updatePower);
 $('bias').addEventListener('change', updatePower);
 function setPlaying(value) {
+  if (value && !vacuum.processPermission.ok) {
+    vacuum.notify(vacuum.processPermission.reason, true);
+    value = false;
+  }
   clock.playing = value;
   $('play-symbol').textContent = value ? 'Ⅱ' : '▶'; $('play-text').textContent = value ? '일시정지' : '재생';
   $('play').setAttribute('aria-label', value ? '공정 일시정지' : '공정 재생');
@@ -207,9 +236,97 @@ viewport.addEventListener('keydown', event => {
   if (event.key === 'ArrowDown') spherical.phi += 0.1;
   if (event.key === '+') spherical.radius *= 0.9;
   if (event.key === '-') spherical.radius *= 1.1;
-  spherical.makeSafe(); spherical.radius = THREE.MathUtils.clamp(spherical.radius, 3.2, 21);
+  spherical.makeSafe(); spherical.radius = THREE.MathUtils.clamp(spherical.radius, controls.minDistance, controls.maxDistance);
   camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(spherical)); dirty = true;
 });
+
+function stopProcess() {
+  $('plasma').checked = false; $('bias').checked = false;
+  updatePower(); setPlaying(false);
+}
+function enforceVacuumInterlock() {
+  if (!vacuum.processPermission.ok && (clock.plasmaOn || clock.biasOn || clock.playing)) {
+    stopProcess(); $('power-note').textContent = vacuum.processPermission.reason;
+  }
+}
+const viewportHome = viewport.parentElement;
+const viewportNext = viewport.nextElementSibling;
+const equipmentLabels = Object.entries(EQUIPMENT_ANCHORS).map(([id, anchor]) => {
+  const label = document.createElement('span'); label.className = 'equipment-label'; label.hidden = true;
+  label.textContent = { loadlock: 'LOAD LOCK', tmp: 'TMP', dry: 'DRY PUMP' }[id];
+  viewport.append(label); return { id, anchor, label };
+});
+function equipmentCamera() {
+  controls.enableDamping = false; controls.update(); controls.enableDamping = true;
+  controls.maxDistance = 35;
+  const aim = new THREE.Vector3(-0.2, 0.3, -0.2);
+  const direction = new THREE.Vector3(14, 8.7, 18.2).normalize();
+  const right = new THREE.Vector3(0, 1, 0).cross(direction).normalize();
+  const up = direction.clone().cross(right).normalize();
+  const vertical = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const horizontal = vertical * (viewport.clientWidth / viewport.clientHeight || 1);
+  let distance = 10;
+  for (const x of [-7.7, 7]) for (const y of [-2.6, 3.5]) for (const z of [-3.1, 2.6]) {
+    const corner = new THREE.Vector3(x, y, z).sub(aim);
+    distance = Math.max(distance, corner.dot(direction) + Math.max(Math.abs(corner.dot(right)) / horizontal, Math.abs(corner.dot(up)) / vertical) * 1.12);
+  }
+  rig.setPose('equipment', aim.clone().addScaledVector(direction, distance).toArray(), aim.toArray(), reducedMotion);
+}
+function equipmentDisplay(view) {
+  equipmentView = view;
+  if (workspace !== 'vacuum') return;
+  vacuumAssembly.root.visible = view === '3d';
+  if (view === '3d') equipmentCamera();
+  resize(); dirty = true;
+}
+function switchWorkspace(name, view) {
+  if (name === workspace) return;
+  controls.enableDamping = false; controls.update(); controls.enableDamping = true;
+  if (name === 'vacuum') {
+    chamberPose = { name: rig.current, position: camera.position.toArray(), target: controls.target.toArray() };
+    savedExploded = chamber.state.exploded;
+    stopProcess();
+    vacuum.notify('진공 운전으로 전환했습니다. ALE와 RF 전원은 수동 재시작할 때까지 정지합니다.');
+    chamber.setExploded(0); $('explode').value = 0; $('explode-value').textContent = '0%';
+    chamber.parts.get('pump').visible = false;
+    workspace = name; viewport.dataset.equipment = 'true';
+    vacuumUI.get('vac-3d-mount').append(viewport);
+    grid.position.y = -2.7;
+    equipmentDisplay(view);
+  } else {
+    workspace = name; viewport.dataset.equipment = 'false';
+    viewportHome.insertBefore(viewport, viewportNext);
+    vacuumAssembly.root.visible = false;
+    chamber.parts.get('pump').visible = partPreferences.get('pump');
+    chamber.setExploded(savedExploded);
+    $('explode').value = Math.round(savedExploded * 100);
+    $('explode-value').textContent = Math.round(savedExploded * 100) + '%';
+    grid.position.y = -2.12; controls.maxDistance = 21;
+    if (chamberPose) rig.setPose(chamberPose.name, chamberPose.position, chamberPose.target, reducedMotion);
+    equipmentLabels.forEach(({ label }) => { label.hidden = true; });
+    resize(); dirty = true;
+  }
+}
+vacuumUI = new VacuumUI(vacuum, {
+  workspace: switchWorkspace,
+  equipmentView: equipmentDisplay,
+  action(action) {
+    vacuum.processPowered = clock.plasmaOn || clock.biasOn;
+    action(); enforceVacuumInterlock(); dirty = true; vacuumUI.update();
+  },
+  coldReset() {
+    stopProcess(); vacuum.reset('cold'); currentWaferId = vacuum.waferId; clock.reset();
+    vacuumUI.get('vac-speed').value = '5'; dirty = true; vacuumUI.update();
+  },
+  cutaway(value) {
+    $('cutaway').checked = value; chamber.setCutaway(value); vacuumAssembly.setCutaway(value); dirty = true;
+  },
+});
+$('cutaway').addEventListener('change', event => {
+  vacuumAssembly.setCutaway(event.target.checked); vacuumUI.get('vac-cutaway').checked = event.target.checked;
+});
+window.addEventListener('hashchange', () => vacuumUI.setWorkspace(location.hash === '#vacuum' ? 'vacuum' : 'chamber', false));
+if (location.hash === '#vacuum') vacuumUI.setWorkspace('vacuum', false);
 
 let last = performance.now();
 let lastSoftware = 0;
@@ -221,6 +338,12 @@ let frameHandle;
 document.addEventListener('visibilitychange', () => { last = performance.now(); });
 function frame(now) {
   const delta = Math.max(0, (now - last) / 1000); last = now;
+  vacuum.processPowered = clock.plasmaOn || clock.biasOn;
+  vacuum.tick(delta);
+  enforceVacuumInterlock();
+  if (currentWaferId !== vacuum.waferId && vacuum.waferLocation === 'main' && !vacuum.transfer) {
+    currentWaferId = vacuum.waferId; clock.reset();
+  }
   clock.tick(delta);
   if (rig.transition) { rig.update(delta); dirty = true; }
   controls.update();
@@ -229,6 +352,8 @@ function frame(now) {
   glow.visible = clock.plasmaOn && (clock.stageIndex === 0 || clock.stageIndex === 2) && exploded < 0.01;
   glow.material.opacity = 0.025 + (clock.time % 1) * 0.005;
   sheath.visible = clock.plasmaOn && clock.biasOn && clock.stageIndex === 2 && exploded < 0.01;
+  chamber.parts.get('wafer').visible = partPreferences.get('wafer') && vacuum.waferLocation === 'main' && !vacuum.transfer;
+  if (workspace === 'vacuum' && equipmentView === '3d') vacuumAssembly.update(vacuum);
   siteMarkers.visible = chamber.parts.get('wafer').visible;
   siteMarkers.position.copy(chamber.parts.get('wafer').position);
   for (const [i, site] of SITES.entries()) {
@@ -246,7 +371,8 @@ function frame(now) {
   }
   particleGeometry.setDrawRange(0, liveParticles.length);
   particleGeometry.attributes.position.needsUpdate = true; particleGeometry.attributes.color.needsUpdate = true;
-  if (mode === 'webgl' || dirty || (clock.playing && now - lastSoftware > 500)) {
+  const sceneVisible = workspace === 'chamber' || equipmentView === '3d';
+  if (sceneVisible && viewport.clientWidth && (mode === 'webgl' || dirty || ((clock.playing || workspace === 'vacuum') && now - lastSoftware > 500))) {
     if (mode === 'software') { renderer.render(scene, camera, liveParticles); lastSoftware = now; } else renderer.render(scene, camera);
     renderedFrames++; dirty = false;
   }
@@ -256,7 +382,17 @@ function frame(now) {
   label.style.left = `${THREE.MathUtils.clamp((partWorld.x + 1) * viewport.clientWidth / 2, 8, Math.max(8, viewport.clientWidth - label.offsetWidth - 10))}px`;
   label.style.top = `${THREE.MathUtils.clamp((1 - partWorld.y) * viewport.clientHeight / 2, 55, viewport.clientHeight - 105)}px`;
   if (now - fpsAt > 800) { $('fps').textContent = String(Math.round(renderedFrames * 1000 / (now - fpsAt))); renderedFrames = 0; fpsAt = now; }
+  for (const { id, anchor, label } of equipmentLabels) {
+    label.hidden = workspace !== 'vacuum' || equipmentView !== '3d' || (viewport.clientWidth < 520 && id !== 'loadlock');
+    if (label.hidden) continue;
+    const point = new THREE.Vector3(...anchor).project(camera);
+    label.hidden = point.z < -1 || point.z > 1;
+    label.style.left = THREE.MathUtils.clamp((point.x + 1) * viewport.clientWidth / 2 - label.offsetWidth / 2, 8, viewport.clientWidth - label.offsetWidth - 8) + 'px';
+    const offset = { loadlock: -20, tmp: 18, dry: -45 }[id];
+    label.style.top = THREE.MathUtils.clamp((1 - point.y) * viewport.clientHeight / 2 + offset, 20, viewport.clientHeight - 40) + 'px';
+  }
   if (now - uiAt > 80) {
+    vacuumUI.update();
     const index = clock.stageIndex;
     const stage = clock.stage;
     const tag = `0${index + 1} / ${stage.en.toUpperCase()}`;
@@ -264,6 +400,7 @@ function frame(now) {
     $('clock').textContent = clock.time.toFixed(2).padStart(5, '0'); $('cycle').textContent = `CYCLE ${String(clock.cycle).padStart(3, '0')}`;
     $('particle-active').textContent = String(liveParticles.length);
     $('site-key').textContent = `C${clock.cycle} / ${selectedSite} · 같은 ID로 전체 경로 연결`;
+    $('site-key').textContent = currentWaferId + ' / ' + $('site-key').textContent;
     document.querySelectorAll('.stage-button').forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === index));
       button.querySelector('.stage-progress').style.width = `${i === index ? (clock.time - stage.start) / (stage.end - stage.start) * 100 : 0}%`;
@@ -278,11 +415,14 @@ function frame(now) {
   }
   frameHandle = requestAnimationFrame(frame);
 }
-window.__fab = { clock, chamber, camera, get rig() { return rig; }, get mode() { return mode; },
+window.__fab = { clock, chamber, camera, vacuum, vacuumAssembly,
+  get workspace() { return workspace; }, get equipmentView() { return equipmentView; },
+  get rig() { return rig; }, get mode() { return mode; },
   get particles() { return liveParticles; }, get renderer() { return renderer; }, get selectedSite() { return selectedSite; }, ready: true };
 frameHandle = requestAnimationFrame(frame);
 window.addEventListener('pagehide', () => {
-  cancelAnimationFrame(frameHandle); controls.dispose(); renderer.dispose(); chamber.dispose();
+  cancelAnimationFrame(frameHandle); controls.dispose(); renderer.dispose();
+  vacuumUI.dispose(); vacuumAssembly.dispose(); chamber.dispose();
   environment?.dispose(); particleGeometry.dispose(); particlesMesh.material.dispose(); spriteTexture.dispose();
   siteMarkers.geometry.dispose(); siteMarkers.material.dispose();
 }, { once: true });

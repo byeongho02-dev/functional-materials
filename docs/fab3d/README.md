@@ -41,6 +41,12 @@ npm run preview:fab
 
 ## 구조와 조작
 
+**진공 운전 · Load Lock** 탭에서 Dry Pump, TMP, 러핑·포어라인·게이트·벤트
+밸브와 웨이퍼 반출·투입을 조작합니다. 게시 파일의 직접 진입 주소는
+[ale-v092-fab.html#vacuum](../../ale-v092-fab.html#vacuum)입니다.
+계통도와 장비 3D가 같은 상태를 사용하며, 상세 모델·조작 설명은
+[VACUUM.md](./VACUUM.md)에 있습니다.
+
 12개의 독립 Group: aluminum body, removable liner, planar RF coil, quartz window,
 gas-feed manifold, ESC assembly, focus ring, wafer, transfer slit, exhaust annulus,
 throttle/pumping line, RF bias feed. 본체에는 슬롯 개구부가 있고 이송 포트는 중공이며,
