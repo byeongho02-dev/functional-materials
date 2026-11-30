@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EQUIPMENT_LAYOUT as L } from './equipment-layout.js';
 
 export const COMPONENTS = Object.freeze([
   { id: 'body', name: 'Aluminum body', ko: '알루미늄 챔버', material: 'Aluminum · vacuum boundary', note: '진공 경계를 이루는 금속 본체. 전면 절개로 내부 구조를 확인합니다.', anchor: [2.48, 1.2, 0], offset: [-0.3, 0, 0] },
@@ -12,7 +13,7 @@ export const COMPONENTS = Object.freeze([
   { id: 'wafer', name: '200 mm wafer', ko: '기준 웨이퍼', material: 'Silicon · nominal Ø 200 mm', note: '200 mm는 웨이퍼 직경의 시각화 기준입니다. 다른 부품의 실측 치수를 뜻하지 않습니다.', anchor: [0, 0.445, 0.9], offset: [0, 0.42, 0] },
   { id: 'slit', name: 'Transfer slit port', ko: '웨이퍼 이송 포트', material: 'Metal · open transfer passage', note: '본체의 슬롯과 연결된 사각 중공 이송 통로입니다.', anchor: [-3.0, 0.48, 0], offset: [-0.65, 0, 0] },
   { id: 'exhaust', name: 'Exhaust annulus', ko: '환형 배기부', material: 'Metal · peripheral exhaust', note: '척 주변의 환형 공간에서 하부 배기 경로로 이어집니다.', anchor: [1.9, -0.2, 0.8], offset: [0, -0.4, 0] },
-  { id: 'pump', name: 'Throttle / pumping line', ko: '스로틀 · 펌핑 라인', material: 'Metal · conceptual outlet', note: '환형 배기부와 연결된 스로틀 밸브 및 하부 펌핑 라인입니다.', anchor: [3.2, -0.7, 0], offset: [0.4, -0.2, 0] },
+  { id: 'pump', name: 'Lower pumping port', ko: '하부 배기구', material: 'Metal · off-axis lower outlet', note: 'ESC와 RF 피드의 중심축을 피한 Main 하부 배기구입니다. 아래의 TV·GV-M·TMP를 거쳐 foreline과 Dry Pump로 연결됩니다.', anchor: [2, -1.05, 0], offset: [0.4, -0.2, 0] },
   { id: 'bias', name: 'RF bias feed', ko: 'RF 바이어스 피드', material: 'Copper / dielectric · independent feed', note: 'ESC 아래에서 연결되는 독립 RF 바이어스 경로입니다.', anchor: [-1.1, -1.14, 0.6], offset: [0, -0.4, 0.2] },
 ]);
 
@@ -70,6 +71,15 @@ export function createChamber() {
   function ring(group, inner, outer, low, high, mat, clip = false, start = 0, length = Math.PI * 2) {
     return mesh(group, ringGeometry(inner, outer, low, high, start, length), mat, [0, 0, 0], clip);
   }
+  function boredPlate(group, inner, outer, low, high, mat) {
+    const shape = new THREE.Shape(); shape.absarc(0, 0, outer, 0, Math.PI * 2, false);
+    for (const [x, z, r] of [...(inner ? [[0, 0, inner]] : []), [L.outlet[0], L.outlet[2], L.boreRadius]]) {
+      const hole = new THREE.Path(); hole.absarc(x, -z, r, 0, Math.PI * 2, true); shape.holes.push(hole);
+    }
+    const plate = mesh(group, new THREE.ExtrudeGeometry(shape, { depth: high - low, bevelEnabled: false, curveSegments: 64 }), mat, [0, low, 0]);
+    plate.rotation.x = -Math.PI / 2;
+    return plate;
+  }
 
   const body = part('body');
   ring(body, 2.34, 2.58, -0.46, 0.24, aluminum, true);
@@ -85,7 +95,7 @@ export function createChamber() {
       bolt.name = 'flange-bolt';
     }
   }
-  cylinder(body, 2.38, 0.22, -0.7, darkMetal);
+  boredPlate(body, 0, 2.38, -0.81, -0.59, darkMetal);
   cylinder(body, 1.75, 0.2, -1.1, aluminum);
   const liner = part('liner');
   ring(liner, 2.18, 2.29, 0.68, 2.12, ceramic, true);
@@ -167,21 +177,17 @@ export function createChamber() {
   for (const z of [-1.79, 1.79]) mesh(slit, new THREE.BoxGeometry(0.12, 0.62, 0.12), darkMetal, [-3.75, 0.46, z]);
 
   const exhaust = part('exhaust');
-  ring(exhaust, 1.77, 2.25, -0.33, -0.26, darkMetal);
-  ring(exhaust, 2.17, 2.26, -0.25, 0.08, aluminum, true);
+  boredPlate(exhaust, 1.77, 2.28, -0.33, -0.26, darkMetal);
+  ring(exhaust, 2.22, 2.31, -0.25, 0.08, aluminum, true);
   for (let i = 0; i < 28; i++) {
     const angle = i / 28 * Math.PI * 2;
+    if (Math.hypot(Math.sin(angle) * 1.97 - L.outlet[0], Math.cos(angle) * 1.97 - L.outlet[2]) < L.boreRadius + 0.03) continue;
     const spoke = mesh(exhaust, new THREE.BoxGeometry(0.04, 0.07, 0.42), aluminum, [Math.sin(angle) * 1.97, -0.2, Math.cos(angle) * 1.97]);
     spoke.rotation.y = angle;
   }
   const pump = part('pump');
-  tube(pump, [[1.96, -0.42, 0], [2.5, -0.64, 0], [3.1, -0.72, 0], [3.5, -1.1, 0], [3.5, -1.9, 0]], 0.26, aluminum);
-  for (const x of [2.65, 3.04]) {
-    const flange = cylinder(pump, 0.4, 0.085, -0.69, darkMetal, x);
-    flange.rotation.z = Math.PI / 2;
-  }
-  mesh(pump, new THREE.BoxGeometry(0.35, 0.32, 0.55), darkMetal, [2.84, -0.23, 0]);
-  cylinder(pump, 0.46, 0.55, -1.72, darkMetal, 3.5);
+  tube(pump, [L.outlet, [2, -0.85, 0], [2, -1.17, 0]], L.outletRadius, aluminum);
+  cylinder(pump, 0.32, 0.08, -1.17, darkMetal, L.outlet[0], L.outlet[2]);
   const bias = part('bias');
   tube(bias, [[0, -0.75, 0], [0, -1.25, 0], [-0.7, -1.36, 0.35], [-1.6, -1.36, 0.75], [-2.3, -1.1, 0.8]], 0.065, copper);
   cylinder(bias, 0.14, 0.35, -0.95, ceramic);

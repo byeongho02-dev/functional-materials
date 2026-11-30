@@ -9,6 +9,7 @@ import { SurfaceView } from './surface.js';
 import { VacuumSystem } from './vacuum-model.js';
 import { createVacuumAssembly, EQUIPMENT_ANCHORS } from './vacuum-geometry.js';
 import { VacuumUI } from './vacuum-ui.js';
+import { EQUIPMENT_LAYOUT, EXTERNAL_COMPONENTS } from './equipment-layout.js';
 
 const $ = id => document.getElementById(id);
 const viewport = $('viewport');
@@ -101,7 +102,7 @@ rimLight.position.set(-5, 3, -3); scene.add(rimLight);
 const warmLight = new THREE.DirectionalLight('#eec4a2', 1.0);
 warmLight.position.set(5, 1, -2); scene.add(warmLight);
 const grid = new THREE.GridHelper(12, 24, '#536d7a', '#344a58');
-grid.position.y = -2.7; grid.material.transparent = true; grid.material.opacity = 0.17; scene.add(grid);
+grid.position.y = -3.6; grid.material.transparent = true; grid.material.opacity = 0.17; scene.add(grid);
 const glow = new THREE.Mesh(new THREE.SphereGeometry(1.75, 28, 18), new THREE.MeshBasicMaterial({ color: '#94cee9', transparent: true, opacity: 0.027, side: THREE.BackSide, depthWrite: false }));
 glow.position.y = 1.2; glow.scale.y = 0.48; glow.renderOrder = 2; glow.userData.softwareSkip = true; scene.add(glow);
 const sheath = new THREE.Mesh(new THREE.CylinderGeometry(1.47, 1.47, 0.045, 64), new THREE.MeshBasicMaterial({ color: '#e6af7e', transparent: true, opacity: 0.075, depthWrite: false }));
@@ -140,7 +141,7 @@ new ResizeObserver(resize).observe(viewport);
 resize();
 
 function selectPart(id) {
-  const part = COMPONENTS.find(item => item.id === id);
+  const part = [...COMPONENTS, ...EXTERNAL_COMPONENTS].find(item => item.id === id);
   if (!part) return;
   selectedPart = id;
   $('part-title').textContent = part.name;
@@ -149,6 +150,7 @@ function selectPart(id) {
   document.getElementById('part-inspector')?.setAttribute('open', '');
   $('part-label-text').textContent = part.name;
   document.querySelectorAll('.part-row').forEach(row => row.classList.toggle('active', row.dataset.part === id));
+  if ($('equipment-select')) $('equipment-select').value = EXTERNAL_COMPONENTS.some(item => item.id === id) ? id : '';
   dirty = true;
 }
 for (const [i, component] of COMPONENTS.entries()) {
@@ -171,13 +173,13 @@ selectPart('liner');
 function setView(name) {
   controls.enableDamping = false; controls.update(); controls.enableDamping = true;
   if (name === 'orbit') equipmentCamera(); else rig.setView(name, reducedMotion);
-  if (name === 'front' || name === 'wafer') { $('cutaway').checked = true; chamber.setCutaway(true); vacuumAssembly.setCutaway(true); }
+  if (name === 'front' || name === 'side' || name === 'wafer') { $('cutaway').checked = true; chamber.setCutaway(true); vacuumAssembly.setCutaway(true); }
   document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === name)));
   dirty = true;
 }
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
 $('cutaway').addEventListener('change', event => { chamber.setCutaway(event.target.checked); vacuumAssembly.setCutaway(event.target.checked); dirty = true; });
-$('transparent').addEventListener('change', event => { chamber.setTransparent(event.target.checked); dirty = true; });
+$('transparent').addEventListener('change', event => { chamber.setTransparent(event.target.checked); vacuumAssembly.setTransparent(event.target.checked); dirty = true; });
 $('explode').addEventListener('input', event => {
   chamber.setExploded(event.target.value / 100); $('explode-value').textContent = `${event.target.value}%`; dirty = true;
 });
@@ -258,14 +260,14 @@ const equipmentLabels = Object.entries(EQUIPMENT_ANCHORS).map(([id, anchor]) => 
 function equipmentCamera(immediate = reducedMotion) {
   controls.enableDamping = false; controls.update(); controls.enableDamping = true;
   controls.maxDistance = 45;
-  const aim = new THREE.Vector3(-0.2, 0.3, 0.3);
+  const aim = new THREE.Vector3(-0.2, 0.15, 0);
   const direction = new THREE.Vector3(14, 8.7, 18.2).normalize();
   const right = new THREE.Vector3(0, 1, 0).cross(direction).normalize();
   const up = direction.clone().cross(right).normalize();
   const vertical = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const horizontal = vertical * (viewport.clientWidth / viewport.clientHeight || 1);
   let distance = 10;
-  for (const x of [-7.7, 7]) for (const y of [-2.6, 3.5]) for (const z of [-3.1, 4.5]) {
+  for (const x of [EQUIPMENT_LAYOUT.low[0], EQUIPMENT_LAYOUT.high[0]]) for (const y of [EQUIPMENT_LAYOUT.low[1], EQUIPMENT_LAYOUT.high[1]]) for (const z of [EQUIPMENT_LAYOUT.low[2], EQUIPMENT_LAYOUT.high[2]]) {
     const corner = new THREE.Vector3(x, y, z).sub(aim);
     distance = Math.max(distance, corner.dot(direction) + Math.max(Math.abs(corner.dot(right)) / horizontal, Math.abs(corner.dot(up)) / vertical) * 1.12);
   }
@@ -283,6 +285,13 @@ vacuumUI = new VacuumUI(vacuum, {
     vacuumUI.get('vac-speed').value = '5'; dirty = true; vacuumUI.update();
   },
 });
+const equipmentSelector = document.createElement('label'); equipmentSelector.className = 'equipment-selector';
+equipmentSelector.textContent = '외부 장비 설명';
+const equipmentSelect = document.createElement('select'); equipmentSelect.id = 'equipment-select';
+const blankEquipment = document.createElement('option'); blankEquipment.value = ''; blankEquipment.textContent = '장비 선택'; equipmentSelect.append(blankEquipment);
+for (const part of EXTERNAL_COMPONENTS) { const option = document.createElement('option'); option.value = part.id; option.textContent = part.name; equipmentSelect.append(option); }
+equipmentSelect.addEventListener('change', () => { if (equipmentSelect.value) selectPart(equipmentSelect.value); });
+equipmentSelector.append(equipmentSelect); $('structure-options').append(equipmentSelector);
 equipmentCamera(true);
 
 let last = performance.now();
@@ -310,7 +319,7 @@ function frame(now) {
   glow.material.opacity = 0.025 + (clock.time % 1) * 0.005;
   sheath.visible = clock.plasmaOn && clock.biasOn && clock.stageIndex === 2 && exploded < 0.01;
   chamber.parts.get('wafer').visible = partPreferences.get('wafer') && vacuum.waferLocation === 'main' && !vacuum.transfer;
-  vacuumAssembly.update(vacuum);
+  vacuumAssembly.update(vacuum, clock);
   siteMarkers.visible = chamber.parts.get('wafer').visible;
   siteMarkers.position.copy(chamber.parts.get('wafer').position);
   for (const [i, site] of SITES.entries()) {
@@ -333,14 +342,16 @@ function frame(now) {
     if (mode === 'software') { renderer.render(scene, camera, liveParticles); lastSoftware = performance.now(); } else renderer.render(scene, camera);
     renderedFrames++; dirty = false;
   }
-  const partWorld = chamber.anchor(selectedPart).project(camera);
+  const external = EXTERNAL_COMPONENTS.find(item => item.id === selectedPart);
+  const partWorld = (external ? new THREE.Vector3(...external.anchor) : chamber.anchor(selectedPart)).project(camera);
   const label = $('part-label');
-  label.hidden = rig.current === 'equipment' || !chamber.parts.get(selectedPart).visible || partWorld.z > 1 || partWorld.z < -1;
+  const selectedVisible = external ? vacuumAssembly.parts.get(selectedPart).visible : selectedPart === 'pump' ? vacuumAssembly.parts.get('pipework').visible : chamber.parts.get(selectedPart).visible;
+  label.hidden = (!external && rig.current === 'equipment') || !selectedVisible || partWorld.z > 1 || partWorld.z < -1;
   label.style.left = `${THREE.MathUtils.clamp((partWorld.x + 1) * viewport.clientWidth / 2, 8, Math.max(8, viewport.clientWidth - label.offsetWidth - 10))}px`;
   label.style.top = `${THREE.MathUtils.clamp((1 - partWorld.y) * viewport.clientHeight / 2, 55, viewport.clientHeight - 105)}px`;
   if (now - fpsAt > 800) { $('fps').textContent = String(Math.round(renderedFrames * 1000 / (now - fpsAt))); renderedFrames = 0; fpsAt = now; }
   for (const { id, anchor, label } of equipmentLabels) {
-    label.hidden = rig.current !== 'equipment' || (viewport.clientWidth < 520 && !['loadlock', 'rotary'].includes(id));
+    label.hidden = rig.current !== 'equipment' || id === selectedPart || (viewport.clientWidth < 520 && !['loadlock', 'rotary'].includes(id));
     if (label.hidden) continue;
     const point = new THREE.Vector3(...anchor).project(camera);
     label.hidden = point.z < -1 || point.z > 1;
@@ -372,7 +383,7 @@ function frame(now) {
   }
   frameHandle = requestAnimationFrame(frame);
 }
-window.__fab = { clock, chamber, camera, vacuum, vacuumAssembly,
+window.__fab = { clock, chamber, camera, vacuum, vacuumAssembly, equipmentLayout: EQUIPMENT_LAYOUT,
   get rig() { return rig; }, get mode() { return mode; },
   get particles() { return liveParticles; }, get renderer() { return renderer; }, get selectedSite() { return selectedSite; }, ready: true };
 frameHandle = requestAnimationFrame(frame);

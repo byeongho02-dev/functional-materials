@@ -2,7 +2,8 @@ import { Vector3 } from 'three';
 
 export const VIEWS = Object.freeze({
   orbit: { position: [7.5, 5.4, 9], target: [0.05, 0.72, 0], cutaway: true },
-  front: { position: [0, 1.4, 12.8], target: [0, 0.75, 0], cutaway: true },
+  front: { position: [0, 0.6, 16.8], target: [0, -0.35, 0], cutaway: true },
+  side: { position: [17, 0.7, 0], target: [0.2, -0.35, 0], cutaway: true },
   top: { position: [0, 12.5, 0.02], target: [0, 0.8, 0], cutaway: true },
   wafer: { position: [3.1, 3.5, 4.8], target: [0, 0.45, 0], cutaway: true },
 });

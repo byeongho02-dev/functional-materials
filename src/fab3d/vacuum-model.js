@@ -26,6 +26,7 @@ export class VacuumSystem {
     this.valves = Object.fromEntries(VACUUM_VALVES.map(v => [v.id, ready && ['gateM', 'foreline'].includes(v.id)]));
     this.dryOn = ready; this.tmpOn = ready; this.tmpSpeed = ready ? 1 : 0; this.rotorAngle = 0;
     this.rotaryOn = false;
+    this.throttle = ready ? 1 : 0;
     this.doorOpen = false; this.processPowered = false;
     this.waferLocation = 'main'; this.waferNumber = 1; this.transfer = null;
     this.sequence = null; this.history = []; this.message = '';
@@ -41,6 +42,7 @@ export class VacuumSystem {
   get processPermission() {
     if (this.transfer || this.waferLocation !== 'main') return { ok: false, reason: '웨이퍼를 Main Chamber로 이송하세요.' };
     if (this.valves.gateL) return { ok: false, reason: 'GV-L 이송 게이트를 먼저 닫으세요.' };
+    if (this.throttle === 0) return { ok: false, reason: '이 모형은 공정 중 TV 배기 경로를 열어 두어야 합니다.' };
     if (!this.dryOn || !this.tmpOn || this.tmpSpeed < 0.9 || !this.valves.foreline || !this.valves.gateM) return { ok: false, reason: 'Dry Pump·FV·TMP·GV-M 배기 경로를 준비하세요.' };
     if (this.valves.roughM || this.valves.ventM || this.pressure.main > L.process || this.pressure.foreline > L.backing) return { ok: false, reason: 'Main 진공 준비 조건을 확인하세요. 개념 기준 ≤ 5.0e-3 Torr.' };
     return { ok: true, reason: 'Main 진공·이송 게이트·웨이퍼 조건 충족' };
@@ -117,6 +119,13 @@ export class VacuumSystem {
     const name = id === 'dry' ? 'Main Dry Pump' : id === 'tmp' ? 'TMP' : id === 'rotary' ? 'LL Rotary Pump' : VACUUM_VALVES.find(v => v.id === id).code;
     return this.notify(name + (['dry', 'tmp', 'rotary'].includes(id) ? (on ? ' ON' : ' OFF') : (on ? ' 열림' : ' 닫힘')));
   }
+  setThrottle(value, internal = false) {
+    if (!Number.isFinite(value) || value < 0 || value > 1) return internal ? { ok: false } : this.notify('TV 개도는 0–100% 범위로 설정하세요.', true);
+    if (!internal) this.sequence = null;
+    this.throttle = value;
+    if (value === 0) this.processPowered = false;
+    return internal ? { ok: true } : this.notify('TV 개도 ' + Math.round(value * 100) + '% · 배기 속도의 정성 비교');
+  }
   setDoor(open) {
     if (open && (this.transfer || this.valves.gateL || this.valves.roughL || this.pressure.loadlock < L.door)) return this.notify('GV-L·RV-L 격리 후 Load Lock을 대기압 근처로 벤트해야 도어를 열 수 있습니다.', true);
     this.sequence = null; this.doorOpen = Boolean(open);
@@ -185,6 +194,7 @@ export class VacuumSystem {
       phase('격리 후 TMP 감속 · backing 유지', () => {
         this.processPowered = false;
         set('gateL', false); set('gateM', false);
+        this.setThrottle(seq.name === 'shutdown' ? 0 : 1, true);
         set('roughM', false); set('roughL', false);
         set('ventM', false); set('ventL', false); set('ventF', false);
         set('tmp', false);
@@ -224,7 +234,7 @@ export class VacuumSystem {
     if (v.ventF) p.foreline = approach(p.foreline, L.atmosphere, 1.5, dt);
     if (this.dryOn && v.roughM) p.main = approach(p.main, Math.max(L.roughFloor, p.foreline + 2e-5), 0.75, dt);
     if (this.rotaryOn && v.roughL) p.loadlock = approach(p.loadlock, L.rotaryFloor, 1.25, dt);
-    if (this.dryOn && this.tmpOn && v.foreline && v.gateM && p.foreline <= L.backing) p.main = approach(p.main, L.highFloor, this.tmpSpeed * 1.15, dt);
+    if (this.dryOn && this.tmpOn && v.foreline && v.gateM && p.foreline <= L.backing) p.main = approach(p.main, L.highFloor, this.tmpSpeed * 1.15 * this.throttle, dt);
     if (v.ventM) p.main = approach(p.main, L.atmosphere, 1.1, dt);
     if (v.ventL || this.doorOpen) p.loadlock = approach(p.loadlock, L.atmosphere, this.doorOpen ? 4 : 1.4, dt);
     if (v.gateL) {
@@ -259,7 +269,7 @@ export class VacuumSystem {
   }
   get flows() {
     return {
-      gateM: this.valves.gateM && this.tmpSpeed > 0.1 && this.dryOn && this.valves.foreline,
+      gateM: this.valves.gateM && this.throttle > 0 && this.tmpSpeed > 0.1 && this.dryOn && this.valves.foreline,
       foreline: this.valves.foreline && this.dryOn,
       roughM: this.valves.roughM && this.dryOn,
       roughL: this.valves.roughL && this.rotaryOn,
@@ -271,6 +281,7 @@ export class VacuumSystem {
   }
   snapshot() {
     return { time: this.time, pressure: { ...this.pressure }, valves: { ...this.valves }, dryOn: this.dryOn, tmpOn: this.tmpOn, rotaryOn: this.rotaryOn,
+      throttle: this.throttle,
       tmpSpeed: this.tmpSpeed, doorOpen: this.doorOpen, waferId: this.waferId, waferLocation: this.waferLocation,
       transfer: this.transfer ? { ...this.transfer } : null, sequence: this.sequence ? { ...this.sequence } : null,
       processPermission: this.processPermission, transferPermission: this.transferPermission, message: this.message, rejected: this.rejected,

@@ -1,3 +1,4 @@
+import { productPosition } from './equipment-layout.js';
 // A deterministic teaching event model. No plasma or transport solver is used.
 export const STAGES = Object.freeze([
   { id: 'adsorption', title: '표면 흡착', en: 'Chlorination', start: 0, end: 4, description: 'Cl 계열 입자가 입사하고 Si 표면의 같은 site에 흡착합니다.' },
@@ -114,16 +115,13 @@ export function sampleParticles(clock, budget = 240) {
     }
     if (state.removed && !state.exhausted) {
       const p = Math.max(0, Math.min(1, (t - event('removal').at) / (out.at - event('removal').at)));
-      const angle = Math.atan2(site.z, site.x);
-      const radial = 1.8 + 0.45 * Math.min(1, p * 2);
-      const bend = Math.max(0, (p - 0.5) * 2);
-      paths.push({ kind: 'product', eventId: out.id, p, x: (site.x * (1 - p) + Math.cos(angle) * radial * p) * (1 - bend) + 3.3 * bend,
-        y: 0.47 - 1.4 * p, z: (site.z * (1 - p) + Math.sin(angle) * radial * p) * (1 - bend) });
+      const [x, y, z] = productPosition(site, p);
+      paths.push({ kind: 'product', eventId: out.id, p, x, y, z });
     }
     for (const path of paths) {
       const copies = Math.max(1, Math.floor(budget / SITES.length));
       for (let n = 0; n < copies && particles.length < budget; n++) {
-        const jitter = n === 0 ? 0 : 0.018 * Math.sqrt(n);
+        const jitter = n === 0 ? 0 : Math.min(path.kind === 'product' ? 0.045 : Infinity, 0.018 * Math.sqrt(n));
         particles.push({ ...path, siteId: site.id, x: path.x + Math.sin(n * 2.4) * jitter, z: path.z + Math.cos(n * 2.4) * jitter });
       }
     }
