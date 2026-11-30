@@ -19,6 +19,11 @@ test('lower exhaust has a real bore, stays outside the ESC and reaches the TMP i
   assert.ok(tmp.getCenter(new Vector3()).x < 2.58 && tmp.max.y < -1.8);
   assert.deepEqual(equipment.parts.get('pipework').userData.path, ['main', 'throttle', 'gateM', 'tmp', 'foreline', 'dry']);
   assert.deepEqual(EQUIPMENT_ROUTES.foreline.at(-1), EQUIPMENT_ROUTES.backing[0]);
+  const discView = new Raycaster(new Vector3(...L.throttle).add(new Vector3(0, 0, 1)), new Vector3(0, 0, -1));
+  assert.equal(discView.intersectObject(equipment.parts.get('pipework'), true).length, 0, 'no connecting tube hides the TV disc');
+  const forelineAxis = new Vector3(1, 0, 0).applyQuaternion(equipment.parts.get('foreline').quaternion);
+  const connectedDirection = new Vector3(...L.manifold).sub(new Vector3(...EQUIPMENT_ROUTES.foreline[1])).normalize();
+  assert.ok(forelineAxis.dot(connectedDirection) > 0.999, 'foreline valve follows its pipe');
   equipment.dispose(); chamber.dispose();
 });
 

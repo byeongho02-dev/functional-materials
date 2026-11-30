@@ -32,7 +32,13 @@ export function createVacuumAssembly(waferPrototype) {
   }
   const line = part('pipework');
   line.userData.path = ['main', 'throttle', 'gateM', 'tmp', 'foreline', 'dry'];
-  tube(line, EQUIPMENT_ROUTES.main, L.outletRadius);
+  // Stop the connecting pipes at each valve flange: the TV disc and gate plate
+  // must remain visible through the cutaway valve bodies, not inside an opaque tube.
+  for (const [top, bottom] of [[L.outlet[1], L.throttle[1] + 0.18],
+    [L.throttle[1] - 0.18, L.gateM[1] + 0.18],
+    [L.gateM[1] - 0.18, L.tmpInlet[1]]]) {
+    if (top > bottom) tube(line, [[2, top, 0], [2, bottom, 0]], L.outletRadius);
+  }
   tube(line, EQUIPMENT_ROUTES.foreline, 0.105);
   tube(line, EQUIPMENT_ROUTES.roughM, 0.11);
   const llLine = part('loadlock-pipework');
@@ -144,6 +150,10 @@ export function createVacuumAssembly(waferPrototype) {
   };
   for (const v of VACUUM_VALVES.filter(v => v.id !== 'gateL')) {
     const group = part(v.id); group.position.set(...positions[v.id]);
+    if (v.id === 'foreline') {
+      const tangent = new THREE.Vector3(...L.manifold).sub(new THREE.Vector3(...EQUIPMENT_ROUTES.foreline[1])).normalize();
+      group.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), tangent);
+    }
     const r = v.id === 'gateM' ? 0.32 : v.id.startsWith('vent') ? 0.11 : 0.19;
     if (v.id === 'gateM') {
       hollow(group, L.outletRadius, r, 0.2, silver, [0, 0, 0], true);
