@@ -152,7 +152,7 @@ export class VacuumUI {
       g.append(el('rect', { x: x - 23, y: y - 23, width: 46, height: 46, fill: 'transparent', class: 'vac-hit' }));
       if (pump) g.append(el('circle', { cx: x, cy: y, r: 29, class: 'vac-pump-symbol' }));
       else g.append(el('path', { d: 'M ' + (x - 12) + ' ' + (y - 11) + ' L ' + (x + 12) + ' ' + (y + 11) + ' L ' + (x + 12) + ' ' + (y - 11) + ' L ' + (x - 12) + ' ' + (y + 11) + ' Z', class: 'vac-valve-symbol' }));
-      const labelY = pump ? y + 5 : y - (mobile && ['ventM', 'ventL'].includes(id) ? 35 : 18);
+      const labelY = pump ? y + 5 : y - (mobile && ['ventM', 'ventL'].includes(id) ? 45 : 18);
       g.append(el('text', { x: mobile && ['ventM', 'ventL'].includes(id) ? 7 : x, y: labelY, 'text-anchor': mobile && ['ventM', 'ventL'].includes(id) ? 'start' : 'middle', class: 'vac-diagram-code' }, code));
       g.addEventListener('click', () => this.command(id));
       g.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.command(id); } });

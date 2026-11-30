@@ -75,8 +75,31 @@ TMP 정지에는 TV가 닫혀 있어도 GV-M 격리를 요구합니다. 자세�
 실시간 조작을 먼저 검증한 뒤 정지 상태로 캡처합니다. 실제 이송 시간·인터록·대체 렌더러를
 이 검사에 맞춰 바꾸지 않았습니다. 보완한 검사와 전체 검사를 다시 실행합니다.
 
-요청한 명령은 npm run test:fab:model, npm run build:fab:static, npm run test:pages입니다.
-실제 통과 수·실행 환경·변경 파일 전체와 최종 화면은 결과 보고와 검토 PR에 기록합니다.
+### 실행 결과와 검증 범위
+
+기능 변경 커밋 3b755d1의 [GitHub CI 실행](https://github.com/byeongho02-dev/functional-materials/actions/runs/46371225053)은
+성공했습니다. Ubuntu 24.04, Node 22, Playwright 1.58.2 / Chromium 145.0.7632.6 환경입니다.
+
+| 검사 | 결과 |
+| --- | --- |
+| npm run test:fab:model | 30/30 통과 |
+| npm run build:fab, npm run build:fab:static | 통과 · 런타임 CDN/npm import 없는 정적 HTML 생성 |
+| npm run test:fab:browser | 26/26 통과 · 3D/진공/이송/TV/계통도/대체 화면 |
+| npm run test:pages | 학습 모델 검사·정적 검사 3/3·브라우저 44/44 통과 |
+| 생성물 일치 확인 | build:fab:static 후 커밋된 ale-v092-fab.html과 차이 없음 |
+| 기존 ALE 모델·변경 JS 구문·git diff --check | 통과 |
+
+로컬 Chromium 156.0.8078.79에서는 같은 26건 중 24건을 통과한 뒤,
+글꼴 크기 차이로 모바일 계통도의 텍스트 간격이 부족한 2건을 발견했습니다.
+Vent-M/Vent-L 라벨 간격만 더 확보하고 정적 HTML을 다시 생성한 후
+390×844·360×800 두 검사를 모두 재통과했습니다. 이 마지막 수정은 물리 모델·운전 로직을
+바꾸지 않습니다. 정적 진입점의 데스크톱·모바일 이동/3D/fallback/장비 제어도 다시 확인했습니다.
+
+Linkedom을 사용하는 선택적 DOM 검사는 의존성이 없어 생략되며, 실제 DOM·CSS·WebGL은
+위 Playwright 브라우저 검사로 검증했습니다. 정면·측면·절개·투명·분해와 WebGL 미지원 및
+컨텍스트 손실, 이송 중 게이트 닫기 거부, W001→W002 교체·복귀를 포함합니다.
+CI 캡처·JSON은 같은 실행의 icp-preview-test-evidence 아티팩트에 보존했습니다.
+이 표 이후 완료된 추가 로컬 실행 결과는 [검토 PR #15](https://github.com/byeongho02-dev/functional-materials/pull/15)에 기록합니다.
 제조사 장비의 실측 검증이나 실제 기기 운전 지침으로 주장하지 않습니다.
 
 ## 변경 파일
