@@ -41,11 +41,11 @@ npm run preview:fab
 
 ## 구조와 조작
 
-**진공 운전 · Load Lock** 탭에서 Dry Pump, TMP, 러핑·포어라인·게이트·벤트
-밸브와 웨이퍼 반출·투입을 조작합니다. 게시 파일의 직접 진입 주소는
-[ale-v092-fab.html#vacuum](../../ale-v092-fab.html#vacuum)입니다.
-계통도와 장비 3D가 같은 상태를 사용하며, 상세 모델·조작 설명은
-[VACUUM.md](./VACUUM.md)에 있습니다.
+챔버·ALE와 진공 운전·Load Lock을 **하나의 장비 화면**에서 조작합니다.
+Main은 Dry Pump·TMP, Load Lock은 전용 Rotary Pump로 독립 배기합니다.
+기존 #vacuum / #chamber 링크도 같은 통합 화면을 엽니다.
+배관 계통도는 참고 대화상자로 표시하며 공정 상태를 유지합니다.
+상세 조작·가정은 [VACUUM.md](./VACUUM.md)에 있습니다.
 
 12개의 독립 Group: aluminum body, removable liner, planar RF coil, quartz window,
 gas-feed manifold, ESC assembly, focus ring, wafer, transfer slit, exhaust annulus,
@@ -100,7 +100,8 @@ FPS, particle budget, 원자 확대는 독립된 물리 해석을 수행하지 �
 WebGL2가 없거나 context가 소실되면 `software.js`가 **동일한 Three.js Geometry의
 삼각형을 CPU에서 투영**합니다. 월드 평면 절개, 깊이 순서 정렬, 단순 조명,
 카메라 전환, 자유 회전, 부품 분해·숨김을 지원합니다. 정적 이미지로 대체하지 않습니다.
-성능을 위해 공정 중 약 2 Hz로 재투영하고, 정지 중에는 조작할 때 갱신합니다.
+공정·이송·자동 시퀀스 동작 중에는 CPU 렌더링 완료 후 최소 0.75초를 두고 재투영합니다.
+정지 중에는 조작할 때 갱신해 입력 처리를 위한 여유를 확보합니다.
 fallback의 투명면은 painter 정렬이므로 교차 투명면의 정확도는 제한됩니다.
 `?software`로 대체 화면을 수동 확인할 수 있습니다.
 

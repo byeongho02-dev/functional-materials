@@ -27,15 +27,16 @@ test('ready and atmospheric presets expose distinct main, load lock and backing 
   assert.equal(VACUUM_VALVES.length, 8);
 });
 
-test('full automatic pumpdown never connects atmospheric main to TMP or simultaneous roughing lines', () => {
+test('full automatic pumpdown uses separate pumps and never connects atmospheric main to TMP', () => {
   const m = new VacuumSystem('cold'); m.speed = 1; m.startSequence('pumpdown');
   runUntil(m, () => {
-    assert.ok(!(m.valves.roughM && m.valves.roughL));
+    if (m.valves.roughM) assert.ok(m.dryOn);
+    if (m.valves.roughL) assert.ok(m.rotaryOn);
     if (m.valves.gateM) {
       assert.ok(m.pressure.main <= L.handover && m.tmpSpeed >= 0.9);
       assert.ok(m.dryOn && m.valves.foreline && m.pressure.foreline <= L.backing);
     }
-    if (m.valves.roughM || m.valves.roughL) assert.ok(!m.valves.foreline && m.tmpSpeed <= 0.02);
+    if (m.valves.roughM) assert.ok(!m.valves.foreline && m.tmpSpeed <= 0.02);
     return !m.sequence;
   });
   assert.equal(m.processPermission.ok, true);
@@ -43,18 +44,57 @@ test('full automatic pumpdown never connects atmospheric main to TMP or simultan
   assert.ok(m.pressure.main < 5e-4 && m.pressure.loadlock < 0.003);
 });
 
-test('load lock pumpdown preserves isolated main and restores TMP backing', () => {
+test('load lock uses only its rotary pump, preserving main TMP speed, valves, RF and backing', () => {
   const m = new VacuumSystem(); m.speed = 1; const initial = m.pressure.main;
-  m.startSequence('pumpLL'); runUntil(m, () => !m.sequence);
+  const before = { gateM: m.valves.gateM, foreline: m.valves.foreline, dryOn: m.dryOn };
+  m.processPowered = true;
+  m.startSequence('pumpLL'); runUntil(m, () => {
+    assert.equal(m.tmpSpeed, 1); assert.equal(m.tmpOn, true);
+    assert.equal(m.processPowered, true);
+    assert.deepEqual({ gateM: m.valves.gateM, foreline: m.valves.foreline, dryOn: m.dryOn }, before);
+    return !m.sequence;
+  });
   assert.ok(m.pressure.main < initial * 1.1);
   assert.equal(m.valves.gateL, false); assert.equal(m.valves.roughL, false);
   assert.ok(m.dryOn && m.tmpOn && m.valves.foreline && m.valves.gateM);
+  assert.equal(m.transferPermission.ok, false);
+  m.processPowered = false;
   assert.equal(m.transferPermission.ok, true);
   const cold = new VacuumSystem('cold'); cold.speed = 1; cold.startSequence('pumpLL');
   runUntil(cold, () => !cold.sequence);
   assert.equal(cold.pressure.main, 760);
+  assert.equal(cold.pressure.foreline, 760);
+  assert.ok(!cold.dryOn && !cold.tmpOn && cold.rotaryOn);
   assert.equal(cold.valves.gateM, false);
   assert.equal(cold.processPermission.ok, false);
+});
+
+test('dedicated rotary pumping works with Main Dry and TMP off and reaches only its low vacuum floor', () => {
+  const m = new VacuumSystem('cold'); m.speed = 1;
+  assert.equal(m.command('roughL', true).ok, false);
+  m.command('rotary', true); assert.equal(m.command('roughL', true).ok, true);
+  assert.equal(m.command('rotary', false).ok, false);
+  m.tick(80);
+  assert.equal(m.pressure.main, 760); assert.equal(m.pressure.foreline, 760);
+  assert.ok(m.pressure.loadlock >= L.rotaryFloor && m.pressure.loadlock < L.rotaryFloor * 1.01);
+  assert.ok(!m.tmpOn && !m.dryOn);
+  m.command('roughL', false); assert.equal(m.command('rotary', false).ok, true);
+});
+
+test('LL pumpdown and vent do not change Main pressure evolution, backing or process power', () => {
+  const actual = new VacuumSystem(), reference = new VacuumSystem();
+  actual.speed = reference.speed = 1; actual.processPowered = reference.processPowered = true;
+  for (const sequence of ['pumpLL', 'ventLL']) {
+    actual.startSequence(sequence);
+    for (let t = 0; t < 60 && actual.sequence; t += 0.1) {
+      actual.tick(0.1); reference.tick(0.1);
+      assert.equal(actual.pressure.main, reference.pressure.main);
+      assert.equal(actual.pressure.foreline, reference.pressure.foreline);
+      assert.equal(actual.tmpSpeed, 1); assert.equal(actual.processPowered, true);
+      assert.ok(actual.valves.gateM && actual.valves.foreline && actual.dryOn && actual.tmpOn);
+    }
+    assert.equal(actual.sequence, null);
+  }
 });
 
 test('rejected valve and pump commands retain physical state and explain prerequisites', () => {
@@ -163,11 +203,12 @@ test('manual accepted commands stop automation; rejected commands leave the sequ
 test('additional true 3D pump, valve and load lock geometry actuates without changing original parts', () => {
   const chamber = createChamber(), assembly = createVacuumAssembly(chamber.parts.get('wafer'));
   assert.equal(chamber.parts.size, 12);
-  for (const id of ['loadlock', 'door', 'tmp', 'dry', 'pipework', ...VACUUM_VALVES.map(v => v.id)]) {
+  for (const id of ['loadlock', 'door', 'tmp', 'dry', 'rotary', 'pipework', 'loadlock-pipework', ...VACUUM_VALVES.map(v => v.id)]) {
     const part = assembly.parts.get(id); assert.ok(part, id);
     const bounds = new Box3().setFromObject(part);
     assert.ok(!bounds.isEmpty()); assert.ok([...bounds.min.toArray(), ...bounds.max.toArray()].every(Number.isFinite));
   }
+  assert.deepEqual(assembly.parts.get('loadlock-pipework').userData.path, ['loadlock', 'roughL', 'rotary']);
   const m = new VacuumSystem(); m.doorOpen = true; m.waferLocation = 'loadlock'; m.valves.gateL = true;
   assembly.update(m);
   assert.equal(assembly.actuators.get('door').rotation.x, -Math.PI / 2);

@@ -1,174 +1,151 @@
 const { test, expect } = require('@playwright/test');
 const { mkdirSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
-const screenshots = path.resolve('preview/vacuum');
+const screenshots = path.resolve('preview/unified-icp');
 mkdirSync(screenshots, { recursive: true });
 let exceptions;
 test.beforeEach(async ({ page }) => {
-  exceptions = [];
-  page.on('pageerror', error => exceptions.push(error.message));
+  exceptions = []; page.on('pageerror', error => exceptions.push(error.message));
 });
 test.afterEach(() => expect(exceptions).toEqual([]));
-async function open(page, suffix = '#vacuum') {
+async function open(page, suffix = '') {
   await page.goto('/ale-v092-fab-preview.html' + suffix);
   await page.waitForFunction(() => window.__fab?.ready);
-  await expect(page.locator('#vacuum-workspace')).toBeVisible();
+  await page.waitForFunction(() => window.__fab.rig.transition === null);
 }
 const control = (page, id) => page.locator('[data-control="' + id + '"]');
 const sequence = (page, name) => page.locator('[data-sequence="' + name + '"]');
 async function waitSequence(page) {
   await expect.poll(() => page.evaluate(() => window.__fab.vacuum.sequence), { timeout: 20000 }).toBe(null);
 }
-async function pumpdown(page) {
-  await page.locator('#vac-cold-reset').click();
+async function cold(page) {
+  const details = page.locator('details').filter({ has: page.locator('#vac-cold-reset') });
+  await details.locator('summary').click(); await page.locator('#vac-cold-reset').click();
   await page.locator('#vac-speed').selectOption('20');
-  await sequence(page, 'pumpdown').click(); await waitSequence(page);
 }
 
-test('vacuum workspace stops ALE power and shares pump/valve state between diagram and controls', async ({ page }) => {
-  await open(page);
-  expect(await page.evaluate(() => {
-    const f = window.__fab;
-    return !f.clock.playing && !f.clock.plasmaOn && !f.clock.biasOn && f.workspace === 'vacuum';
-  })).toBe(true);
-  await expect(page.locator('#vac-schematic [data-device]')).toHaveCount(10);
-  await expect(page.locator('body')).not.toContainText(/\b(?:OES|IEDF|QMS|CSV)\b|diagnostic/i);
-  await control(page, 'ventM').click();
-  await expect(page.locator('#vac-message')).toHaveClass(/rejected/);
-  await expect(control(page, 'ventM')).toHaveAttribute('aria-pressed', 'false');
-  await page.locator('#vac-schematic [data-device="gateM"]').focus();
-  await page.keyboard.press('Enter');
-  await expect(control(page, 'gateM')).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('#vac-schematic [data-device="gateM"]')).toHaveAttribute('aria-pressed', 'false');
-  await control(page, 'ventM').click();
-  await expect(control(page, 'ventM')).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(() => page.evaluate(() => window.__fab.vacuum.pressure.main)).toBeGreaterThan(1);
-  await page.locator('[data-workspace="chamber"]').click();
+test('one workspace always presents ALE, RF, three pumps, valves, load lock and genuine 3D', async ({ page }) => {
+  await open(page, '#vacuum');
+  await expect(page.locator('[data-workspace]')).toHaveCount(0);
   await expect(page.locator('#viewport')).toBeVisible();
-  await page.locator('#plasma').click();
-  await expect(page.locator('#plasma')).not.toBeChecked();
-  await page.locator('#play').click();
-  expect(await page.evaluate(() => window.__fab.clock.playing)).toBe(false);
+  await expect(page.locator('#stages .stage-button')).toHaveCount(4);
+  await expect(page.locator('#plasma')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Rotary Pump 전원', exact: true })).toBeVisible();
+  expect(await page.evaluate(() => window.__fab.vacuumAssembly.root.visible && window.__fab.vacuumAssembly.parts.size === 15)).toBe(true);
+  expect(await page.evaluate(() => window.__fab.clock.playing && window.__fab.clock.plasmaOn)).toBe(true);
+  await expect(page.locator('body')).not.toContainText(/\b(?:OES|IEDF|QMS|CSV)\b|diagnostic/i);
+  await page.locator('#vac-open-diagram').click();
+  await expect(page.locator('#vac-schematic [data-device]')).toHaveCount(11);
+  await expect(page.locator('[data-path="roughL"]')).toHaveAttribute('data-to', 'rotary');
+  await page.locator('#vac-schematic [data-device="rotary"]').focus();
+  await page.keyboard.press('Enter');
+  await expect(control(page, 'rotary')).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Escape');
+  expect(await page.evaluate(() => window.__fab.clock.playing && window.__fab.clock.plasmaOn)).toBe(true);
 });
 
-test('actual buttons complete atmospheric pumpdown, unloading, loading and return of a new wafer', async ({ page }) => {
+test('LL rotary pumpdown and vent preserve Main source, bias, process clock and TMP operation', async ({ page }) => {
+  await open(page);
+  await page.locator('#vac-speed').selectOption('20');
+  const start = await page.evaluate(() => window.__fab.clock.cycle);
+  await sequence(page, 'pumpLL').click(); await waitSequence(page);
+  expect(await page.evaluate(() => {
+    const f = window.__fab, m = f.vacuum;
+    return m.rotaryOn && m.pressure.loadlock < 0.003 && m.tmpSpeed === 1 &&
+      m.tmpOn && m.dryOn && m.valves.foreline && m.valves.gateM &&
+      f.clock.playing && f.clock.plasmaOn && f.clock.biasOn;
+  })).toBe(true);
+  await control(page, 'gateL').click();
+  await expect(control(page, 'gateL')).toHaveAttribute('aria-pressed', 'false');
+  await sequence(page, 'ventLL').click(); await waitSequence(page);
+  expect(await page.evaluate(() => {
+    const f = window.__fab;
+    return f.vacuum.pressure.loadlock > 700 && f.clock.playing && f.clock.plasmaOn && f.vacuum.tmpSpeed === 1;
+  })).toBe(true);
+  expect(await page.evaluate(() => window.__fab.clock.cycle)).toBeGreaterThanOrEqual(start);
+});
+
+test('Rotary alone evacuates LL while Main and Main pumps remain atmospheric and off', async ({ page }) => {
+  await open(page); await cold(page);
+  await sequence(page, 'pumpLL').click(); await waitSequence(page);
+  expect(await page.evaluate(() => {
+    const m = window.__fab.vacuum;
+    return m.rotaryOn && !m.dryOn && !m.tmpOn && m.pressure.main === 760 &&
+      m.pressure.foreline === 760 && m.pressure.loadlock < 0.003;
+  })).toBe(true);
+  await control(page, 'gateL').click();
+  await expect(control(page, 'gateL')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('cold pumpdown and complete same-wafer / new-wafer transfer retain one equipment scene', async ({ page }) => {
   test.setTimeout(90000);
-  await open(page); await pumpdown(page);
+  await open(page); await cold(page);
+  await sequence(page, 'pumpdown').click(); await waitSequence(page);
   expect(await page.evaluate(() => window.__fab.vacuum.processPermission.ok)).toBe(true);
   await page.locator('#vac-speed').selectOption('1');
+  await control(page, 'gateL').click(); await page.locator('[data-transfer="loadlock"]').click();
   await control(page, 'gateL').click();
-  await page.locator('[data-transfer="loadlock"]').click();
-  await control(page, 'gateL').click();
-  await expect(page.locator('#vac-message')).toContainText('이송이 끝난');
   await expect(control(page, 'gateL')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#vac-speed').selectOption('20');
   await expect(page.locator('#vac-wafer-location')).toContainText('W001 · Load Lock');
   await control(page, 'gateL').click();
   await sequence(page, 'ventLL').click(); await waitSequence(page);
   await page.locator('#vac-door').click();
-  await page.locator('[data-wafer="unload"]').click();
-  await expect(page.locator('#vac-wafer-location')).toContainText('외부');
-  await page.locator('[data-wafer="load"]').click();
+  await page.locator('[data-wafer="unload"]').click(); await page.locator('[data-wafer="load"]').click();
   await expect(page.locator('#vac-wafer-location')).toContainText('W002 · Load Lock');
   await page.locator('#vac-door').click();
   await sequence(page, 'pumpLL').click(); await waitSequence(page);
-  await control(page, 'gateL').click();
-  await page.locator('[data-transfer="main"]').click();
+  await control(page, 'gateL').click(); await page.locator('[data-transfer="main"]').click();
   await expect(page.locator('#vac-wafer-location')).toContainText('W002 · Main Chamber');
   await control(page, 'gateL').click();
-  expect(await page.evaluate(() => window.__fab.vacuum.processPermission.ok)).toBe(true);
-  await page.locator('[data-workspace="chamber"]').click();
   await expect(page.locator('#site-key')).toContainText('W002');
   expect(await page.evaluate(() => window.__fab.clock.time)).toBe(0);
-  await page.locator('#plasma').check(); await page.locator('#bias').check();
-  await page.locator('#play').click();
+  await page.locator('#plasma').check(); await page.locator('#bias').check(); await page.locator('#play').click();
   expect(await page.evaluate(() => window.__fab.clock.playing && window.__fab.clock.plasmaOn)).toBe(true);
 });
 
-test('additional equipment has real 3D geometry, follows valves, orbits and restores the chamber view', async ({ page, browser }) => {
-  await open(page);
-  const original = await page.evaluate(() => window.__fab.camera.position.toArray());
-  await page.locator('[data-equipment-view="3d"]').click();
-  await page.waitForFunction(() => window.__fab.rig.transition === null);
-  expect(await page.evaluate(() => {
-    const a = window.__fab.vacuumAssembly;
-    return a.parts.size === 13 && a.root.visible && [...a.parts.values()].every(g => {
-      let found = false; g.traverse(n => { if (n.isMesh && n.geometry.attributes.position.count > 0) found = true; }); return found;
-    });
-  })).toBe(true);
-  await page.locator('#vac-cutaway').uncheck();
-  expect(await page.evaluate(() => window.__fab.chamber.state.cutaway)).toBe(false);
-  await page.locator('#vac-cutaway').check();
-  await page.locator('#vac-door').click();
-  await expect.poll(() => page.evaluate(() => window.__fab.vacuumAssembly.actuators.get('door').rotation.x)).toBe(-Math.PI / 2);
-  await page.locator('#vac-door').click();
-  await page.screenshot({ path: path.join(screenshots, 'equipment-3d-1440x900.png') });
-  const rect = await page.locator('#viewport').boundingBox();
-  const before = await page.evaluate(() => window.__fab.camera.position.toArray());
-  await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
-  await page.mouse.down(); await page.mouse.move(rect.x + rect.width / 2 + 70, rect.y + rect.height / 2 + 20, { steps: 6 }); await page.mouse.up();
-  expect(await page.evaluate(() => window.__fab.camera.position.toArray())).not.toEqual(before);
-  await expect.poll(() => page.locator('#fps').textContent()).not.toBe('0');
-  writeFileSync(path.join(screenshots, 'render-report.json'), JSON.stringify({
-    browser: browser.version(),
-    ...(await page.evaluate(() => ({
-      mode: window.__fab.mode, observedFPS: document.getElementById('fps').textContent,
-      drawCalls: window.__fab.renderer.info.render.calls, triangles: window.__fab.renderer.info.render.triangles,
-      userAgent: navigator.userAgent,
-    }))),
-    note: 'Observed software-rasterized Chromium, not a real GPU performance guarantee.',
-  }, null, 2) + '\n');
-  await page.locator('[data-workspace="chamber"]').click();
-  await page.waitForFunction(() => window.__fab.rig.transition === null);
-  expect(await page.evaluate(() => window.__fab.vacuumAssembly.root.visible)).toBe(false);
-  const restored = await page.evaluate(() => window.__fab.camera.position.toArray());
-  restored.forEach((value, i) => expect(value).toBeCloseTo(original[i], 6));
-  await expect(page.locator('.part-row')).toHaveCount(12);
-});
-
 for (const [width, height] of [[1366, 768], [1440, 900], [1280, 720], [1024, 768], [768, 1024], [390, 844], [360, 800]]) {
-  test('vacuum layout ' + width + 'x' + height + ' stays usable and produces a browser capture', async ({ page }) => {
+  test('unified equipment layout ' + width + 'x' + height + ', including independent-pump diagram', async ({ page }) => {
     await page.setViewportSize({ width, height }); await open(page);
-    await expect(page.locator('#vac-schematic svg')).toBeVisible();
-    const layout = await page.evaluate(() => ({
+    const dimensions = await page.evaluate(() => ({
       width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight,
-      diagram: document.querySelector('.vac-diagram-panel').getBoundingClientRect().toJSON(),
-      controls: document.querySelector('.vac-control-panel').getBoundingClientRect().toJSON(),
-      state: document.querySelector('.vac-state-panel').getBoundingClientRect().toJSON(),
     }));
-    expect(layout.width).toBeLessThanOrEqual(width + 1);
-    if (width > 1180) expect(layout.height).toBeLessThanOrEqual(height + 1);
-    else {
-      expect(layout.controls.top).toBeGreaterThan(layout.diagram.bottom - 1);
-      expect(layout.state.top).toBeGreaterThan(layout.controls.bottom - 1);
-    }
-    const symbolsFit = await page.locator('#vac-schematic svg').evaluate(svg => {
+    expect(dimensions.width).toBeLessThanOrEqual(width + 1);
+    if (width > 980) expect(dimensions.height).toBeLessThanOrEqual(height + 1);
+    await page.screenshot({ path: path.join(screenshots, 'equipment-' + width + 'x' + height + '.png'), fullPage: width <= 980 });
+    await page.locator('#vac-open-diagram').click();
+    await expect(page.locator('#vac-schematic [data-device]')).toHaveCount(11);
+    const fits = await page.locator('#vac-schematic svg').evaluate(svg => {
       const b = svg.getBoundingClientRect();
       return [...svg.querySelectorAll('[data-device]')].every(node => {
         const r = node.getBoundingClientRect();
         return r.top >= b.top && r.bottom <= b.bottom && r.left >= b.left && r.right <= b.right;
       });
     });
-    expect(symbolsFit).toBe(true);
-    await page.screenshot({ path: path.join(screenshots, 'schematic-' + width + 'x' + height + '.png'), fullPage: width < 641 });
+    expect(fits).toBe(true);
+    await page.screenshot({ path: path.join(screenshots, 'diagram-' + width + 'x' + height + '.png') });
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#viewport')).toBeVisible();
   });
 }
 
-test('WebGL-unavailable environment retains diagram controls and interactive software equipment geometry', async ({ page }) => {
+test('software fallback retains full equipment, rotary controls and coupled process state', async ({ page, browser }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function(type, ...args) { return /webgl/i.test(type) ? null : original.call(this, type, ...args); };
   });
   await open(page);
-  await control(page, 'gateM').click();
-  await expect(control(page, 'gateM')).toHaveAttribute('aria-pressed', 'false');
-  await page.locator('[data-equipment-view="3d"]').click();
   await expect(page.locator('#fallback-note')).toBeVisible();
-  await page.waitForFunction(() => window.__fab.rig.transition === null);
-  await page.screenshot({ path: path.join(screenshots, 'equipment-software-1440x900.png') });
   expect(await page.evaluate(() => window.__fab.mode)).toBe('software');
-  await page.locator('#vac-cutaway').uncheck(); await page.locator('#vac-cutaway').check();
+  await control(page, 'rotary').click();
+  await control(page, 'roughL').click();
+  await expect(control(page, 'roughL')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => window.__fab.clock.plasmaOn)).toBe(true);
+  await page.locator('#cutaway').uncheck(); await page.locator('#cutaway').check();
+  await page.screenshot({ path: path.join(screenshots, 'software-desktop.png') });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: path.join(screenshots, 'equipment-software-390x844.png'), fullPage: true });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: path.join(screenshots, 'software-mobile.png'), fullPage: true });
+  writeFileSync(path.join(screenshots, 'runtime.json'), JSON.stringify({ browser: browser.version(),
+    observedSoftwareFPS: await page.locator('#fps').textContent(), pageExceptions: exceptions,
+    note: 'CPU projection fallback, not a GPU performance guarantee.' }, null, 2) + '\n');
 });

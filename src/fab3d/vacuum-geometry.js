@@ -4,10 +4,11 @@ import { VACUUM_VALVES } from './vacuum-model.js';
 
 export const EQUIPMENT_ANCHORS = Object.freeze({
   loadlock: [-5.45, 1.35, 0], tmp: [3.6, -0.45, 0], dry: [5.9, -0.8, -2],
+  rotary: [-5.7, -1, 3.3],
 });
 export function createVacuumAssembly(waferPrototype) {
   const root = new THREE.Group(); root.name = 'vacuum-system';
-  const parts = new Map(), actuators = new Map(), clipped = [];
+  const parts = new Map(), actuators = new Map();
   const plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.08);
   const silver = new THREE.MeshStandardMaterial({ color: '#9baebc', metalness: 0.86, roughness: 0.32 });
   const dark = new THREE.MeshStandardMaterial({ color: '#344753', metalness: 0.7, roughness: 0.4 });
@@ -17,7 +18,7 @@ export function createVacuumAssembly(waferPrototype) {
   function mesh(g, geometry, material, p = [0, 0, 0], clip = false, moving = false) {
     const m = new THREE.Mesh(geometry, material.clone()); m.position.set(...p);
     m.userData = { component: g.name, batch: material.uuid, clip, moving };
-    g.add(m); if (clip) clipped.push(m.material); return m;
+    g.add(m); return m;
   }
   const box = (g, size, mat, p, clip = false, moving = false) => mesh(g, new THREE.BoxGeometry(...size), mat, p, clip, moving);
   const cylinder = (g, r, h, mat, p, clip = false, moving = false) => mesh(g, new THREE.CylinderGeometry(r, r, h, 40), mat, p, clip, moving);
@@ -26,7 +27,9 @@ export function createVacuumAssembly(waferPrototype) {
   tube(line, [[1.96, -0.42, 0], [2.6, -0.55, 0], [3.15, -0.55, 0], [3.6, -0.55, 0]], 0.24);
   tube(line, [[3.9, -1.6, 0], [4.3, -1.8, -0.65], [4.75, -1.9, -1.1], [5, -2.05, -2.6]], 0.105);
   tube(line, [[1.15, -0.45, -1.95], [1.6, -1.6, -2.5], [2.3, -2.05, -2.6], [5, -2.05, -2.6]], 0.11);
-  tube(line, [[-5.45, -0.55, -1.45], [-5.45, -1.6, -2.6], [-3.5, -2.05, -2.6], [5, -2.05, -2.6]], 0.1);
+  const llLine = part('loadlock-pipework');
+  llLine.userData.path = ['loadlock', 'roughL', 'rotary'];
+  tube(llLine, [[-5.45, -0.55, 1.45], [-5.3, -1.35, 2], [-5.3, -1.6, 2.45], [-5.3, -1.6, 3.05]], 0.1);
   tube(line, [[5, -2.05, -2.6], [5.55, -2.05, -2.6], [5.75, -1.8, -2.45]], 0.14);
   tube(line, [[2.22, 1.55, -0.5], [2.8, 1.55, -0.5], [3.1, 1.9, -0.5]], 0.06);
   tube(line, [[-6.9, 0.5, -0.3], [-7.45, 0.5, -0.3], [-7.6, 0.85, -0.3]], 0.06);
@@ -74,10 +77,22 @@ export function createVacuumAssembly(waferPrototype) {
   for (let i = 0; i < 8; i++) box(dry, [0.075, 0.15, 1.65], silver, [5.3 + i * 0.16, -0.95, -2]);
   const dryLamp = mesh(dry, new THREE.SphereGeometry(0.065, 8, 6), new THREE.MeshBasicMaterial({ color: '#617581' }), [6.4, -0.72, -1.48], false, true);
   actuators.set('dryLamp', dryLamp);
+  const rotary = part('rotary');
+  box(rotary, [2.0, 0.16, 1.25], dark, [-5.7, -2.32, 3.3]);
+  const canister = cylinder(rotary, 0.47, 1.0, silver, [-6.1, -1.75, 3.3]); canister.rotation.z = Math.PI / 2;
+  const motor = cylinder(rotary, 0.36, 0.88, pumpBlue, [-5.18, -1.75, 3.3]); motor.rotation.z = Math.PI / 2;
+  box(rotary, [0.65, 0.14, 0.3], dark, [-6.1, -1.15, 3.3]);
+  for (let i = 0; i < 6; i++) {
+    const fin = mesh(rotary, new THREE.TorusGeometry(0.37, 0.025, 5, 24), dark, [-5.5 + i * 0.12, -1.75, 3.3]);
+    fin.rotation.y = Math.PI / 2;
+  }
+  tube(rotary, [[-6.3, -1.35, 3.3], [-6.3, -0.95, 3.3], [-6.6, -0.95, 3.3]], 0.07);
+  const rotaryLamp = mesh(rotary, new THREE.SphereGeometry(0.065, 8, 6), new THREE.MeshBasicMaterial({ color: '#617581' }), [-5.2, -1.43, 3.56], false, true);
+  actuators.set('rotaryLamp', rotaryLamp);
 
   const positions = {
     gateM: [2.8, -0.55, 0], foreline: [4.75, -1.9, -1.1],
-    roughM: [2.3, -2.05, -2.6], roughL: [-3.5, -2.05, -2.6],
+    roughM: [2.3, -2.05, -2.6], roughL: [-5.3, -1.6, 2.45],
     ventM: [2.8, 1.55, -0.5], ventL: [-7.45, 0.5, -0.3], ventF: [5, -1.25, -3],
   };
   for (const v of VACUUM_VALVES.filter(v => v.id !== 'gateL')) {
@@ -133,6 +148,7 @@ export function createVacuumAssembly(waferPrototype) {
     hinge.rotation.x = model.doorOpen ? -Math.PI / 2 : 0;
     rotor.rotation.y = model.rotorAngle;
     dryLamp.material.color.set(model.dryOn ? '#8ae1bc' : '#617581');
+    rotaryLamp.material.color.set(model.rotaryOn ? '#8ae1bc' : '#617581');
     wafer.visible = !!model.transfer || model.waferLocation === 'loadlock';
     wafer.position.set(-5.45 * model.waferTravel, 0, 0);
   }
