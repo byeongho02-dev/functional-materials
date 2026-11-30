@@ -1,0 +1,27 @@
+/* Reusable teaching components, using the electromagnetic lab's shared tokens.
+   Opt in with learning-story; the reference page and other lessons are untouched. */
+.learning-story .story-primer{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin:1.5rem 0;border-top:1px solid var(--ml-line);padding-top:1.5rem}
+.learning-story :is(.story-primer,.story-principle,.story-application) h3{font-size:1.125rem;font-weight:550;margin:0 0 .75rem;color:var(--ml-text)}
+.learning-story :is(.story-primer,.story-principle,.story-application,.story-experiment) p{font-size:1rem;line-height:1.85;color:var(--ml-muted);margin:0}
+.learning-story .story-primer dl{margin:0}.learning-story .story-primer dl>div{margin:0 0 .875rem;padding-left:1rem;border-left:1px solid var(--ml-line)}
+.learning-story .story-primer dt{font-size:1rem;color:var(--ml-accent);font-weight:550}.learning-story .story-primer dd{font-size:1rem;line-height:1.8;color:var(--ml-muted);margin:.25rem 0 0}
+.learning-story .story-analogy{margin-top:.5rem}.learning-story .story-analogy summary{font-size:.875rem;font-weight:500;color:var(--ml-muted)}
+.learning-story .story-principle{margin:1.5rem 0}.learning-story .story-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.learning-story .story-flow li{padding-left:1rem;border-left:1px solid var(--ml-line)}.learning-story .story-flow h4{font-size:.875rem;font-weight:550;color:var(--ml-accent);margin:0 0 .4rem}
+.learning-story .story-experiment{display:flex;align-items:baseline;gap:1.5rem;margin:1.5rem 0;padding:1rem 0;border-top:1px solid var(--ml-line);border-bottom:1px solid var(--ml-line)}
+.learning-story .story-experiment strong{font-size:.875rem;color:var(--ml-accent);white-space:nowrap;font-weight:550}
+.learning-story .story-comparison{border-top:1px solid var(--ml-line);margin:1.5rem 0}.learning-story .story-comparison summary{font-size:.875rem;font-weight:500;color:var(--ml-muted)}
+.learning-story .story-comparison table{width:100%;table-layout:fixed;border-collapse:collapse;margin:.75rem 0;font-size:.875rem;color:var(--ml-muted);overflow-wrap:anywhere}
+.learning-story .story-comparison caption{text-align:left;font-size:1rem;margin:0 0 .75rem;color:var(--ml-text)}
+.learning-story .story-comparison :is(th,td){text-align:left;vertical-align:top;padding:.75rem .75rem .75rem 0;border-bottom:1px solid var(--ml-line);font-weight:400}
+.learning-story .story-comparison th{color:var(--ml-text)}.learning-story .story-comparison p{font-size:.875rem;line-height:1.8;color:var(--ml-muted)}
+.learning-story .story-chart-reading{font-size:1rem;line-height:1.85;color:var(--ml-muted);margin:.75rem 0 1rem}
+.learning-story .story-application{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:1.5rem;margin:1.5rem 0;padding:1.5rem 0;border-bottom:1px solid var(--ml-line)}
+.learning-story .story-application h3{margin:0}
+.learning-story .story-tellback{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--ml-line)}
+.learning-story .story-tellback h4{font-size:.875rem;font-weight:550;color:var(--ml-accent);margin:0 0 .75rem}
+.learning-story .story-tellback details{margin-top:.5rem}.learning-story .story-tellback summary{font-size:.875rem;font-weight:500;color:var(--ml-muted)}
+.learning-story .story-tellback details p{font-size:1rem;color:var(--ml-muted)}
+.learning-story .story-evidence h4{font-size:1rem;font-weight:550;color:var(--ml-text)}.learning-story .story-evidence a{color:var(--ml-accent);text-underline-offset:4px;overflow-wrap:anywhere}
+.learning-story .story-evidence li p{font-size:.875rem;margin:.25rem 0 1rem}
+@media(max-width:760px){.learning-story .story-primer,.learning-story .story-flow,.learning-story .story-application{grid-template-columns:1fr;gap:1rem}.learning-story .story-experiment{display:block}.learning-story .story-experiment strong{display:block;margin-bottom:.5rem}}
