@@ -61,3 +61,25 @@ test('the published static entry retains the no-WebGL software fallback', async 
   expect(await page.evaluate(() => window.__fab.chamber.state.cutaway)).toBe(false);
   expect(errors).toEqual([]);
 });
+
+test('published vacuum deep link runs the new equipment controls without remote assets', async ({ page }) => {
+  const errors = [], external = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => { if (/^https?:/.test(request.url()) && !request.url().startsWith('http://127.0.0.1:4174/')) external.push(request.url()); });
+  await page.goto('/ale-v092-fab.html#vacuum');
+  await page.waitForFunction(() => window.__fab?.ready);
+  await expect(page.locator('#vacuum-workspace')).toBeVisible();
+  await expect(page.locator('#vac-schematic [data-device]')).toHaveCount(10);
+  await expect(page.getByRole('button', { name: 'Dry Pump 전원', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'TMP 전원', exact: true })).toBeVisible();
+  await page.locator('#vac-cold-reset').click();
+  await page.locator('#vac-speed').selectOption('20');
+  await page.locator('[data-sequence="pumpdown"]').click();
+  await expect.poll(() => page.evaluate(() => window.__fab.vacuum.sequence), { timeout: 20000 }).toBe(null);
+  expect(await page.evaluate(() => window.__fab.vacuum.transferPermission.ok)).toBe(true);
+  await page.locator('[data-equipment-view="3d"]').click();
+  await page.waitForFunction(() => window.__fab.rig.transition === null);
+  expect(await page.evaluate(() => window.__fab.vacuumAssembly.root.visible)).toBe(true);
+  await expect(page.locator('#renderer-mode')).toContainText('WEBGL');
+  expect(errors).toEqual([]); expect(external).toEqual([]);
+});
