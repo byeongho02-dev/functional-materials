@@ -29,6 +29,9 @@ for(const [width,height]of [[1440,1000],[1280,900],[768,1024],[390,844],[360,800
         await page.locator('#gasOptions').evaluate(el=>el.open=true);await input('gasSize',1.3);await expect(page.locator('#entryComparison')).toContainText('통과 제한');await expect(page.locator('#liveResults')).toContainText('0.0%');
         await input('gasSize',.65);await input('gasPressure',1);await page.locator('#nextScene').click();await expect(page.locator('#componentReadout')).toContainText('교환');
         await expect(page.locator('#liveResults')).toContainText('평형 목표');
+        await expect(page.locator('#entryFigure')).toBeVisible();
+        if(width>850)await expect.poll(()=>page.locator('#mofLab .lab-grid').evaluate(e=>{const a=e.querySelector('.stage-shell').getBoundingClientRect(),b=e.querySelector('.explanation-column').getBoundingClientRect();return Math.abs(a.height-b.height);})).toBeLessThan(125);
+        if(capture)await page.locator('#gasOptions').screenshot({path:'preview/remaining-review/mof/'+size+'/gas-controls.png'});
       }
       if(c===8){await page.locator('[data-application="4"]').click();await expect(page.locator('#componentReadout')).toContainText('신호');}
       if(capture)await page.locator('#mofLab .lab-grid').screenshot({path:'preview/remaining-review/mof/'+size+'/chapter-'+(c+1)+'.png'});

@@ -185,6 +185,8 @@
   function result(label,value,note='',compact=false){return `<div class="result"><small>${label}</small><b${compact?' class="compact"':''}>${value}</b><span>${note}</span></div>`;}
   function range(id,label,min,max,step,value,note=''){return `<label class="field" for="${id}"><span class="field-title">${label}<output id="${id}Value"></output></span><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>${note?'<p class="control-note">'+note+'</p>':''}`;}
   function controls(){
+    // Long optional gas controls belong below the two balanced primary columns.
+    $('gasOptions')?.remove();
     const c=state.chapter;let html='';
     $('interactionCard').hidden=false;
     $('controlTitle').textContent=c<3?'이해의 핵심':'직접 바꿔 보기';
@@ -197,7 +199,10 @@
     if(c===6)html='<label class="check-field"><input id="internalSurface" type="checkbox"'+(state.internal?' checked':'')+'> 내부 표면 강조</label><div class="court-analogy" aria-label="농구장 약 7개의 면적 비유">'+Array.from({length:7},()=>'<i class="court" aria-hidden="true"></i>').join('')+'</div>';
     if(c===7)html=range('gasPressure','압력 높이기',0,5,.1,state.pressure)+'<details class="extra-options" id="gasOptions"><summary>온도·분자 크기도 바꿔 보기</summary>'+range('gasTemperature','온도 지수',.6,1.8,.05,state.temperature)+range('gasSize','분자 크기 / 입구 폭',.2,1.4,.05,state.size)+'<div class="entry-figure" id="entryFigure" role="img"><span class="entry-wall entry-left"></span><span class="entry-wall entry-right"></span><span id="entryMolecule" class="entry-molecule"></span><span class="entry-width">입구 폭 = 1</span></div><p id="entryComparison" class="control-note"></p>'+'<div class="choice-group" role="group" aria-label="가상 단일 기체의 친화력 선택"><button type="button" data-species="A" aria-pressed="'+(state.species==='A')+'">기체 A · 잘 붙음</button><button type="button" data-species="B" aria-pressed="'+(state.species==='B')+'">기체 B · 덜 붙음</button></div><p class="control-note">같은 조건에서 각각 따로 넣은 가상 기체를 비교합니다. 압력·온도는 물리 단위가 없는 모형값입니다.</p><p id="gasAdvancedResults" class="control-note"></p></details>';
     if(c===8)html='<div class="application-options" role="group" aria-label="MOF 활용 분야">'+M.applications.map((a,i)=>`<button type="button" data-application="${i}" aria-pressed="${state.application===i}">${a.name}</button>`).join('')+'</div><p id="applicationWhy" class="control-note"></p>';
-    $('chapterControls').innerHTML=html;results();
+    $('chapterControls').innerHTML=html;
+    const extra=$('gasOptions');
+    if(extra){extra.classList.add('full-width-controls');root.querySelector('.lab-grid').after(extra);}
+    results();
   }
   function results(){
     const c=state.chapter;let html='';
