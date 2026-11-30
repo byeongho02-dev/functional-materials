@@ -48,6 +48,9 @@ test('oxide chemistry, residual layer, energy window and all charts share the di
   expect(await metric(page, 'residualLayer')).toBeGreaterThan(1);
   await page.locator('#process-chart').selectOption('layers');
   await page.locator('#process-chart-canvas').screenshot({ path: dir + '/oxide-residual-layer.png' });
+  await page.locator('#process-recipe').evaluate(e => { e.open = false; });
+  await page.locator('#viewport').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: dir + '/desktop-recipe-surface-analysis.png', fullPage: true });
   expect(errors).toEqual([]);
 });
 
@@ -109,5 +112,6 @@ test('mobile software view keeps both new principle views, stepping and recipe c
   await page.locator('#process-chart').selectOption('energy'); await page.locator('#process-chart-canvas').scrollIntoViewIfNeeded();
   await page.locator('#process-chart-canvas').screenshot({ path: dir + '/mobile-energy-window.png' });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: dir + '/mobile-recipe-surface-analysis.png', fullPage: true });
   expect(errors).toEqual([]);
 });

@@ -190,7 +190,7 @@ $('particle-budget').addEventListener('input', event => {
 function updatePowerNote() {
   const permission = vacuum.processPermission;
   const note = !permission.ok ? permission.reason : !clock.model ? '선택 조합의 반응 모형 미지원 · 장비 조작과 분리해 검토하세요.' :
-    !clock.plasmaOn ? 'Source OFF · 신규 활성종 생성 정지. 중성 기체와 구별하세요.' : !clock.biasOn ? 'Bias OFF · 추가 방향성 제거 정지. Bulk 이온과 자연 쉬스까지 사라지는 것은 아닙니다.' : 'Source는 활성종 공급, Bias는 추가 가속을 비교합니다. 실제 플라즈마에서는 상호 영향을 줍니다.';
+    !clock.plasmaOn ? 'Source OFF · 신규 활성종 생성 정지. 중성 기체와 구별하세요.' : !clock.biasOn ? 'Bias OFF · 추가 방향성 제거 정지. 실제 이온 에너지가 0이라는 뜻은 아니며, Bulk 이온·자연 쉬스는 남을 수 있습니다.' : 'Source는 활성종 공급, Bias는 추가 가속을 비교합니다. 실제 플라즈마에서는 상호 영향을 줍니다.';
   if ($('power-note').textContent !== note) $('power-note').textContent = note;
 }
 function updatePower() {
@@ -232,7 +232,7 @@ SITES.forEach(site => { const option = document.createElement('option'); option.
 function selectSite(id) { selectedSite = id; $('site').value = id; dirty = true; }
 $('site').addEventListener('change', event => selectSite(event.target.value));
 const surfaceView = new SurfaceView($('surface'), selectSite);
-const eventLabels = { arrival: '입사', adsorption: '표면 흡착', activation: '활성화', removal: '제거', exhaust: '배기' };
+const eventLabels = { arrival: '입사', adsorption: '표면 흡착', 'ion-arrival': 'Ar⁺ 입사', activation: '활성화', removal: '제거', exhaust: '배기' };
 for (const [type, label] of Object.entries(eventLabels)) {
   const li = document.createElement('li'); li.dataset.event = type; li.innerHTML = `<span>${label}</span><small>대기</small>`; $('event-list').append(li);
 }
@@ -324,7 +324,7 @@ let last = performance.now();
 let lastSoftware = 0;
 let uiAt = 0;
 let fpsAt = last;
-let renderedFrames = 0;
+let renderedFrames = 0, totalDraws = 0, lastPaintState = '';
 let liveParticles = [];
 let frameHandle;
 document.addEventListener('visibilitychange', () => { last = performance.now(); });
@@ -366,10 +366,12 @@ function frame(now) {
     const layer = particleLayers[p.kind]; layer.positions.set([p.x, p.y, p.z], layer.count++ * 3);
   }
   for (const layer of Object.values(particleLayers)) { layer.geometry.setDrawRange(0, layer.count); layer.geometry.attributes.position.needsUpdate = true; }
+  const paintState = [clock.cycle, clock.time, clock.plasmaOn, clock.biasOn, selectedSite, ...Object.values(vacuum.pressure).map(p => p.toExponential(2))].join(':');
+  if (paintState !== lastPaintState) dirty = true;
   const animating = clock.playing || vacuum.sequence || vacuum.transfer;
-  if (viewport.clientWidth && (mode === 'webgl' || dirty || (animating && now - lastSoftware > 750))) {
+  if (viewport.clientWidth && (dirty || (animating && (mode === 'webgl' || now - lastSoftware > 750)))) {
     if (mode === 'software') { renderer.render(scene, camera, liveParticles); lastSoftware = performance.now(); } else renderer.render(scene, camera);
-    renderedFrames++; dirty = false;
+    renderedFrames++; totalDraws++; lastPaintState = paintState; dirty = false;
   }
   const external = EXTERNAL_COMPONENTS.find(item => item.id === selectedPart);
   const partWorld = (external ? new THREE.Vector3(...external.anchor) : chamber.anchor(selectedPart)).project(camera);
@@ -415,13 +417,23 @@ function frame(now) {
   frameHandle = requestAnimationFrame(frame);
 }
 window.__fab = { clock, chamber, camera, vacuum, vacuumAssembly, processUI, surfaceView, equipmentLayout: EQUIPMENT_LAYOUT,
-  get rig() { return rig; }, get mode() { return mode; },
+  get drawCount() { return totalDraws; }, get rig() { return rig; }, get mode() { return mode; },
   get particles() { return liveParticles; }, get renderer() { return renderer; }, get selectedSite() { return selectedSite; }, ready: true };
 frameHandle = requestAnimationFrame(frame);
-window.addEventListener('pagehide', () => {
-  cancelAnimationFrame(frameHandle); controls.dispose(); renderer.dispose();
-  vacuumUI.dispose(); vacuumAssembly.dispose(); chamber.dispose();
-  processUI.dispose();
-  environment?.dispose(); for (const layer of Object.values(particleLayers)) { layer.geometry.dispose(); layer.mesh.material.dispose(); } spriteTexture.dispose();
-  siteMarkers.geometry.dispose(); siteMarkers.material.dispose();
-}, { once: true });
+let cachedPage = false, disposedPage = false;
+window.addEventListener('pagehide', event => {
+  cancelAnimationFrame(frameHandle);
+  if (event.persisted) { cachedPage = true; return; }
+  if (disposedPage) return;
+  disposedPage = true;
+  controls.dispose(); renderer.dispose();
+  vacuumUI.dispose(); vacuumAssembly.dispose(); chamber.dispose(); processUI.dispose();
+  environment?.dispose();
+  for (const layer of Object.values(particleLayers)) { layer.geometry.dispose(); layer.mesh.material.dispose(); }
+  spriteTexture.dispose(); siteMarkers.geometry.dispose(); siteMarkers.material.dispose();
+});
+window.addEventListener('pageshow', event => {
+  if (!event.persisted || !cachedPage || disposedPage) return;
+  cachedPage = false; last = performance.now(); dirty = true;
+  frameHandle = requestAnimationFrame(frame);
+});
