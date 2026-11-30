@@ -54,7 +54,7 @@ throttle/pumping line, RF bias feed. 본체에는 슬롯 개구부가 있고 이
 분해 슬라이더로 부품을 이동하고 체크박스로 각각 숨길 수 있습니다.
 
 - 드래그: 자유 회전. 휠/핀치: 확대. Shift + 드래그: 이동.
-- 카메라: Orbit / Front cutaway / Top / Wafer. 약 0.75초 보간 전환.
+- 카메라: Orbit / Front cutaway / Side / Top / Wafer. 약 0.75초 보간 전환.
 - 뷰포트에 키보드 포커스 후 방향키: 회전. `+` / `-`: 확대/축소.
 - 절개: 본체·라이너·플랜지에 공통 월드 공간 평면 적용.
 - 투명: 외벽 opacity와 depthWrite를 함께 전환. 투명 창은 별도 정렬.
@@ -130,6 +130,10 @@ plasma OFF / bias OFF, 4단계, 입자 상한·반응 독립성, 제외 패널,
 
 아래 자료에서 일반적인 ICP 구성 관계만 참고했습니다. 도면의 치수·형상을
 추적하거나 이미지/스크린샷/CAD를 복사하지 않았습니다.
+
+Main 하부 TMP·TV/GV-M 구분, RF·가스·게이지 연결 보강의 검토 결과와 참고자료는
+[EQUIPMENT-REVIEW.md](./EQUIPMENT-REVIEW.md)에 추가했습니다. 원본 소스는
+`equipment-layout.js`의 공통 배치를 챔버·진공 Geometry·배기 표시에 공유합니다.
 
 - [Lam Research Kiyo product family](https://www.lamresearch.com/product/kiyo-product-family/):
   산업용 conductor etch / ICP 계열의 맥락. 이 preview를 Kiyo 복제 모델로 취급하지 않습니다.

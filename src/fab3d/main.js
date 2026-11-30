@@ -186,6 +186,11 @@ $('explode').addEventListener('input', event => {
 $('particle-budget').addEventListener('input', event => {
   budget = Number(event.target.value); $('budget-value').textContent = String(budget); $('particle-max').textContent = String(budget); dirty = true;
 });
+function updatePowerNote() {
+  const permission = vacuum.processPermission;
+  const note = !permission.ok ? permission.reason : !clock.plasmaOn ? 'Source OFF · 새 입사와 표면 제거가 정지됩니다.' : !clock.biasOn ? 'Bias OFF · 흡착 유지, 방향성 활성화·제거 정지.' : 'Source와 bias는 독립적으로 제어됩니다.';
+  if ($('power-note').textContent !== note) $('power-note').textContent = note;
+}
 function updatePower() {
   const permission = vacuum.processPermission;
   if (($('plasma').checked || $('bias').checked) && !permission.ok) {
@@ -196,8 +201,7 @@ function updatePower() {
   vacuum.processPowered = clock.plasmaOn || clock.biasOn;
   $('source-status').textContent = clock.plasmaOn ? 'ICP SOURCE ON' : 'ICP SOURCE OFF';
   $('source-dot').style.background = clock.plasmaOn ? '' : '#687986';
-  $('power-note').textContent = !clock.plasmaOn ? 'Source OFF · 새 입사와 표면 제거가 정지됩니다.' : !clock.biasOn ? 'Bias OFF · 흡착 유지, 방향성 활성화·제거 정지.' : 'Source와 bias는 독립적으로 제어됩니다.';
-  if (!permission.ok) $('power-note').textContent = permission.reason;
+  updatePowerNote();
   dirty = true;
 }
 $('plasma').addEventListener('change', updatePower);
@@ -249,8 +253,9 @@ function stopProcess() {
 }
 function enforceVacuumInterlock() {
   if (!vacuum.processPermission.ok && (clock.plasmaOn || clock.biasOn || clock.playing)) {
-    stopProcess(); $('power-note').textContent = vacuum.processPermission.reason;
+    stopProcess();
   }
+  updatePowerNote();
 }
 const equipmentLabels = Object.entries(EQUIPMENT_ANCHORS).map(([id, anchor]) => {
   const label = document.createElement('span'); label.className = 'equipment-label'; label.hidden = true;
