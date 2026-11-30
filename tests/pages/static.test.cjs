@@ -3,6 +3,15 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
+test('learning navigation and HCP inline JavaScript remain executable', () => {
+  for (const file of ['index.html', 'learning-hcp.html']) {
+    const html = fs.readFileSync(file, 'utf8');
+    const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+    assert.ok(scripts.length, file);
+    for (const script of scripts) assert.doesNotThrow(() => new vm.Script(script[1], { filename: file }));
+  }
+});
+
 test('published entry has inline executable JavaScript and styles with no unresolved development imports', () => {
   const html = fs.readFileSync('ale-v092-fab.html', 'utf8');
   assert.match(html, /<!doctype html>/i);
