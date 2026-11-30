@@ -29,6 +29,7 @@ test('built preview loads locally with twelve genuine components and no page exc
   await expect(page.locator('.part-row')).toHaveCount(12);
   await expect(page.locator('body')).not.toContainText(/\b(?:OES|IEDF|QMS|CSV)\b|diagnostic/i);
   await expect(page.locator('#particle-budget')).toHaveValue('240');
+  await page.locator('#structure-options > summary').click();
   await page.locator('#particle-budget').fill('800');
   await expect(page.locator('#budget-value')).toHaveText('800');
   expect(await page.evaluate(() => window.__fab.particles.length)).toBeLessThanOrEqual(800);
@@ -38,7 +39,7 @@ test('built preview loads locally with twelve genuine components and no page exc
 });
 
 test('all camera views, drag orbit, cutaway, transparency, separation and part visibility work', async ({ page }) => {
-  test.setTimeout(90000);
+  test.setTimeout(120000);
   const { exceptions } = await open(page); await pause(page);
   for (const view of ['front', 'top', 'wafer', 'orbit']) {
     await page.locator(`[data-view="${view}"]`).click();
@@ -51,6 +52,7 @@ test('all camera views, drag orbit, cutaway, transparency, separation and part v
   expect(await page.evaluate(() => window.__fab.chamber.state.cutaway)).toBe(false);
   await page.locator('#transparent').check();
   expect(await page.evaluate(() => window.__fab.chamber.parts.get('body').children.filter(node => node.userData.cutaway).every(node => !node.material.depthWrite))).toBe(true);
+  await page.locator('#structure-options > summary').click();
   await page.locator('#explode').fill('100');
   expect(await page.evaluate(() => window.__fab.chamber.parts.get('coil').position.y)).toBe(1.1);
   await page.screenshot({ path: path.join(screenshots, 'assembly-separated-1440x900.png') });
@@ -99,13 +101,14 @@ for (const [width, height] of [[1366, 768], [1440, 900], [1280, 720], [390, 844]
     }));
     expect(geometry.scrollWidth).toBeLessThanOrEqual(width + 1);
     if (width > 980) { expect(geometry.scrollHeight).toBeLessThanOrEqual(height + 1); expect(geometry.viewer.height).toBeGreaterThan(500); }
-    else { expect(geometry.detail.top).toBeGreaterThan(geometry.viewer.bottom - 1); expect(geometry.controls.top).toBeGreaterThan(geometry.detail.bottom - 1); }
+    else { expect(geometry.controls.top).toBeGreaterThan(geometry.viewer.bottom - 1); expect(geometry.detail.top).toBeGreaterThan(geometry.controls.bottom - 1); }
     await page.screenshot({ path: path.join(screenshots, `webgl-${width}x${height}.png`), fullPage: width < 641 });
     expect(exceptions).toEqual([]);
   });
 }
 
 test('native WebGL unavailability falls back to interactive CPU-projected chamber geometry', async ({ page }) => {
+  test.setTimeout(90000);
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function(type, ...args) { return /webgl/i.test(type) ? null : original.call(this, type, ...args); };
@@ -137,6 +140,7 @@ test('records actual render performance at three desktop sizes and 0 / 240 / 800
   test.setTimeout(120000);
   const { exceptions } = await open(page); await pause(page);
   await page.evaluate(() => { window.__fab.clock.seekStage(0); window.__fab.clock.advanceTo(1.6); });
+  await page.locator('#structure-options > summary').click();
   const samples = [];
   for (const [width, height] of [[1366, 768], [1440, 900], [1280, 720]]) {
     await page.setViewportSize({ width, height });

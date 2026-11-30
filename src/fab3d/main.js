@@ -18,12 +18,9 @@ const scene = new THREE.Scene();
 scene.add(chamber.root);
 const vacuum = new VacuumSystem();
 const vacuumAssembly = createVacuumAssembly(chamber.parts.get('wafer'));
-vacuumAssembly.root.visible = false;
+vacuumAssembly.root.visible = true;
 scene.add(vacuumAssembly.root);
-let workspace = 'chamber';
-let equipmentView = 'schematic';
-let vacuumUI, chamberPose;
-let savedExploded = 0;
+let vacuumUI;
 let currentWaferId = vacuum.waferId;
 const partPreferences = new Map(COMPONENTS.map(part => [part.id, true]));
 const camera = new THREE.PerspectiveCamera(37, 1, 0.1, 80);
@@ -48,7 +45,7 @@ function attachControls() {
   controls.enableDamping = true;
   controls.dampingFactor = 0.09;
   controls.minDistance = 3.2;
-  controls.maxDistance = workspace === 'vacuum' ? 35 : 21;
+  controls.maxDistance = 45;
   controls.maxPolarAngle = Math.PI * 0.88;
   controls.addEventListener('start', () => rig?.cancel());
   controls.addEventListener('change', () => { dirty = true; });
@@ -104,7 +101,7 @@ rimLight.position.set(-5, 3, -3); scene.add(rimLight);
 const warmLight = new THREE.DirectionalLight('#eec4a2', 1.0);
 warmLight.position.set(5, 1, -2); scene.add(warmLight);
 const grid = new THREE.GridHelper(12, 24, '#536d7a', '#344a58');
-grid.position.y = -2.12; grid.material.transparent = true; grid.material.opacity = 0.17; scene.add(grid);
+grid.position.y = -2.7; grid.material.transparent = true; grid.material.opacity = 0.17; scene.add(grid);
 const glow = new THREE.Mesh(new THREE.SphereGeometry(1.75, 28, 18), new THREE.MeshBasicMaterial({ color: '#94cee9', transparent: true, opacity: 0.027, side: THREE.BackSide, depthWrite: false }));
 glow.position.y = 1.2; glow.scale.y = 0.48; glow.renderOrder = 2; glow.userData.softwareSkip = true; scene.add(glow);
 const sheath = new THREE.Mesh(new THREE.CylinderGeometry(1.47, 1.47, 0.045, 64), new THREE.MeshBasicMaterial({ color: '#e6af7e', transparent: true, opacity: 0.075, depthWrite: false }));
@@ -137,7 +134,7 @@ function resize() {
   if (!w || !h || !renderer) return;
   const aspectChanged = Math.abs(camera.aspect - w / h) > 1e-5;
   camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); dirty = true;
-  if (aspectChanged && workspace === 'vacuum' && equipmentView === '3d' && rig?.current === 'equipment') equipmentCamera();
+  if (aspectChanged && rig?.current === 'equipment') equipmentCamera();
 }
 new ResizeObserver(resize).observe(viewport);
 resize();
@@ -149,6 +146,7 @@ function selectPart(id) {
   $('part-title').textContent = part.name;
   $('part-material').textContent = part.material;
   $('part-description').textContent = part.note;
+  document.getElementById('part-inspector')?.setAttribute('open', '');
   $('part-label-text').textContent = part.name;
   document.querySelectorAll('.part-row').forEach(row => row.classList.toggle('active', row.dataset.part === id));
   dirty = true;
@@ -159,7 +157,9 @@ for (const [i, component] of COMPONENTS.entries()) {
   input.setAttribute('aria-label', `${component.name} 표시`);
   input.addEventListener('change', () => {
     partPreferences.set(component.id, input.checked);
-    chamber.setVisible(component.id, input.checked); dirty = true;
+    if (component.id === 'pump') vacuumAssembly.parts.get('pipework').visible = input.checked;
+    else chamber.setVisible(component.id, input.checked);
+    dirty = true;
   });
   const button = document.createElement('button'); button.title = component.ko;
   const index = document.createElement('span'); index.className = 'part-index'; index.textContent = String(i + 1).padStart(2, '0');
@@ -169,13 +169,14 @@ for (const [i, component] of COMPONENTS.entries()) {
 selectPart('liner');
 
 function setView(name) {
-  rig.setView(name, reducedMotion);
-  if (name === 'front' || name === 'wafer') { $('cutaway').checked = true; chamber.setCutaway(true); }
+  controls.enableDamping = false; controls.update(); controls.enableDamping = true;
+  if (name === 'orbit') equipmentCamera(); else rig.setView(name, reducedMotion);
+  if (name === 'front' || name === 'wafer') { $('cutaway').checked = true; chamber.setCutaway(true); vacuumAssembly.setCutaway(true); }
   document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === name)));
   dirty = true;
 }
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
-$('cutaway').addEventListener('change', event => { chamber.setCutaway(event.target.checked); dirty = true; });
+$('cutaway').addEventListener('change', event => { chamber.setCutaway(event.target.checked); vacuumAssembly.setCutaway(event.target.checked); dirty = true; });
 $('transparent').addEventListener('change', event => { chamber.setTransparent(event.target.checked); dirty = true; });
 $('explode').addEventListener('input', event => {
   chamber.setExploded(event.target.value / 100); $('explode-value').textContent = `${event.target.value}%`; dirty = true;
@@ -249,67 +250,30 @@ function enforceVacuumInterlock() {
     stopProcess(); $('power-note').textContent = vacuum.processPermission.reason;
   }
 }
-const viewportHome = viewport.parentElement;
-const viewportNext = viewport.nextElementSibling;
 const equipmentLabels = Object.entries(EQUIPMENT_ANCHORS).map(([id, anchor]) => {
   const label = document.createElement('span'); label.className = 'equipment-label'; label.hidden = true;
-  label.textContent = { loadlock: 'LOAD LOCK', tmp: 'TMP', dry: 'DRY PUMP' }[id];
+  label.textContent = { loadlock: 'LOAD LOCK', tmp: 'TMP', dry: 'MAIN DRY', rotary: 'LL ROTARY' }[id];
   viewport.append(label); return { id, anchor, label };
 });
-function equipmentCamera() {
+function equipmentCamera(immediate = reducedMotion) {
   controls.enableDamping = false; controls.update(); controls.enableDamping = true;
-  controls.maxDistance = 35;
-  const aim = new THREE.Vector3(-0.2, 0.3, -0.2);
+  controls.maxDistance = 45;
+  const aim = new THREE.Vector3(-0.2, 0.3, 0.3);
   const direction = new THREE.Vector3(14, 8.7, 18.2).normalize();
   const right = new THREE.Vector3(0, 1, 0).cross(direction).normalize();
   const up = direction.clone().cross(right).normalize();
   const vertical = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const horizontal = vertical * (viewport.clientWidth / viewport.clientHeight || 1);
   let distance = 10;
-  for (const x of [-7.7, 7]) for (const y of [-2.6, 3.5]) for (const z of [-3.1, 2.6]) {
+  for (const x of [-7.7, 7]) for (const y of [-2.6, 3.5]) for (const z of [-3.1, 4.5]) {
     const corner = new THREE.Vector3(x, y, z).sub(aim);
     distance = Math.max(distance, corner.dot(direction) + Math.max(Math.abs(corner.dot(right)) / horizontal, Math.abs(corner.dot(up)) / vertical) * 1.12);
   }
-  rig.setPose('equipment', aim.clone().addScaledVector(direction, distance).toArray(), aim.toArray(), reducedMotion);
+  rig.setPose('equipment', aim.clone().addScaledVector(direction, distance).toArray(), aim.toArray(), immediate);
 }
-function equipmentDisplay(view) {
-  equipmentView = view;
-  if (workspace !== 'vacuum') return;
-  vacuumAssembly.root.visible = view === '3d';
-  if (view === '3d') equipmentCamera();
-  resize(); dirty = true;
-}
-function switchWorkspace(name, view) {
-  if (name === workspace) return;
-  controls.enableDamping = false; controls.update(); controls.enableDamping = true;
-  if (name === 'vacuum') {
-    chamberPose = { name: rig.current, position: camera.position.toArray(), target: controls.target.toArray() };
-    savedExploded = chamber.state.exploded;
-    stopProcess();
-    vacuum.notify('진공 운전으로 전환했습니다. ALE와 RF 전원은 수동 재시작할 때까지 정지합니다.');
-    chamber.setExploded(0); $('explode').value = 0; $('explode-value').textContent = '0%';
-    chamber.parts.get('pump').visible = false;
-    workspace = name; viewport.dataset.equipment = 'true';
-    vacuumUI.get('vac-3d-mount').append(viewport);
-    grid.position.y = -2.7;
-    equipmentDisplay(view);
-  } else {
-    workspace = name; viewport.dataset.equipment = 'false';
-    viewportHome.insertBefore(viewport, viewportNext);
-    vacuumAssembly.root.visible = false;
-    chamber.parts.get('pump').visible = partPreferences.get('pump');
-    chamber.setExploded(savedExploded);
-    $('explode').value = Math.round(savedExploded * 100);
-    $('explode-value').textContent = Math.round(savedExploded * 100) + '%';
-    grid.position.y = -2.12; controls.maxDistance = 21;
-    if (chamberPose) rig.setPose(chamberPose.name, chamberPose.position, chamberPose.target, reducedMotion);
-    equipmentLabels.forEach(({ label }) => { label.hidden = true; });
-    resize(); dirty = true;
-  }
-}
+chamber.parts.get('pump').visible = false;
 vacuumUI = new VacuumUI(vacuum, {
-  workspace: switchWorkspace,
-  equipmentView: equipmentDisplay,
+  stopProcess,
   action(action) {
     vacuum.processPowered = clock.plasmaOn || clock.biasOn;
     action(); enforceVacuumInterlock(); dirty = true; vacuumUI.update();
@@ -318,15 +282,8 @@ vacuumUI = new VacuumUI(vacuum, {
     stopProcess(); vacuum.reset('cold'); currentWaferId = vacuum.waferId; clock.reset();
     vacuumUI.get('vac-speed').value = '5'; dirty = true; vacuumUI.update();
   },
-  cutaway(value) {
-    $('cutaway').checked = value; chamber.setCutaway(value); vacuumAssembly.setCutaway(value); dirty = true;
-  },
 });
-$('cutaway').addEventListener('change', event => {
-  vacuumAssembly.setCutaway(event.target.checked); vacuumUI.get('vac-cutaway').checked = event.target.checked;
-});
-window.addEventListener('hashchange', () => vacuumUI.setWorkspace(location.hash === '#vacuum' ? 'vacuum' : 'chamber', false));
-if (location.hash === '#vacuum') vacuumUI.setWorkspace('vacuum', false);
+equipmentCamera(true);
 
 let last = performance.now();
 let lastSoftware = 0;
@@ -353,7 +310,7 @@ function frame(now) {
   glow.material.opacity = 0.025 + (clock.time % 1) * 0.005;
   sheath.visible = clock.plasmaOn && clock.biasOn && clock.stageIndex === 2 && exploded < 0.01;
   chamber.parts.get('wafer').visible = partPreferences.get('wafer') && vacuum.waferLocation === 'main' && !vacuum.transfer;
-  if (workspace === 'vacuum' && equipmentView === '3d') vacuumAssembly.update(vacuum);
+  vacuumAssembly.update(vacuum);
   siteMarkers.visible = chamber.parts.get('wafer').visible;
   siteMarkers.position.copy(chamber.parts.get('wafer').position);
   for (const [i, site] of SITES.entries()) {
@@ -371,24 +328,24 @@ function frame(now) {
   }
   particleGeometry.setDrawRange(0, liveParticles.length);
   particleGeometry.attributes.position.needsUpdate = true; particleGeometry.attributes.color.needsUpdate = true;
-  const sceneVisible = workspace === 'chamber' || equipmentView === '3d';
-  if (sceneVisible && viewport.clientWidth && (mode === 'webgl' || dirty || ((clock.playing || workspace === 'vacuum') && now - lastSoftware > 500))) {
-    if (mode === 'software') { renderer.render(scene, camera, liveParticles); lastSoftware = now; } else renderer.render(scene, camera);
+  const animating = clock.playing || vacuum.sequence || vacuum.transfer;
+  if (viewport.clientWidth && (mode === 'webgl' || dirty || (animating && now - lastSoftware > 750))) {
+    if (mode === 'software') { renderer.render(scene, camera, liveParticles); lastSoftware = performance.now(); } else renderer.render(scene, camera);
     renderedFrames++; dirty = false;
   }
   const partWorld = chamber.anchor(selectedPart).project(camera);
   const label = $('part-label');
-  label.hidden = !chamber.parts.get(selectedPart).visible || partWorld.z > 1 || partWorld.z < -1;
+  label.hidden = rig.current === 'equipment' || !chamber.parts.get(selectedPart).visible || partWorld.z > 1 || partWorld.z < -1;
   label.style.left = `${THREE.MathUtils.clamp((partWorld.x + 1) * viewport.clientWidth / 2, 8, Math.max(8, viewport.clientWidth - label.offsetWidth - 10))}px`;
   label.style.top = `${THREE.MathUtils.clamp((1 - partWorld.y) * viewport.clientHeight / 2, 55, viewport.clientHeight - 105)}px`;
   if (now - fpsAt > 800) { $('fps').textContent = String(Math.round(renderedFrames * 1000 / (now - fpsAt))); renderedFrames = 0; fpsAt = now; }
   for (const { id, anchor, label } of equipmentLabels) {
-    label.hidden = workspace !== 'vacuum' || equipmentView !== '3d' || (viewport.clientWidth < 520 && id !== 'loadlock');
+    label.hidden = rig.current !== 'equipment' || (viewport.clientWidth < 520 && !['loadlock', 'rotary'].includes(id));
     if (label.hidden) continue;
     const point = new THREE.Vector3(...anchor).project(camera);
     label.hidden = point.z < -1 || point.z > 1;
     label.style.left = THREE.MathUtils.clamp((point.x + 1) * viewport.clientWidth / 2 - label.offsetWidth / 2, 8, viewport.clientWidth - label.offsetWidth - 8) + 'px';
-    const offset = { loadlock: -20, tmp: 18, dry: -45 }[id];
+    const offset = { loadlock: -20, tmp: 18, dry: -45, rotary: 18 }[id];
     label.style.top = THREE.MathUtils.clamp((1 - point.y) * viewport.clientHeight / 2 + offset, 20, viewport.clientHeight - 40) + 'px';
   }
   if (now - uiAt > 80) {
@@ -416,7 +373,6 @@ function frame(now) {
   frameHandle = requestAnimationFrame(frame);
 }
 window.__fab = { clock, chamber, camera, vacuum, vacuumAssembly,
-  get workspace() { return workspace; }, get equipmentView() { return equipmentView; },
   get rig() { return rig; }, get mode() { return mode; },
   get particles() { return liveParticles; }, get renderer() { return renderer; }, get selectedSite() { return selectedSite; }, ready: true };
 frameHandle = requestAnimationFrame(frame);
