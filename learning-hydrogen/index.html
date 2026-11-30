@@ -6,11 +6,11 @@
 <meta name="description" content="기능성재료 4강. 수소의 해리와 금속 내부 흡수, 온도·압력, PCT 곡선과 응용을 조작하며 배우는 정성적 학습 모형.">
 <link rel="stylesheet" href="../assets/learning-common.css"><link rel="stylesheet" href="styles.css">
 <script defer src="../learning-electromagnetic/vendor/three.min.js"></script><script defer src="model.js"></script><script defer src="content.js"></script><script defer src="app.js"></script>
-</head>
-<body class="learning-page">
+<link rel="stylesheet" href="../assets/materials-lab.css"><link rel="icon" type="image/svg+xml" href="../assets/materials-favicon.svg"></head>
+<body class="learning-page materials-lab-page">
 <a class="skip-link" href="#hydrogenLab">학습 모형으로 건너뛰기</a>
 <div id="hydrogenLearning">
-<header class="learning-header"><a class="brand" href="../index.html#learning">Materials <b>Learning</b></a><a href="../index.html#learning">학습 테마</a></header>
+<header class="learning-header"><a class="brand ml-wordmark" href="../index.html#learning"><span class="ml-brand-mark" aria-hidden="true">M<span>·</span></span><span>Materials <b>Learning</b></span></a><a href="../index.html#learning">학습 테마</a></header>
 <main>
 <section class="hero"><div><p class="eyebrow">LECTURE 04 · HYDROGEN STORAGE ALLOYS</p><h1>수소는 어떻게 <br><em>금속 안에 머무를까요?</em></h1><p>기체 분자에서 원자 사이의 자리까지. <br>저장과 방출을 한 격자 안에서 따라갑니다.</p></div><dl class="hero-terms"><div><dt>H₂</dt><dd>수소 원자 둘이 결합한 분자</dd></div><div><dt>간극</dt><dd>금속 원자 사이의 작은 자리</dd></div><div><dt>수소화물</dt><dd>금속과 수소가 이룬 상태</dd></div></dl></section>
 <section id="hydrogenLab" aria-labelledby="labTitle" data-initialized="false">
@@ -29,9 +29,9 @@
 <div id="stepNav" class="step-nav" role="group" aria-label="수소 저장 반응 단계 바로가기"></div>
 <details id="viewOptions"><summary>보기·재생 설정</summary><div class="extra-options"><div class="view-buttons" role="group" aria-label="시점 선택"><button type="button" data-view="front">정면</button><button type="button" data-view="side">표면에서</button><button type="button" data-view="top">위에서</button></div><label class="check-field"><input type="checkbox" id="showSites" checked> 간극 자리 보기</label><label class="check-field"><input type="checkbox" id="showInteractions" checked> M–H 상호작용 표시</label><label class="check-field"><input type="checkbox" id="showHeat" checked> 열의 출입 보기</label><label for="playSpeed">재생 속도 <select id="playSpeed"><option value=".5">0.5배</option><option value="1" selected>1배</option><option value="2">2배</option></select></label><label class="range-field" for="sceneProgress"><span>과정 진행 <output id="progressValue">0%</output></span><input id="sceneProgress" type="range" min="0" max="100" value="0" step="1"></label><button type="button" id="resetScene">처음부터</button></div></details><p id="motionNotice" class="small-note"></p></section>
 <section id="focusControls" class="control-card" aria-label="학습 주제별 조작"></section>
-<section class="why-card"><h4>왜 그럴까요?</h4><p id="chapterWhy"></p></section></div>
 </div>
-<div class="model-caption"><p id="modelReadout"></p><p class="small-note">원자 크기·간격·이동 경로·시간·균열은 원리를 읽기 위한 확대 모식도입니다. 특정 합금의 구조·반응 속도·저장량을 계산하지 않습니다.</p></div>
+</div>
+<div class="ml-explanation" aria-label="관찰과 연결한 원리"><section class="why-card"><h4>왜 그럴까요?</h4><p id="chapterWhy"></p></section></div><div class="model-caption"><p id="modelReadout"></p><p class="small-note">원자 크기·간격·이동 경로·시간·균열은 원리를 읽기 위한 확대 모식도입니다. 특정 합금의 구조·반응 속도·저장량을 계산하지 않습니다.</p></div>
 <section id="chartSection" class="chart-section" aria-labelledby="chartTitle" hidden><div class="section-heading"><h4 id="chartTitle">PCT · 압력과 수소 함량을 함께 보기</h4><span>Conceptual · Relative / a.u. · 실측 데이터 아님</span></div><div class="chart-legend"><span class="absorption-key">흡수 경로</span><span class="desorption-key">방출 경로</span><span>점: 선택한 상대 조성</span></div><svg id="pctChart" role="img" aria-label="상대 온도와 조성에 따라 변하는 정성 PCT 곡선"></svg><p id="chartCaption"></p><p class="small-note">평탄부의 구간·기울기·이력 폭과 온도 계수는 임의의 교육용 가정입니다. 실제 합금의 실험 곡선·운전 조건이 아닙니다.</p></section>
 <section id="comparisonSection" class="comparison-section" aria-labelledby="comparisonTitle" hidden><h4 id="comparisonTitle">같은 수소, 다른 저장 방식</h4><div id="methodCards" class="comparison-grid"></div><p class="small-note">위의 3D는 금속수소화물의 원리를 보여 줍니다. 고압·액화 탱크의 설계나 저장 밀도를 재현하지 않습니다.</p></section>
 <section class="takeaway"><h4>한 문장으로 이어 보면</h4><p id="chapterSummary"></p></section>
