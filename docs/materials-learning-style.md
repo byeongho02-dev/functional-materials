@@ -31,3 +31,7 @@ FAB_CHROMIUM_PATH=/usr/bin/chromium npm run test:pages
 PC·모바일의 실제 브라우저 캡처는 [학습 목록 PC](../preview/learning-style/hub-1440.png), [학습 목록 모바일](../preview/learning-style/hub-390.png), [1강 PC](../preview/learning-style/lecture1-1440.png), [1강 모바일](../preview/learning-style/lecture1-390.png)에서 확인할 수 있습니다. 전체 화면 증거와 결과 JSON은 Actions의 `learning-integration-evidence`와 강의별 증거 아티팩트에 보관합니다.
 
 브라우저 검사는 Chromium 기반입니다. 실제 iOS·Android 기기의 터치 감각을 직접 검증한 결과는 아닙니다.
+
+## Group A의 교육용 구성 요소
+
+1~3강은 같은 시각적 토큰 위에 필요성·용어·구조/원리/기능·관찰 과제·응용·설명 예시를 연결합니다. 구성 요소의 재사용 방식, 기준 페이지와 대조한 글꼴·여백·그래프 규칙, 24단원의 과학적 검토는 [Group A 검수 기록](group-a-review.md)을 확인하세요. 기준 전자파 차폐 페이지를 변경하지 않고 기존 공통 스타일을 확장합니다.
