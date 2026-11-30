@@ -23,7 +23,7 @@ export function samplePlasmaParticles(clock, budget = 80) {
   const base = Math.max(1, Math.floor(budget / 5));
   // Fast, irregular electron paths in the bulk; the oscillation is not an RF frequency.
   if (clock.plasmaOn && sourceEvent) for (let i = 0; i < base; i++) {
-    const a = t * (19 + i % 5) + i * 2.399, radius = 0.35 + (i % 6) * 0.19;
+    const a = t * (19 + i % 5) * Math.sqrt(r.source) + i * 2.399, radius = 0.35 + (i % 6) * 0.19;
     add({ kind: 'electron', species: 'e−', eventId: sourceEvent.id, siteId: SITES[i % 16].id,
       x: Math.sin(a) * radius, y: 1.4 + Math.cos(a * 1.7) * 0.43, z: Math.cos(a * 1.13) * radius });
   }

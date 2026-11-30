@@ -10,6 +10,8 @@ import { VacuumSystem } from './vacuum-model.js';
 import { createVacuumAssembly, EQUIPMENT_ANCHORS } from './vacuum-geometry.js';
 import { VacuumUI } from './vacuum-ui.js';
 import { EQUIPMENT_LAYOUT, EXTERNAL_COMPONENTS } from './equipment-layout.js';
+import { samplePlasmaParticles, PARTICLE_TYPES } from './plasma.js';
+import { ProcessUI } from './process-ui.js';
 
 const $ = id => document.getElementById(id);
 const viewport = $('viewport');
@@ -22,6 +24,7 @@ const vacuumAssembly = createVacuumAssembly(chamber.parts.get('wafer'));
 vacuumAssembly.root.visible = true;
 scene.add(vacuumAssembly.root);
 let vacuumUI;
+let processUI;
 let currentWaferId = vacuum.waferId;
 const partPreferences = new Map(COMPONENTS.map(part => [part.id, true]));
 const camera = new THREE.PerspectiveCamera(37, 1, 0.1, 80);
@@ -105,29 +108,27 @@ const grid = new THREE.GridHelper(12, 24, '#536d7a', '#344a58');
 grid.position.y = -3.6; grid.material.transparent = true; grid.material.opacity = 0.17; scene.add(grid);
 const glow = new THREE.Mesh(new THREE.SphereGeometry(1.75, 28, 18), new THREE.MeshBasicMaterial({ color: '#94cee9', transparent: true, opacity: 0.027, side: THREE.BackSide, depthWrite: false }));
 glow.position.y = 1.2; glow.scale.y = 0.48; glow.renderOrder = 2; glow.userData.softwareSkip = true; scene.add(glow);
-const sheath = new THREE.Mesh(new THREE.CylinderGeometry(1.47, 1.47, 0.045, 64), new THREE.MeshBasicMaterial({ color: '#e6af7e', transparent: true, opacity: 0.075, depthWrite: false }));
-sheath.position.y = 0.5; sheath.renderOrder = 3; sheath.userData.softwareSkip = true; scene.add(sheath);
-
-const particleGeometry = new THREE.BufferGeometry();
-const particlePositions = new Float32Array(800 * 3);
-const particleColors = new Float32Array(800 * 3);
-particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3).setUsage(THREE.DynamicDrawUsage));
-particleGeometry.setAttribute('color', new THREE.BufferAttribute(particleColors, 3).setUsage(THREE.DynamicDrawUsage));
+const sheath = new THREE.Mesh(new THREE.CylinderGeometry(1.47, 1.47, 0.43, 64), new THREE.MeshBasicMaterial({ color: '#e6af7e', transparent: true, opacity: 0.055, depthWrite: false }));
+sheath.position.y = 0.7; sheath.renderOrder = 3; sheath.userData.softwareSkip = true; scene.add(sheath);
 const sprite = document.createElement('canvas'); sprite.width = 32; sprite.height = 32;
 const spriteContext = sprite.getContext('2d');
 const gradient = spriteContext.createRadialGradient(16, 16, 1, 16, 16, 16);
 gradient.addColorStop(0, '#fff'); gradient.addColorStop(0.25, '#ffffffd9'); gradient.addColorStop(1, '#ffffff00');
 spriteContext.fillStyle = gradient; spriteContext.fillRect(0, 0, 32, 32);
 const spriteTexture = new THREE.CanvasTexture(sprite);
-const particlesMesh = new THREE.Points(particleGeometry, new THREE.PointsMaterial({ size: 0.078, vertexColors: true,
-  map: spriteTexture, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
-particlesMesh.frustumCulled = false; particlesMesh.renderOrder = 3; scene.add(particlesMesh);
+const particleLayers = Object.fromEntries(Object.entries(PARTICLE_TYPES).map(([kind, type]) => {
+  const geometry = new THREE.BufferGeometry(), positions = new Float32Array(800 * 3);
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
+  const mesh = new THREE.Points(geometry, new THREE.PointsMaterial({ size: type.size, color: type.color,
+    map: spriteTexture, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+  mesh.frustumCulled = false; mesh.renderOrder = 3; scene.add(mesh);
+  return [kind, { geometry, positions, mesh, count: 0 }];
+}));
 const siteMarkers = new THREE.InstancedMesh(new THREE.SphereGeometry(0.024, 8, 6), new THREE.MeshBasicMaterial(), SITES.length);
 siteMarkers.name = 'surface-sites'; siteMarkers.userData.softwareSkip = true;
 siteMarkers.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(siteMarkers);
 const markerTransform = new THREE.Object3D();
 const markerColor = new THREE.Color();
-const colors = { cl: new THREE.Color('#8be1bc'), ion: new THREE.Color('#83bffa'), product: new THREE.Color('#e9ac77') };
 
 function resize() {
   const w = viewport.clientWidth;
@@ -188,7 +189,8 @@ $('particle-budget').addEventListener('input', event => {
 });
 function updatePowerNote() {
   const permission = vacuum.processPermission;
-  const note = !permission.ok ? permission.reason : !clock.plasmaOn ? 'Source OFF · 새 입사와 표면 제거가 정지됩니다.' : !clock.biasOn ? 'Bias OFF · 흡착 유지, 방향성 활성화·제거 정지.' : 'Source와 bias는 독립적으로 제어됩니다.';
+  const note = !permission.ok ? permission.reason : !clock.model ? '선택 조합의 반응 모형 미지원 · 장비 조작과 분리해 검토하세요.' :
+    !clock.plasmaOn ? 'Source OFF · 신규 활성종 생성 정지. 중성 기체와 구별하세요.' : !clock.biasOn ? 'Bias OFF · 추가 방향성 제거 정지. Bulk 이온과 자연 쉬스까지 사라지는 것은 아닙니다.' : 'Source는 활성종 공급, Bias는 추가 가속을 비교합니다. 실제 플라즈마에서는 상호 영향을 줍니다.';
   if ($('power-note').textContent !== note) $('power-note').textContent = note;
 }
 function updatePower() {
@@ -207,10 +209,12 @@ function updatePower() {
 $('plasma').addEventListener('change', updatePower);
 $('bias').addEventListener('change', updatePower);
 function setPlaying(value) {
+  if (value && !clock.model) { vacuum.notify('이 가스/재료 조합은 반응 모델 미지원입니다. EPC를 산출하지 않습니다.', true); value = false; }
   if (value && !vacuum.processPermission.ok) {
     vacuum.notify(vacuum.processPermission.reason, true);
     value = false;
   }
+  if (value && clock.finished) { clock.reset(); clock.setTransport({ pumping: vacuum.flows.gateM ? vacuum.throttle : 0 }); }
   clock.playing = value;
   $('play-symbol').textContent = value ? 'Ⅱ' : '▶'; $('play-text').textContent = value ? '일시정지' : '재생';
   $('play').setAttribute('aria-label', value ? '공정 일시정지' : '공정 재생');
@@ -297,6 +301,23 @@ const blankEquipment = document.createElement('option'); blankEquipment.value = 
 for (const part of EXTERNAL_COMPONENTS) { const option = document.createElement('option'); option.value = part.id; option.textContent = part.name; equipmentSelect.append(option); }
 equipmentSelect.addEventListener('change', () => { if (equipmentSelect.value) selectPart(equipmentSelect.value); });
 equipmentSelector.append(equipmentSelect); $('structure-options').append(equipmentSelector);
+processUI = new ProcessUI(clock, {
+  selected: () => selectedSite,
+  view(mode) { surfaceView.mode = mode; surfaceView.points = []; dirty = true; },
+  apply(recipe, complete = false) {
+    const playing = clock.playing;
+    clock.setRecipe(recipe); clock.setTransport({ pumping: vacuum.flows.gateM ? vacuum.throttle : 0 });
+    if (complete && clock.model) clock.advanceTo(clock.duration - 1e-6);
+    setPlaying(!complete && playing); updatePowerNote(); dirty = true;
+  },
+  step() {
+    if (!clock.model) { vacuum.notify('지원하는 반응 조합을 선택하세요.', true); return; }
+    setPlaying(false);
+    const next = clock.timeline.find(e => e.siteId === selectedSite && e.at > clock.time + 1e-7 && e.status === 'pending');
+    if (next) clock.advanceTo(Math.min(clock.duration, next.at + 1e-6));
+    dirty = true;
+  },
+});
 equipmentCamera(true);
 
 let last = performance.now();
@@ -312,36 +333,39 @@ function frame(now) {
   vacuum.processPowered = clock.plasmaOn || clock.biasOn;
   vacuum.tick(delta);
   enforceVacuumInterlock();
+  clock.setTransport({ pumping: vacuum.flows.gateM ? vacuum.throttle : 0 });
   if (currentWaferId !== vacuum.waferId && vacuum.waferLocation === 'main' && !vacuum.transfer) {
     currentWaferId = vacuum.waferId; clock.reset();
   }
   clock.tick(delta);
+  if (clock.finished && $('play').getAttribute('aria-label') !== '공정 재생') setPlaying(false);
   if (rig.transition) { rig.update(delta); dirty = true; }
   controls.update();
   const exploded = chamber.state.exploded;
-  liveParticles = exploded > 0.01 ? [] : sampleParticles(clock, budget);
-  glow.visible = clock.plasmaOn && (clock.stageIndex === 0 || clock.stageIndex === 2) && exploded < 0.01;
-  glow.material.opacity = 0.025 + (clock.time % 1) * 0.005;
-  sheath.visible = clock.plasmaOn && clock.biasOn && clock.stageIndex === 2 && exploded < 0.01;
+  const surfaceParticles = exploded > 0.01 ? [] : sampleParticles(clock, Math.floor(budget * 0.67));
+  liveParticles = exploded > 0.01 ? [] : [...surfaceParticles, ...samplePlasmaParticles(clock, budget - surfaceParticles.length)];
+  glow.visible = clock.plasmaOn && !!clock.model && exploded < 0.01;
+  glow.material.opacity = 0.018 + clock.recipe.source * 0.01;
+  sheath.visible = clock.plasmaOn && !!clock.model && exploded < 0.01;
+  sheath.material.opacity = clock.biasOn && clock.stageIndex === 2 ? 0.065 : 0.02;
   chamber.parts.get('wafer').visible = partPreferences.get('wafer') && vacuum.waferLocation === 'main' && !vacuum.transfer;
   vacuumAssembly.update(vacuum, clock);
   siteMarkers.visible = chamber.parts.get('wafer').visible;
   siteMarkers.position.copy(chamber.parts.get('wafer').position);
   for (const [i, site] of SITES.entries()) {
     const state = clock.siteState(site.id);
-    markerColor.set(state.removed ? '#594d42' : state.activated ? '#efbb82' : state.adsorbed ? '#a2e5bd' : '#56788f');
-    markerTransform.position.set(site.x, 0.474, site.z);
+    markerColor.set(state.sputtered ? '#d49181' : state.removed ? '#594d42' : state.activated ? '#efbb82' : state.adsorbed ? '#a2e5bd' : '#56788f');
+    markerTransform.position.set(site.x, 0.474 - (state.removed ? 0.02 : 0) - (state.sputtered ? 0.03 : 0), site.z);
     markerTransform.scale.setScalar(site.id === selectedSite ? 1.65 : 1); markerTransform.updateMatrix();
     siteMarkers.setMatrixAt(i, markerTransform.matrix); siteMarkers.setColorAt(i, markerColor);
   }
   siteMarkers.instanceMatrix.needsUpdate = true;
   siteMarkers.instanceColor.needsUpdate = true;
-  for (let i = 0; i < liveParticles.length; i++) {
-    const p = liveParticles[i]; const color = colors[p.kind];
-    particlePositions.set([p.x, p.y, p.z], i * 3); particleColors.set([color.r, color.g, color.b], i * 3);
+  for (const layer of Object.values(particleLayers)) layer.count = 0;
+  for (const p of liveParticles) {
+    const layer = particleLayers[p.kind]; layer.positions.set([p.x, p.y, p.z], layer.count++ * 3);
   }
-  particleGeometry.setDrawRange(0, liveParticles.length);
-  particleGeometry.attributes.position.needsUpdate = true; particleGeometry.attributes.color.needsUpdate = true;
+  for (const layer of Object.values(particleLayers)) { layer.geometry.setDrawRange(0, layer.count); layer.geometry.attributes.position.needsUpdate = true; }
   const animating = clock.playing || vacuum.sequence || vacuum.transfer;
   if (viewport.clientWidth && (mode === 'webgl' || dirty || (animating && now - lastSoftware > 750))) {
     if (mode === 'software') { renderer.render(scene, camera, liveParticles); lastSoftware = performance.now(); } else renderer.render(scene, camera);
@@ -371,11 +395,13 @@ function frame(now) {
     const tag = `0${index + 1} / ${stage.en.toUpperCase()}`;
     $('stage-tag').textContent = tag; $('stage-description-label').textContent = tag; $('stage-description').textContent = stage.description;
     $('clock').textContent = clock.time.toFixed(2).padStart(5, '0'); $('cycle').textContent = `CYCLE ${String(clock.cycle).padStart(3, '0')}`;
+    $('cycle-duration').textContent = ` / ${clock.duration.toFixed(2)} 모형 s`;
     $('particle-active').textContent = String(liveParticles.length);
     $('site-key').textContent = `C${clock.cycle} / ${selectedSite} · 같은 ID로 전체 경로 연결`;
     $('site-key').textContent = currentWaferId + ' / ' + $('site-key').textContent;
     document.querySelectorAll('.stage-button').forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === index));
+      button.querySelector('b').textContent = clock.stages[i].title; button.querySelector('small').textContent = clock.stages[i].en;
       button.querySelector('.stage-progress').style.width = `${i === index ? (clock.time - stage.start) / (stage.end - stage.start) * 100 : 0}%`;
     });
     const state = clock.siteState(selectedSite);
@@ -384,17 +410,18 @@ function frame(now) {
       li.className = event.status;
       li.querySelector('small').textContent = event.status === 'applied' ? `${event.at.toFixed(2)} s` : event.status === 'skipped' ? '조건 미충족' : `${event.at.toFixed(2)} s 대기`;
     });
-    surfaceView.draw(clock, selectedSite); uiAt = now;
+    surfaceView.draw(clock, selectedSite); processUI.update(); uiAt = now;
   }
   frameHandle = requestAnimationFrame(frame);
 }
-window.__fab = { clock, chamber, camera, vacuum, vacuumAssembly, equipmentLayout: EQUIPMENT_LAYOUT,
+window.__fab = { clock, chamber, camera, vacuum, vacuumAssembly, processUI, surfaceView, equipmentLayout: EQUIPMENT_LAYOUT,
   get rig() { return rig; }, get mode() { return mode; },
   get particles() { return liveParticles; }, get renderer() { return renderer; }, get selectedSite() { return selectedSite; }, ready: true };
 frameHandle = requestAnimationFrame(frame);
 window.addEventListener('pagehide', () => {
   cancelAnimationFrame(frameHandle); controls.dispose(); renderer.dispose();
   vacuumUI.dispose(); vacuumAssembly.dispose(); chamber.dispose();
-  environment?.dispose(); particleGeometry.dispose(); particlesMesh.material.dispose(); spriteTexture.dispose();
+  processUI.dispose();
+  environment?.dispose(); for (const layer of Object.values(particleLayers)) { layer.geometry.dispose(); layer.mesh.material.dispose(); } spriteTexture.dispose();
   siteMarkers.geometry.dispose(); siteMarkers.material.dispose();
 }, { once: true });

@@ -15,11 +15,11 @@
 | Phase | 상태 | 다음 작업 / 기록 |
 | --- | --- | --- |
 | 0 기준 통합 | 완료 | 기존 PR15 보존 문서·장비·Group A 기준 및 깨끗한 시작 상태 확인 |
-| 1 플라즈마 | 모델 완료·화면 진행 | Clock에 가열/해리/이온화/여기·기체 공급 사건 추가, plasma.js 대표 궤적; 화면 연결 예정 |
-| 2 표면반응 | 모델 완료·화면 진행 | Model A/B, FC 공급/소비/잔류, 별도 비개질 sputter, 미지원/null 구현. 원자 그림 연결 예정 |
-| 3 Recipe/그래프 | 대기 | 실제 반응에 쓰는 정성 입력만 제공; 같은 사건에서 포화·window·sputtering·깊이 지표 계산 |
-| 4 Group B | 대기 | #11에서 수소→MOF→전자기/BCS 순서로 기능 단위 선별 |
-| 5 Group A 잔여 | 대기 | SMA 구속 이력·코일 고정점·HCP·생체 설명 차이만 확인 |
+| 1 플라즈마 | 구현·집중 검증 완료 | 기존 챔버와 확대창에 6종 구분·bulk/sheath 경로를 같은 Clock으로 연결 |
+| 2 표면반응 | 구현·집중 검증 완료 | Model A/B, 재료별 원자 모식도, FC 공급/소비/잔류, 별도 비개질 sputter, 미지원/null |
+| 3 Recipe/그래프 | 구현·집중 검증 완료 | 실제 반응에 쓰는 입력·목표 cycle, 6개 그래프, 같은 출발층의 반쪽 반응 비교 |
+| 4 Group B | 선별 통합 진행 | #11 모델/앱/설명/검사 선별 및 HTML 3-way 통합. 최신 공통 스타일·원리 영역 유지 |
+| 5 Group A 잔여 | 오류 확인·수정 진행 | SMA 구속 이력 및 응용 코일 연결 오류 2건을 재현. #11의 해당 수정만 적용해 집중 검사 통과 |
 | 6 화면 검수 | 대기 | 새 장면 집중 캡처 후 기존 단원·모바일·fallback 회귀 |
 | 7 최종 검증 | 대기 | 기존 명령·추가 모델 검사·생성물·CI; 중복 전체 실행을 피함 |
 | 8 향후 계획 | 진행 중 | AGENTS 기준 작성; ROADMAP·과학 검증·미완료 위치 보완 예정 |
@@ -31,17 +31,15 @@ ProcessClock·기존 site/event ID·진공 및 이송 인터록을 유지한다.
 FC 전구체의 공급량 제어와 실제 자기제한 반응을 구별한다. 지원 근거 없는 gas/material 조합은 EPC를 산출하지 않는다.
 4강 PDF 원본은 현재 기준 자료에 없으며, 원본과 직접 대조했다고 쓰지 않는다.
 
-## 다음 시작 위치
+## 완료한 집중 검증과 재개 위치
 
-`src/fab3d/process.js`, `surface.js`, `main.js`와 신규 반응 모듈을 검토한다. 기존 96개 기본 사건과 4단계/12초 기본 recipe 호환성을 유지하며 확장한다.
-문헌 조사 결과는 별도 과학 검증 문서에 DOI·적용 조건·미확인 범위와 함께 기록한다.
+- `npm run test:fab:model`: 기존 30건 + 신규 12건 **42/42 통과**.
+- 신규 ALE 브라우저 검사 **4/4 통과**: 산화막 구조·FC 층·3개 에너지 조건·6개 그래프, Source/Bias OFF, 미지원 gas/material, 모바일 software 3D와 압력/사건 조작.
+- 그래프 반쪽 반응의 가로축 숫자/설명 겹침 및 빠른 비교 버튼의 slider step과 실제 bias 미세 차이를 수정했다. 모델과 표시 일치를 추가 검증하여 해당 집중 검사 **1/1 재통과**.
+- `npm run build:fab`, `npm run build:fab:static` 성공. 생성 HTML은 원본에서 재생성했다. 최종 통합 검사는 Group B 완료 후 한 번 실행한다.
+- 화면 증거: `preview/ale-reactions/` (최종 CI artifact에도 보존 예정).
+- 신규 파일: `recipe.js`, `plasma.js`, `plasma-view.js`, `process-ui.js`, `reactions.test.mjs`, `reactions.spec.cjs`. 기존 Clock·Surface·3D 표시 연결만 확장했다. 장비 Geometry·진공 모델은 변경하지 않았다.
+- 문헌/가정/미지원 범위: `docs/fab3d/SCIENCE-DEC01.md`.
 
-### 모델 집중 검사
-
-`npm run test:fab:model`: 기존 30건과 신규 12건, **42/42 통과**.
-`src/fab3d/recipe.js`, `plasma.js`, 확장 `process.js`, `tests/fab3d/reactions.test.mjs` 및
-`docs/fab3d/SCIENCE-DEC01.md`를 추가했다. 기존 장비 Geometry·진공 모델은 수정하지 않았다.
-현재 모델만 연결됐으며 UI에서 가스/재료/조건을 바꾸는 화면과 그래프는 다음 단계이다.
-다음 구현: SurfaceView의 표면/플라즈마 확대, recipe UI, 같은 사건의 분석 그래프를 main에 연결.
-
-main 병합·공개 배포: 하지 않음. 완료된 단계마다 이 문서를 갱신하고 커밋한다.
+다음 작업: Group B의 #11 선별 소스와 #4 대비 BCS 변경을 검수하고, HCP 보강 페이지·SMA 잔여 수정만 마친다. 이후 모든 기존 브라우저 회귀와 최종 CI를 실행한다.
+main 병합·공개 배포: 하지 않음. 단계마다 이 문서와 커밋을 갱신한다.

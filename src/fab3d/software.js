@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { PARTICLE_TYPES } from './plasma.js';
 
 // CPU projection of the same chamber triangles. No WebGL context or raster image.
 // Painter ordering and a world-space clipping plane keep the fallback interactive.
@@ -84,8 +85,9 @@ export class SoftwareRenderer {
     ctx.globalAlpha = 1;
     for (const particle of particles) {
       const p = project(new THREE.Vector3(particle.x, particle.y, particle.z));
-      ctx.fillStyle = { cl: '#8be1bc', ion: '#83bffa', product: '#e9ac77' }[particle.kind];
-      ctx.beginPath(); ctx.arc(p[0], p[1], 1.4, 0, Math.PI * 2); ctx.fill();
+      const type = PARTICLE_TYPES[particle.kind];
+      ctx.fillStyle = type.color;
+      ctx.beginPath(); ctx.arc(p[0], p[1], type.size * 20, 0, Math.PI * 2); ctx.fill();
     }
   }
   dispose() {}

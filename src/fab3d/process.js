@@ -195,7 +195,7 @@ export class ProcessClock {
       coveragePeak: sites.filter(s => s.adsorbed).length / SITES.length,
       residualLayer: this.film, gasResidual: this.gasResidual,
       depth: this.depthCompleted + (this._recorded ? 0 : epc),
-      regime: t.ionEnergyRelative > this.model.sputter ? 'Physical sputtering' : t.ionEnergyRelative < this.model.complete ? 'Incomplete removal' : 'ALE window · 정성 구간',
+      regime: t.ionEnergyRelative > this.model.sputter ? 'Physical sputtering' : t.ionEnergyRelative < this.model.complete ? 'Incomplete removal' : 'ALE window 후보 · 개질/퍼지/노출 조건 확인',
       ...t };
   }
   snapshot() {
