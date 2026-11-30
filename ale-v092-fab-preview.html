@@ -23,7 +23,7 @@
       <div class="control-content">
         <div class="switch-row"><label for="plasma"><b>ICP source</b><small>플라즈마 생성</small></label><input id="plasma" type="checkbox" role="switch" checked></div>
         <div class="switch-row"><label for="bias"><b>RF bias</b><small>방향성 이온 활성화</small></label><input id="bias" type="checkbox" role="switch" checked></div>
-        <p id="power-note" class="small-note">Source와 bias는 독립적으로 제어됩니다.</p>
+        <p id="power-note" class="small-note">Source는 활성종 공급, Bias는 이온의 추가 가속을 조절합니다.</p>
         <div class="range-heading"><label for="particle-budget">Particle budget</label><output id="budget-value" for="particle-budget">240</output></div>
         <input id="particle-budget" type="range" min="0" max="800" step="80" value="240">
         <div class="range-extents"><span>0</span><span>시각화 밀도 · 반응 수와 무관</span><span>800</span></div>
@@ -52,13 +52,13 @@
         <div id="part-label" class="part-label"><span class="label-dot"></span><span id="part-label-text">Removable liner</span></div>
         <div class="scene-caption"><span class="caption-rule"></span><div><b>GENERIC ICP ARCHITECTURE</b><small>범용 개념 구조 · OEM 설계/치수 재현 아님</small></div></div>
         <div class="performance"><span><b id="fps">—</b> FPS</span><span><b id="particle-active">0</b> / <span id="particle-max">240</span> particles</span></div>
-        <div class="scene-legend"><span><i class="cl-color"></i>Cl-containing</span><span><i class="ion-color"></i>Ar⁺</span><span><i class="product-color"></i>SiClₓ</span></div>
+        <div class="scene-legend"><span><i style="background:#d6f4ff"></i>e⁻</span><span><i style="background:#b3c1cc"></i>중성</span><span><i class="cl-color"></i>활성종</span><span><i class="ion-color"></i>Ar⁺</span><span><i style="background:#d4a4ef"></i>Ar*</span><span><i class="product-color"></i>부산물</span></div>
       </div>
       <div class="viewer-hint"><span>드래그 회전 <i>·</i> 휠/핀치 확대 <i>·</i> Shift + 드래그 이동</span><span>CHAMBER SCALE</span></div>
       <div class="sequence">
         <div class="sequence-title"><h3>ALE process sequence</h3><span>ONE CLOCK / SITE-LINKED EVENTS</span></div>
         <div id="stages" class="stages" aria-label="ALE stages"></div>
-        <div class="playback"><button id="play" class="play-button" aria-label="공정 일시정지"><span id="play-symbol">Ⅱ</span><span id="play-text">일시정지</span></button><button id="reset" class="reset-button" aria-label="공정 초기화">↺</button><div class="clock-readout"><b id="clock">00.00</b><span> / 12.00 s</span><small id="cycle">CYCLE 001</small></div><label class="speed-label" for="speed">속도 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+        <div class="playback"><button id="play" class="play-button" aria-label="공정 일시정지"><span id="play-symbol">Ⅱ</span><span id="play-text">일시정지</span></button><button id="reset" class="reset-button" aria-label="공정 초기화">↺</button><div class="clock-readout"><b id="clock">00.00</b><span id="cycle-duration"> / 12.00 모형 s</span><small id="cycle">CYCLE 001</small></div><label class="speed-label" for="speed">속도 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
       </div>
     </section>
 

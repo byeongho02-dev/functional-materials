@@ -17,6 +17,9 @@ on:
       - 'assets/materials-lab.css'
       - 'assets/learning-story.css'
       - 'tests/group-a.test.cjs'
+      - 'tests/cooper-pair.test.cjs'
+      - 'tests/remaining-models.test.cjs'
+      - 'tests/platform-audit.test.cjs'
       - 'assets/materials-favicon.svg'
       - 'learning-hcp.html'
       - 'tests/hydrogen.test.cjs'
@@ -69,6 +72,7 @@ jobs:
             preview/vacuum/
             preview/unified-icp/
             preview/equipment-layout/
+            preview/ale-reactions/
             test-results/
           retention-days: 14
       - uses: actions/upload-artifact@v4
@@ -79,6 +83,8 @@ jobs:
             preview/learning-integration/
             preview/learning-style/
             preview/group-a/
+            preview/remaining-review/
+            preview/platform-audit/
             test-results/pages-browser-results.json
           retention-days: 14
       - uses: actions/upload-artifact@v4

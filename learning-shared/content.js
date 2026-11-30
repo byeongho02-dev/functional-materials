@@ -33,5 +33,8 @@
       item('3강 핵심정리','결정·형상·장치를 한 번에 설명할 수 있나요?','눈에 보이는 움직임에서 내부 상태까지 이어서 말해 보세요.','상변태 → variant 재배열 → 형상 회복 → 장치 조건을 연결합니다.','한 장면의 열·기계 사이클을 다시 보고, 하중 제거와 가열이 각각 언제 복원을 일으키는지 설명해 보세요.','상변태가 일어나는 모든 금속이 실용적인 형상기억합금은 아닙니다. 모형은 대표적인 NiTi 원리를 단순화했습니다.','30 + 전 범위',['냉각','변형','제하','가열·복원'],'“저온 마르텐사이트에서 variant를 재배열한 뒤, 가열 역변태로 설정 형상을 회복한다. 적절한 고온의 초탄성에서는 하중 제거만으로 역변태한다. 실제 장치의 반복 구동에는 편향·부하·열관리가 필요하다.”')
     ]}
   };
+  courses[1].lessons[3].links.push(['HCP 결정구조 · A/B층과 ABAB 적층','learning-hcp.html']);
+  courses[2].lessons[0].why='생체적합성은 특정 용도에서 제 기능을 하며 적절한 조직 반응을 보이는 성질입니다. '+courses[2].lessons[0].why;
+  courses[2].lessons[2].theory+=' 뼈가 받는 기계적 자극의 감소는 장기적인 골 재형성에 영향을 주어 골량 감소에 기여할 수 있습니다. 이 그림은 하중 분담만 다루며 골량 변화나 치료 결과를 예측하지 않습니다.';
   if(typeof module==='object'&&module.exports)module.exports=courses;else g.LearningContent=courses;
 })(typeof window==='object'?window:globalThis);
