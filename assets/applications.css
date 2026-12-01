@@ -1,0 +1,41 @@
+/* Only opted-in Materials Learning case sections; ALE never loads this file. */
+.ml-real-case[hidden]{display:none}
+.ml-real-case{margin:20px 0;padding:20px;border:1px solid #34576c;border-radius:12px;background:#0f2435;color:#e5f2fa;line-height:1.75;overflow-wrap:anywhere}
+.ml-real-case *{box-sizing:border-box;min-width:0}
+.ml-real-case .ml-case-heading{margin-bottom:14px}
+.ml-real-case .ml-case-kicker{font-size:12px;letter-spacing:.08em;color:#78def1;margin:0 0 3px}
+.ml-real-case h3{font-size:20px;line-height:1.45;margin:0;color:#f3faff}
+.ml-case-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:start}
+.ml-case-portrait .ml-case-grid{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr)}
+.ml-case-wide .ml-case-grid{grid-template-columns:minmax(0,1fr)}
+.ml-real-case figure{margin:0}
+.ml-case-picture{position:relative;background:#fff;border-radius:8px;overflow:hidden}
+.ml-case-picture>p{color:#17394e;padding:16px}
+.ml-real-case[data-image-error=true] .ml-case-marker{display:none}
+.ml-case-zoom{display:block}
+.ml-real-case img{display:block;width:100%;height:auto}
+.ml-real-case figcaption{font-size:13px;line-height:1.7;color:#bed2e1;margin-top:10px}
+.ml-real-case figcaption p{margin:0 0 5px}
+.ml-real-case .ml-case-credit{font-size:13px}
+.ml-real-case a{color:#7ce3f5;text-underline-offset:3px}
+.ml-real-case .ml-case-lead{font-size:17px;font-weight:700;color:#f1f7fc;margin-top:0}
+.ml-case-prose>p{margin:0 0 12px}
+.ml-real-case button{min-height:44px;padding:8px 12px;border:1px solid #4d7188;border-radius:6px;background:#18374d;color:#eef9ff;line-height:1.5;font:inherit;font-size:14px;cursor:pointer;white-space:normal}
+.ml-real-case button:hover,.ml-real-case button[aria-pressed=true]{background:#24546b;border-color:#72d9e7}
+.ml-real-case :focus-visible{outline:3px solid #f1cd78;outline-offset:3px}
+.ml-case-parts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ml-case-part-detail{border-left:3px solid #6bd5e8;padding:8px 0 8px 13px;margin-bottom:12px}
+.ml-case-part-detail h4{color:#b7eaf8;margin:0 0 6px;font-size:16px}
+.ml-case-part-detail p{margin:0 0 10px}
+.ml-real-case .ml-case-marker{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-height:44px;width:44px;height:44px;padding:0;border-radius:50%;background:#18374d;box-shadow:0 0 0 2px #fff;line-height:1;font-size:14px;font-weight:700}
+.ml-case-mapping{margin:0 0 12px}
+.ml-case-mapping>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #315065}
+.ml-case-mapping dt{font-weight:700;color:#8ce0f3}
+.ml-case-mapping dd{margin:0}
+.ml-real-case .ml-case-boundary{font-size:13px;color:#d0dce9;padding-top:10px;border-top:1px solid #365268}
+.ml-real-case details{margin:12px 0;padding-top:10px;border-top:1px solid #365268}
+.ml-real-case summary{cursor:pointer;color:#86deef;font-weight:700;font-size:14px}
+.ml-real-case details p,.ml-real-case details ul{font-size:14px}
+.ml-real-case details ul{padding-left:20px}
+@media(max-width:760px){.ml-real-case{padding:14px}.ml-case-grid,.ml-case-portrait .ml-case-grid{grid-template-columns:minmax(0,1fr);gap:16px}.ml-real-case figure{max-width:600px;width:100%;margin:auto}.ml-case-mapping>div{grid-template-columns:90px minmax(0,1fr);gap:8px}.ml-real-case h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.ml-real-case *{scroll-behavior:auto;transition:none;animation:none}}

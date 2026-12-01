@@ -224,6 +224,7 @@
   }
   function renderLearning(){
     if(!L)return;
+    window.MaterialsCases?.update(root,'mof',state.chapter);
     const lesson=L.lessons[state.chapter];
     $('lessonAnalogy').textContent=lesson.analogy;$('analogyBoundary').textContent='비유의 범위 · '+lesson.boundary;
     $('experimentDetails').innerHTML=lesson.experiment.reduce((html,text,i)=>i%2===0?html+`<div><dt>${text}</dt><dd>${lesson.experiment[i+1]}</dd></div>`:html,'');
