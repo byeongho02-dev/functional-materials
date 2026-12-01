@@ -64,3 +64,7 @@ npm run test:pages
 ```
 
 선택적 Linkedom DOM 검사는 `NODE_PATH`로 개발 환경의 설치 위치를 지정하면 실행합니다. 배포 의존성이 아닙니다. 실제 CSS·WebGL·터치 화면 배치는 GitHub Actions의 Playwright 검사와 스크린샷으로 별도 확인합니다. 검사 범위는 `docs/integration/VALIDATION.md`에 기록합니다.
+
+## 실제 저장 방식의 구별
+
+개요/응용/한계 단원에서 압축 기체·액체·금속수소화물 선택에 맞춰 압력 용기·액체수소 공급·NiMH 전지 사진과 설명이 바뀝니다. NiMH의 전기화학 반응은 기체 공급 탱크의 PCT 반응과 다릅니다. 사진은 운전 수치/용량의 입력 데이터가 아니며 기존 H 원자 12개의 추적과 정성 계산을 보존합니다. 강의 4강 PDF를 새로 대조하지 않았습니다. [개별 이미지 귀속·허가](../ASSET_CREDITS.md).

@@ -102,3 +102,9 @@ Three.js 파일을 가져오기 위해 별도 CDN이나 새 호스팅 서비스�
 첨부 PDF 1강31쪽·2강43쪽·3강30쪽을 직접 확인했습니다. 그림은 자체 제작하며 원본 도판을 복제하지 않습니다. 자료값·계산·정성 가정을 구분합니다. 4강 PDF의 이전 미제공 기록과 혼동하지 않습니다.
 
 검증 명령: npm run test:learning:model, npm run test:pages. 개별 모형은 node tests/learning-models.test.cjs, 선택적 UI DOM 검사는 node tests/learning-dom.test.cjs입니다. 브라우저 증거는 강의/desktop·mobile별 Actions artifact에 저장합니다.
+
+## 실제 적용 사례와 모형의 연결 (검토 브랜치)
+
+실제 고관절 일러스트의 부위 선택에서 기존 응력차폐 3D의 뼈/줄기 선택으로 이동합니다. 강철 미세조직·NiTi 초탄성 타이어·수소 저장 방식·회로 차폐·MRI·메타렌즈·MOF 결정 자료도 선택한 단원에서 모형의 요소와 연결합니다. 실제형 보기와 원리 모형/계산/임상 해석을 구분합니다. BCC/FCC/HCP에 연결·공간충진 보기를 추가했으며 자리·이웃 수·이상 충진율은 동일합니다.
+
+[자료별 저작자·허가·과학적 범위](ASSET_CREDITS.md), [조사와 채택 판단](docs/materials-quality-dec01/RESEARCH.md), [진행·재개 기록](docs/materials-quality-dec01/PROGRESS.md)을 확인하세요. 기존 1–3강 PDF 검수는 이전 작업 기록이며 이번에 원본을 새로 대조한 것은 아닙니다. ALE는 이번 개선에서 제외하며 바이트 보존 검사를 실행합니다. 사용자 검토 전 main 병합·공개 배포를 하지 않습니다.

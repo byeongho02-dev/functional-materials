@@ -61,6 +61,7 @@
   }
   function currentStep(){if(state.response||state.coordinate!==null){const u=M.coordinate(state),release=state.response?state.response.end<state.response.start:M.drive(state).direction==='release';return release?4:Math.min(3,Math.floor(u));}return state.step;}
   function syncReadout(){
+    window.MaterialsCases?.update(root,'hydrogen',state.chapter,state.method);
     const step=currentStep(),entry=M.steps[step],u=M.coordinate(state),hydride=state.method==='hydride';text('processTitle',hydride?entry.name:state.method==='liquid'?'액체 속에도 H₂ 분자가 있습니다':'H₂ 분자를 압력 용기에 담습니다');text('scenePosition',hydride?(step+1)+' / 5':'저장 상태 비교');
     let observation=entry.observation;if(hydride&&step===4){observation=u>3?'수소화물 상태에서 H를 내보내는 과정을 시작합니다.':u>2?'원자 H가 격자 내부에서 표면으로 이동합니다.':u>1?'표면에서 H 원자들이 만나 H₂로 재결합합니다.':'재결합한 H₂ 분자가 표면에서 멀어집니다.';}
     if(!hydride)observation=state.method==='liquid'?'냉각해 액체로 만든 수소도 H₂ 분자입니다. 두 겹의 벽은 단열 장치의 개념이며 금속 내부에 H 원자로 저장하는 모습과 구분합니다.':'H₂의 H–H 결합은 유지됩니다. 용기는 기체를 가두는 역할을 하고, 금속수소화물과 같은 해리·내부 흡수를 표현하지 않습니다.';

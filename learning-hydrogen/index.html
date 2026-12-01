@@ -5,8 +5,8 @@
 <title>수소저장합금 · 분자에서 격자까지 | Materials Learning</title>
 <meta name="description" content="기능성재료 4강. 수소의 해리와 금속 내부 흡수, 온도·압력, PCT 곡선과 응용을 조작하며 배우는 정성적 학습 모형.">
 <link rel="stylesheet" href="../assets/learning-common.css"><link rel="stylesheet" href="styles.css">
-<script defer src="../learning-electromagnetic/vendor/three.min.js"></script><script defer src="model.js"></script><script defer src="content.js"></script><script defer src="app.js"></script>
-<link rel="stylesheet" href="../assets/materials-lab.css"><link rel="icon" type="image/svg+xml" href="../assets/materials-favicon.svg"></head>
+<script defer src="../learning-electromagnetic/vendor/three.min.js"></script><script defer src="model.js"></script><script defer src="content.js"></script><script defer src="../learning-shared/applications-data.js"></script><script defer src="../learning-shared/application-stories.js"></script><script defer src="../learning-shared/applications.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="../assets/materials-lab.css"><link rel="icon" type="image/svg+xml" href="../assets/materials-favicon.svg"><link rel="stylesheet" href="../assets/applications.css"></head>
 <body class="learning-page materials-lab-page">
 <a class="skip-link" href="#hydrogenLab">학습 모형으로 건너뛰기</a>
 <div id="hydrogenLearning">
@@ -17,7 +17,7 @@
 <div class="section-heading"><h2 id="labTitle">분자가 나뉘고, 다시 만나는 이야기</h2><span>교육용 정성 모형 · 실제 결정 좌표 아님</span></div>
 <nav id="chapterNav" class="chapter-nav" aria-label="수소저장합금의 8개 학습 주제"></nav>
 <div class="chapter-heading"><div><p id="chapterPosition" class="eyebrow"></p><h3 id="chapterTitle"></h3></div><p id="chapterKey" class="key-sentence"></p></div>
-<section class="lesson-intro"><div class="analogy"><h4>가까운 비유에서 시작해요</h4><p id="chapterAnalogy"></p><p id="analogyBoundary" class="small-note"></p></div><div id="chapterIntro" class="prose"></div></section>
+<section class="lesson-intro" data-application-anchor><div class="analogy"><h4>가까운 비유에서 시작해요</h4><p id="chapterAnalogy"></p><p id="analogyBoundary" class="small-note"></p></div><div id="chapterIntro" class="prose"></div></section>
 <div class="lab-grid">
 <div class="visual-column"><div class="stage-shell"><div class="stage-top"><strong id="sceneModelName">H₂ ↔ 원자 H ↔ 금속수소화물</strong><span class="tag" id="sceneModelScope">공통 격자 모식도</span></div>
 <div id="viewport" class="viewport" tabindex="0" role="group" aria-label="수소저장합금 3D 모형. 방향키 회전, 더하기와 빼기로 확대·축소, Space로 재생·정지."><canvas id="hydrogenCanvas" aria-label="수소 원자들을 계속 추적하는 금속수소화물 모형"></canvas><svg id="fallbackScene" role="img" aria-label="회전 가능한 격자 투영 모식도" hidden></svg><div id="objectLabels" class="object-labels" aria-hidden="true"></div></div>
