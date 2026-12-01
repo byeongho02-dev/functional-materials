@@ -12,3 +12,12 @@
 - 변경마다 필요한 집중 검사를 하고 마지막에 통합 검사를 한다. 실패는 원인을 기록하고 수정하며, 테스트 삭제·조건 완화로 숨기지 않는다.
 - 주요 명령: `npm run test:fab:model`, `npm run build:fab`, `npm run test:fab:browser`, `npm run test:learning:model`, `npm run build:fab:static`, `npm run test:pages`, `node tests/sim-model.test.js`, `git diff --check`.
 - 정적 ALE HTML은 직접 편집하지 않고 원본에서 생성한다. 검증 후 생성물 일치를 확인한다. 진행·미완료·다음 위치를 남긴다.
+
+## 이번 Materials Learning 실제 사례 고도화
+
+- 작업 기준/재개: `docs/materials-quality-dec01/PROGRESS.md`. 이전 통합 기록은 역사적 기준으로 보존한다.
+- 이번 요청은 ALE를 완전히 제외한다. `ALE-PRESERVATION.json`의 경로를 바꾸지 않는다. 공통 학습 CSS/JS가 ALE에 로드되지 않는지 확인한다.
+- 실제 사례는 재사용 허가가 분명한 사진·의학/공학 일러스트를 우선한다. 제품 소개와 추상 원리 모형을 구별하고 실제 부위/부품과 모형 객체의 대응을 설명한다.
+- 개별 이미지/모델과 코드의 라이선스를 별도로 확인한다. 저작자·원본·허가 URL·수정·확인일·적용 단원·과학적 한계를 ASSET_CREDITS와 페이지에 함께 기록한다.
+- 기존 6테마/단원·디자인·조작을 유지하고, 학습상 필요한 보기만 선택한다. 새 라이브러리·CIF/GLB는 기존 엔진으로 부족한지/크기·정확성·허가를 확인한 뒤 채택한다.
+- 자체 교육적 검수와 실제 학습자 평가를 구별한다. 기능이 없는 것을 고친 것으로 주장하지 않으며 전공/비전공 심도를 접기 영역으로 나눈다.
