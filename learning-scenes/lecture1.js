@@ -26,8 +26,8 @@
     const visible=points.filter(p=>(!s.cutaway||p.p[2]<=0)&&(s.structure!=='HCP'||s.layers==='all'||p.role===s.layers+'층'));
     for(const p of visible){b.ball(p.p,s.representation==='spacefill'?.5:p.id===middle.id?.22:.17,p.id===middle.id?C.load:p.role==='B층'?C.phase:C.metal,{label:s.structure+' · '+p.role,detail:'같은 원소의 이상적 원자 자리입니다. A/B 색은 층의 위치를 구분하며 원자종이 아닙니다. 최근접 거리=1의 이상 격자입니다. 공간충진 보기의 반지름은 0.5, 연결 보기의 구 크기는 위치 표시용입니다. 실제 원자의 단단한 표면·실측 길이가 아닙니다.'},p.id);b.parts.at(-1).layer=p.layer;}
     if(s.representation!=='spacefill'&&visible.includes(middle))for(const p of near)if(visible.includes(p))b.bar(middle.p,p.p,.018,C.edge,null,'neighbour-'+p.id);
-    if(s.structure==='HCP'){b.tag('A · B · A · B  /  같은 색은 같은 층 위치',[0,2.1,0]);b.tag(visible.includes(middle)?'주황 자리의 이웃 12개 · 전체 격자 기준':'층 숨김 보기 · 실제 원자 제거 아님',[0,-2,0]);}
-    else{b.tag(K.definitions[s.structure].name,[0,2,0]);b.tag('주황 자리에서 가장 가까운 이웃 '+near.length+'개',[0,-2,0]);}
+    if(s.structure==='HCP'){b.tag('A · B · A · B  /  같은 색은 같은 층 위치',[0,s.representation==='spacefill'?2.6:2.1,0]);b.tag(s.representation==='spacefill'?'안쪽 이웃은 연결 보기에서 확인':visible.includes(middle)?'주황 자리의 이웃 12개 · 전체 격자 기준':'층 숨김 보기 · 실제 원자 제거 아님',[0,s.representation==='spacefill'?-2.6:-2,0]);}
+    else{b.tag(K.definitions[s.structure].name,[0,s.representation==='spacefill'?2.6:2,0]);b.tag(s.representation==='spacefill'?'공간충진 · 안쪽 이웃은 연결 보기에서':'주황 자리에서 가장 가까운 이웃 '+near.length+'개',[0,s.representation==='spacefill'?-2.6:-2,0]);}
   }
   function cnt(b,s){const a=.3,N=8,W=Math.sqrt(3)*a*N,points=new Map(),edges=new Map();const key=(x,y)=>(((x%W)+W)%W).toFixed(4)+','+y.toFixed(4);
     for(let j=0;j<7;j++)for(let i=0;i<N;i++){const cx=Math.sqrt(3)*a*(i+(j%2)/2),cy=1.5*a*j,hex=Array.from({length:6},(_,k)=>{const t=Math.PI/6+k*Math.PI/3;return [cx+a*Math.cos(t),cy+a*Math.sin(t)];});for(let k=0;k<6;k++){const p=hex[k],q=hex[(k+1)%6],kp=key(...p),kq=key(...q);points.set(kp,p);points.set(kq,q);edges.set([kp,kq].sort().join('|'),[kp,kq]);}}
