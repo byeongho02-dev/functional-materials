@@ -17,7 +17,7 @@
     parts:[
       {name:'관절면 · 컵과 볼',at:[49,45],text:'골반 쪽 소켓의 컵·라이너와 대퇴골 쪽 볼이 관절면을 이룹니다. 줄기가 Ti 합금이어도 볼은 세라믹·CoCr 등, 라이너는 고분자·세라믹 등일 수 있습니다. 모든 부품이 Ti인 것은 아닙니다.'},
       {name:'임플란트 줄기',at:[43,63],text:'줄기는 대퇴골 내부에 고정됩니다. 3단원 응력차폐 모형의 가는 파란 부재는 줄기가 힘을 받는 효과를 단순화한 것입니다. 같은 조건에서 E가 커지면 이 부재의 강성이 커져 하중을 더 나눠 받습니다.',target:{chapter:2,select:'implant-member'},action:'줄기의 하중 분담을 3D에서 보기'},
-      {name:'주변 대퇴골',at:[40,78],text:'주변 뼈도 힘을 받아야 합니다. 3단원 모형의 굵은 뼈 부재에 해당합니다. 금속이 힘을 지나치게 대신 받으면 뼈의 기계적 자극이 줄어들 수 있고, 장기적으로 골 재형성에 영향을 줍니다.',target:{chapter:2,select:'bone-member'},action:'뼈가 받는 힘을 3D에서 보기'}
+      {name:'주변 대퇴골',at:[39,82],text:'주변 뼈도 힘을 받아야 합니다. 3단원 모형의 굵은 뼈 부재에 해당합니다. 금속이 힘을 지나치게 대신 받으면 뼈의 기계적 자극이 줄어들 수 있고, 장기적으로 골 재형성에 영향을 줍니다.',target:{chapter:2,select:'bone-member'},action:'뼈가 받는 힘을 3D에서 보기'}
     ],
     boundary:'그림의 실제 곡선 형상 → 뼈와 줄기 두 부재의 병렬 모형으로 단순화합니다. 병렬 모형은 같은 길이 변화·선형 탄성의 가정이며, 인체의 응력 지도나 임상 예측·유한요소해석이 아닙니다.',
     advanced:'재료의 탄성률 E와 부품의 축강성 EA/L은 다릅니다. 실제 하중 전달에는 단면·줄기 형상·접촉·고정 방식·뼈의 비균일성·방향성이 영향을 줍니다. Ti의 내식성만으로 생체적합성이나 골유착이 자동 보장되지는 않으며, 마모 입자·표면 상태·환자 조건도 중요합니다.',refs:[refs.hip]};
@@ -49,9 +49,9 @@
   const mof={asset:'mof',type:'실제형 보기 · MOF 결정의 SEM',title:'눈에 보이는 결정에서, 보이지 않는 기공으로',alt:'각진 MOF 결정들의 전자현미경 사진. 원본 10 µm 축척 막대가 보인다.',caption:'CSIRO가 제공한 MOF 결정의 전자현미경 사진입니다. 원본 10 µm 눈금을 유지했습니다. 이 사진만으로 내부 나노기공이나 정확한 골격 조성을 판정할 수 없습니다.',lead:'MOF는 금속과 유기 분자를 섞은 가루가 아니라, 배위결합이 반복된 결정성 골격입니다.',cause:'금속 마디와 여러 방향으로 연결되는 링커가 골격을 만들면서 내부에 빈 공간을 남깁니다. 기체는 접근 가능한 기공으로 확산한 뒤 골격 표면과 상호작용하며 흡착될 수 있습니다. 기공 한가운데 떠 있는 분자와 표면에 머무는 분자는 다른 상태입니다.',mapping:[['사진의 각진 결정','많은 반복 단위가 모인 시료입니다. SEM의 겉모양은 아래 열린 골격의 기공 사진이 아닙니다.'],['아래 Zn₄O·BDC 모형','MOF-5를 설명하기 위한 조절된 원자·결합 모형입니다. 이 SEM 시료를 MOF-5라고 단정하거나 실제 CIF 좌표라고 부르지 않습니다.']],boundary:'기공 직경·기공 부피·비표면적·흡착량은 서로 다릅니다. 긴 링커가 상호관입·불안정성 없이 같은 연결망을 유지할 때의 기하 효과와 실제 흡착 성능을 구분합니다.',advanced:'기공이 커도 입구 접근성·표면 화학·분자 크기·온도·압력이 맞지 않으면 흡착량이나 선택성이 좋아지지 않습니다. 본 페이지의 Langmuir 점유율은 단일 기체의 무차원 교육용 예시이며, 혼합 기체 분리의 실험 데이터가 아닙니다. 산업 사례로 BASF·Svante가 MOF 기반 CO₂ 포집용 흡착재의 생산을 발표했지만, 특정 제품의 성능·경제성이 모든 MOF에 보장되는 것은 아닙니다. 약물 전달·센서 등은 재료와 장치마다 연구·실증·상용화 단계를 따로 확인해야 합니다.',refs:[refs.mof,refs.commercial]};
   function context(course, chapter, variant){
     if(course==='lecture-1')return [0,3].includes(chapter)?steel:null;
-    if(course==='lecture-2')return [0,2,3,6].includes(chapter)?hip:null;
-    if(course==='lecture-3')return [0,2,3,5,6,7].includes(chapter)?tire:null;
-    if(course==='hydrogen')return [0,6,7].includes(chapter)?hydrogen[variant||'hydride']:null;
+    if(course==='lecture-2')return [0,2,6].includes(chapter)?hip:null;
+    if(course==='lecture-3')return [0,3,5].includes(chapter)?tire:null;
+    if(course==='hydrogen')return [0,6].includes(chapter)?hydrogen[variant||'hydride']:null;
     if(course==='mof')return [0,6,8].includes(chapter)?mof:null;
     if(course==='electromagnetic')return {emi,super:superconductor,meta}[chapter]||null;
     return null;

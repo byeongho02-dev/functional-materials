@@ -99,7 +99,7 @@ Three.js 파일을 가져오기 위해 별도 CDN이나 새 호스팅 서비스�
 - [24단원 PDF 대응·과학 모형·검증 범위](docs/learning-visual-audit.md).
 - [오픈소스 버전·실제 LICENSE 확인·채택/미채택 이유](THIRD_PARTY_NOTICES.md).
 
-첨부 PDF 1강31쪽·2강43쪽·3강30쪽을 직접 확인했습니다. 그림은 자체 제작하며 원본 도판을 복제하지 않습니다. 자료값·계산·정성 가정을 구분합니다. 4강 PDF의 이전 미제공 기록과 혼동하지 않습니다.
+이전 작업에서 첨부 PDF 1강31쪽·2강43쪽·3강30쪽을 검수한 기록을 보존합니다. 원리 모형은 자체 제작하며, 이번에 추가한 외부 사례 그림은 ASSET_CREDITS의 개별 허가로 수록합니다. 자료값·계산·정성 가정을 구분합니다. 4강 PDF의 이전 미제공 기록과 혼동하지 않습니다.
 
 검증 명령: npm run test:learning:model, npm run test:pages. 개별 모형은 node tests/learning-models.test.cjs, 선택적 UI DOM 검사는 node tests/learning-dom.test.cjs입니다. 브라우저 증거는 강의/desktop·mobile별 Actions artifact에 저장합니다.
 

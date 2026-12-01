@@ -11,6 +11,7 @@ for(const width of [1440,390])test('real case images, part mapping and existing 
     await card.scrollIntoViewIfNeeded();await expect(card.locator('img')).toHaveJSProperty('complete',true);
     expect(await card.locator('img').evaluate(e=>e.naturalWidth)).toBeGreaterThan(300);
     await expect(card.locator('.ml-case-credit a')).toHaveCount(3);await card.locator('details summary').click();await expect(card.locator('details')).toHaveJSProperty('open',true);
+    expect(await card.locator('button:visible').evaluateAll(es=>es.filter(e=>e.getBoundingClientRect().height<44).map(e=>e.textContent))).toEqual([]);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await page.screenshot({path:folder+'/'+id+'-'+width+'.png',fullPage:true});
     if(id==='bio'){

@@ -15,7 +15,7 @@
 - 허가: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - 확인일: 2026-12-01
 - 수정: 내용·색·축척·도판 전체 유지. Commons 제공 축소본 또는 원본을 로컬 복제, 파일명만 변경. 고관절 번호는 별도 HTML 주석(CC BY-SA 4.0).
-- 사용·과학적 범위: 2강 1·3·4·7단원: 실제 골반·대퇴골·스템의 위치, 병렬 부재와의 대응. 의료 일러스트이며 실제 환자/임상응력 자료가 아님.
+- 사용·과학적 범위: 2강 1·3·7단원: 실제 골반·대퇴골·스템의 위치, 병렬 부재와의 대응. 의료 일러스트이며 실제 환자/임상응력 자료가 아님.
 - 원본 기록: Own work
 
 ## Pearlite.jpg
@@ -39,7 +39,7 @@
 - 허가: [NASA 공개 미디어 · 이용 지침](https://www.nasa.gov/nasa-brand-center/images-and-media/)
 - 확인일: 2026-12-01
 - 수정: 내용·색·축척·도판 전체 유지. Commons 제공 축소본 또는 원본을 로컬 복제, 파일명만 변경. 고관절 번호는 별도 HTML 주석(CC BY-SA 4.0).
-- 사용·과학적 범위: 3강 개요·회복·초탄성·응용·온도구동·정리: 초탄성 NiTi 타이어 기술 개발 사례. 상변태 모형과 그물 구조는 다른 척도, 보급률/내구 수치 추정 안 함.
+- 사용·과학적 범위: 3강 개요·초탄성·실제 응용: 초탄성 NiTi 타이어 기술 개발 사례. 상변태 모형과 그물 구조는 다른 척도, 보급률/내구 수치 추정 안 함.
 - 원본 기록: NASA GRC image; educational/informational use, no endorsement
 
 ## Electromagnetic shielding inside mobile phone.jpg
@@ -87,7 +87,7 @@
 - 허가: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - 확인일: 2026-12-01
 - 수정: 내용·색·축척·도판 전체 유지. Commons 제공 축소본 또는 원본을 로컬 복제, 파일명만 변경. 고관절 번호는 별도 HTML 주석(CC BY-SA 4.0).
-- 사용·과학적 범위: 수소 개요/응용/한계에서 고압 방식 선택 시: H₂ 압력 용기. 정격 압력·저장량·특정 자동차 설계를 추정 안 함.
+- 사용·과학적 범위: 수소 개요/응용에서 고압 방식 선택 시: H₂ 압력 용기. 정격 압력·저장량·특정 자동차 설계를 추정 안 함.
 - 원본 기록: Own work
 
 ## Artemis I Prelaunch (NHQ202208310013).jpg
@@ -99,7 +99,7 @@
 - 허가: [Public domain](https://commons.wikimedia.org/wiki/File:Artemis_I_Prelaunch_(NHQ202208310013).jpg#Licensing)
 - 확인일: 2026-12-01
 - 수정: 내용·색·축척·도판 전체 유지. Commons 제공 축소본 또는 원본을 로컬 복제, 파일명만 변경. 고관절 번호는 별도 HTML 주석(CC BY-SA 4.0).
-- 사용·과학적 범위: 수소 개요/응용/한계에서 액체 방식 선택 시: NASA Kennedy의 액체수소 공급 탱크로리. 모든 배관을 수소용으로 분류하지 않음.
+- 사용·과학적 범위: 수소 개요/응용에서 액체 방식 선택 시: NASA Kennedy의 액체수소 공급 탱크로리. 모든 배관을 수소용으로 분류하지 않음.
 - 원본 기록: https://www.flickr.com/photos/nasahqphoto/52329358319/in/photostream/
 
 ## 9V-NiMH-opened-battery.jpg
@@ -111,7 +111,7 @@
 - 허가: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - 확인일: 2026-12-01
 - 수정: 내용·색·축척·도판 전체 유지. Commons 제공 축소본 또는 원본을 로컬 복제, 파일명만 변경. 고관절 번호는 별도 HTML 주석(CC BY-SA 4.0).
-- 사용·과학적 범위: 수소 개요/응용/한계에서 수소화물 방식 선택 시: NiMH 셀의 실제 모습. 합금 음극·전해질 반응과 기체 공급 PCT 탱크를 구별. 셀 원통을 금속 원자로 해석하지 않음.
+- 사용·과학적 범위: 수소 개요/응용에서 수소화물 방식 선택 시: NiMH 셀의 실제 모습. 합금 음극·전해질 반응과 기체 공급 PCT 탱크를 구별. 셀 원통을 금속 원자로 해석하지 않음.
 - 원본 기록: Own work
 
 ## Neural network enabled wide field-of-view imaging with hyperbolic metalenses, Figure 1

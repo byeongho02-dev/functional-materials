@@ -41,6 +41,9 @@ test('adopted asset bytes, authors and permissions match the checked-in provenan
 });
 test('real cases preserve distinct scientific scopes and attach only to selected lessons',()=>{
   assert.equal(D.context('lecture-2',1),null);
+  assert.equal(D.context('lecture-2',3),null);
+  assert.equal(D.context('lecture-3',2),null);
+  assert.equal(D.context('hydrogen',7,'hydride'),null);
   assert.equal(D.context('lecture-2',2).asset,'hip');
   assert.equal(D.context('hydrogen',0,'compressed').asset,'compressed-h2');
   assert.equal(D.context('hydrogen',0,'liquid').asset,'liquid-h2');
