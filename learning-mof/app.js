@@ -228,7 +228,7 @@
     const lesson=L.lessons[state.chapter];
     $('lessonAnalogy').textContent=lesson.analogy;$('analogyBoundary').textContent='비유의 범위 · '+lesson.boundary;
     $('experimentDetails').innerHTML=lesson.experiment.reduce((html,text,i)=>i%2===0?html+`<div><dt>${text}</dt><dd>${lesson.experiment[i+1]}</dd></div>`:html,'');
-    $('experimentGuide').hidden=state.chapter<3;$('experimentGuide').open=[3,4,5,7].includes(state.chapter);
+    $('experimentGuide').hidden=state.chapter<3;$('experimentGuide').open=false;
     $('quantityGuide').hidden=![3,4,6,7].includes(state.chapter);$('quantityGuide').open=false;
     $('practicalNote').textContent=lesson.practical||'';$('practicalNote').hidden=!lesson.practical;
   }
@@ -256,7 +256,7 @@
     state.chapter=M.clamp(index,0,M.chapters.length-1);state.step=0;state.phase=0;state.playing=false;lastTime=0;
     const c=M.chapters[state.chapter];
     const coreIndex=coreOrder.indexOf(state.chapter);
-    $('chapterKicker').textContent=coreIndex>=0?`기초 ${coreIndex+1} / 3`:`심화 ${advancedOrder.indexOf(state.chapter)+1} / 6`; $('chapterTitle').textContent=c.title;$('chapterKey').textContent=c.key;
+    $('chapterKicker').textContent=coreIndex>=0?`기초 ${coreIndex+1} / 3`:`심화 ${advancedOrder.indexOf(state.chapter)+1} / 6`; $('chapterTitle').textContent=c.title;window.MaterialsReading.rich($('chapterKey'),L.lessons[state.chapter].reading.key);$('originalChapterKey').textContent=c.key;window.MaterialsReading.flow($('readingFlow'),L.lessons[state.chapter].reading);$('readingTask').textContent=L.lessons[state.chapter].reading.task;$('readingScope').textContent=L.lessons[state.chapter].reading.scope;
     $('storyTitle').textContent=c.storyTitle;$('storyBridge').textContent=c.bridge;$('storyBridgeLabel').textContent=state.chapter===1?'처음의 질문으로 돌아오면':state.chapter===8?'이야기를 마치며':'다음 이야기로';$('storyContinue').hidden=state.chapter!==1;
     $('chapterExplanation').innerHTML=c.explanation;$('chapterNote').textContent=c.note;$('chapterNote').hidden=!c.note;$('chapterTheory').innerHTML=c.theory;$('chapterCaution').textContent=c.caution;$('theoryDetails').open=false;
     for(const b of root.querySelectorAll('[data-chapter]')){if(Number(b.dataset.chapter)===state.chapter)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');}
