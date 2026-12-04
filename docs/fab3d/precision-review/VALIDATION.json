@@ -6,24 +6,43 @@
   "afterExceptions": [],
   "learningFilesPreserved": 67,
   "scienceFilesPreserved": 9,
-  "staticBytes": 751042,
-  "staticSHA256": "7556bd01a66a8ec309ea73e4d295691a9228d975f5b4d837cbcc94850351dd68",
+  "staticBytes": 751348,
+  "staticSHA256": "e215c2aa6ed6be0d8e2779cc7ec6ba334b0c6977300170d533968f8468a45ca2",
   "models": {
-    "passed": 51,
-    "total": 51
+    "passed": 52,
+    "total": 52
   },
   "learningModelAssertions": 394026,
   "learningNodeTests": 29,
   "staticTests": 3,
   "legacyALEModel": "passed",
-  "browserCoverage": "Local ALE 33/33, focused 3/3; full learning browser results are recorded in the review PR Checks and description.",
+  "browserCoverage": "Initial candidate: local ALE 33/33 and Pages 59/59. Final rotary inlet correction: model 52/52 and updated 8-view capture. Full final-commit results are recorded in PR #19 Checks and its description.",
   "localFabBrowser": {
     "startTime": "2026-12-04T05:21:17.833Z",
     "duration": 511308.512,
     "expected": 33,
     "skipped": 0,
     "unexpected": 0,
-    "flaky": 0
+    "flaky": 0,
+    "executedCommit": "faff55d3d342bc5803cee1ff81436dadbe1d26c3"
   },
-  "learningSourceChangeCount": 0
+  "learningSourceChangeCount": 0,
+  "localPagesBrowser": {
+    "startTime": "2026-12-04T05:33:20.476Z",
+    "duration": 682398.696,
+    "expected": 59,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "executedCommit": "faff55d3d342bc5803cee1ff81436dadbe1d26c3"
+  },
+  "finalPortReview": {
+    "focusedGeometryTests": 8,
+    "sourceChanged": [
+      "src/fab3d/spatial-layout.js",
+      "src/fab3d/vacuum-geometry.js"
+    ],
+    "sameCameraCaptures": 8,
+    "pageExceptions": 0
+  }
 }

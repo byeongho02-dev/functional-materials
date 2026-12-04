@@ -68,6 +68,22 @@ test('roughing and vent valve bores follow their actual three-dimensional pipe t
   c.dispose(); a.dispose();
 });
 
+test('the dedicated load-lock line terminates in the rotary pumping casing, clear of the drive motor', () => {
+  const c = createChamber(), a = createVacuumAssembly(c.parts.get('wafer'));
+  a.root.updateMatrixWorld(true);
+  const parts = a.parts.get('rotary').children;
+  const pumping = parts.find(n => n.userData.role === 'pumping-casing');
+  const motor = parts.find(n => n.userData.role === 'drive-motor');
+  const end = new Vector3(...AUXILIARY_ROUTES.roughL.at(-1));
+  const contains = mesh => {
+    const p = mesh.worldToLocal(end.clone()), shape = mesh.geometry.parameters;
+    return Math.abs(p.y) <= shape.height / 2 && Math.hypot(p.x, p.z) <= shape.radiusTop;
+  };
+  assert.ok(contains(pumping), 'inlet must meet the modeled pumping chamber');
+  assert.equal(contains(motor), false, 'motor is the mechanical drive, not a vacuum inlet');
+  c.dispose(); a.dispose();
+});
+
 test('matching enclosure selection highlights the actual RF load and restores original materials', () => {
   const c = createChamber(), a = createVacuumAssembly(c.parts.get('wafer'));
   a.root.updateMatrixWorld(true);

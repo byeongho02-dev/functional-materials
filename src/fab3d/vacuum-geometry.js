@@ -128,7 +128,12 @@ export function createVacuumAssembly(waferPrototype) {
   stand(rotary, -5.7, 3.3, 2, 1.25, -2.4);
   box(rotary, [2.0, 0.16, 1.25], dark, [-5.7, -2.32, 3.3]);
   const canister = cylinder(rotary, 0.47, 1.0, silver, [-6.1, -1.75, 3.3]); canister.rotation.z = Math.PI / 2;
+  canister.userData.role = 'pumping-casing';
   const motor = cylinder(rotary, 0.36, 0.88, pumpBlue, [-5.18, -1.75, 3.3]); motor.rotation.z = Math.PI / 2;
+  motor.userData.role = 'drive-motor';
+  const rotaryInlet = hollow(rotary, 0.1, 0.15, 0.12, silver, [-6.1, -1.6, 2.83]);
+  rotaryInlet.rotation.x = Math.PI / 2;
+  rotaryInlet.userData.role = 'pump-inlet';
   box(rotary, [0.65, 0.14, 0.3], dark, [-6.1, -1.15, 3.3]);
   for (let i = 0; i < 6; i++) {
     const fin = mesh(rotary, new THREE.TorusGeometry(0.37, 0.025, 5, 24), dark, [-5.5 + i * 0.12, -1.75, 3.3]);
@@ -233,12 +238,14 @@ export function createVacuumAssembly(waferPrototype) {
     const prong = box(fork, [2.0, 0.018, 0.12], ceramic, [-0.15, WAFER_SEAT.top - 0.009, z]);
     prong.userData.component = 'wafer';
   }
+  const forkBridge = box(fork, [0.12, 0.018, 1.42], ceramic, [-1.08, WAFER_SEAT.top - 0.009, 0]);
+  forkBridge.userData.component = 'wafer';
   // Group only static geometry with identical materials; leave actuators separate.
   for (const group of [...parts.values(), rotor]) {
     const buckets = new Map();
     for (const node of group.children) {
       if (!node.isMesh || node.userData.moving) continue;
-      const key = node.userData.batch + '-' + node.userData.clip + '-' + !!node.geometry.index;
+      const key = node.userData.batch + '-' + node.userData.clip + '-' + !!node.geometry.index + '-' + (node.userData.role || '');
       if (!buckets.has(key)) buckets.set(key, []);
       buckets.get(key).push(node);
     }
