@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EQUIPMENT_LAYOUT as L } from './equipment-layout.js';
+import { WAFER_SEAT } from './spatial-layout.js';
 
 export const COMPONENTS = Object.freeze([
   { id: 'body', name: 'Aluminum body', ko: '알루미늄 챔버', material: 'Aluminum · vacuum boundary', note: '진공 경계를 이루는 금속 본체. 전면 절개로 내부 구조를 확인합니다.', anchor: [2.48, 1.2, 0], offset: [-0.3, 0, 0] },
@@ -11,7 +12,7 @@ export const COMPONENTS = Object.freeze([
   { id: 'esc', name: 'ESC assembly', ko: '정전 척 어셈블리', material: 'Ceramic / metal · wafer support', note: '웨이퍼 지지대와 절연층을 분리해 표현한 정전 척입니다.', anchor: [-0.85, 0.13, 0.9], offset: [0, -0.35, 0] },
   { id: 'focus', name: 'Focus ring', ko: '포커스 링', material: 'Ceramic · edge region', note: '웨이퍼 외곽의 경계 구조를 나타내는 별도 링입니다.', anchor: [1.58, 0.38, 0.5], offset: [0, 0.2, 0] },
   { id: 'wafer', name: '200 mm wafer', ko: '기준 웨이퍼', material: 'Silicon · nominal Ø 200 mm', note: '200 mm는 웨이퍼 직경의 시각화 기준입니다. 다른 부품의 실측 치수를 뜻하지 않습니다.', anchor: [0, 0.445, 0.9], offset: [0, 0.42, 0] },
-  { id: 'slit', name: 'Transfer slit port', ko: '웨이퍼 이송 포트', material: 'Metal · open transfer passage', note: '본체의 슬롯과 연결된 사각 중공 이송 통로입니다.', anchor: [-3.0, 0.48, 0], offset: [-0.65, 0, 0] },
+  { id: 'slit', name: 'Transfer slit port', ko: '웨이퍼 이송 포트', material: 'Metal · open transfer passage', note: '본체 슬롯과 연결된 중공 통로입니다. 압력·게이트 조건이 충족되면 리프트 → 수평 이송 → 하강으로 포커스 링을 피합니다. 포크는 원리 표식이며 실제 로봇 기구학을 계산하지 않습니다.', anchor: [-3.0, 0.48, 0], offset: [-0.65, 0, 0] },
   { id: 'exhaust', name: 'Exhaust annulus', ko: '환형 배기부', material: 'Metal · peripheral exhaust', note: '척 주변의 환형 공간에서 하부 배기 경로로 이어집니다.', anchor: [1.9, -0.2, 0.8], offset: [0, -0.4, 0] },
   { id: 'pump', name: 'Lower pumping port', ko: '하부 배기구', material: 'Metal · off-axis lower outlet', note: 'ESC와 RF 피드의 중심축을 피한 Main 하부 배기구입니다. 아래의 TV·GV-M·TMP를 거쳐 foreline과 Dry Pump로 연결됩니다.', anchor: [2, -1.05, 0], offset: [0.4, -0.2, 0] },
   { id: 'bias', name: 'RF bias feed', ko: 'RF 바이어스 피드', material: 'Copper / dielectric · independent feed', note: 'ESC 아래에서 연결되는 독립 RF 바이어스 경로입니다.', anchor: [-1.1, -1.14, 0.6], offset: [0, -0.4, 0.2] },
@@ -96,7 +97,15 @@ export function createChamber() {
     }
   }
   boredPlate(body, 0, 2.38, -0.81, -0.59, darkMetal);
-  cylinder(body, 1.75, 0.2, -1.1, aluminum);
+  cylinder(body, 1.75, 0.2, -1.0, aluminum);
+  // A plain support frame, with a clear central bay for the lower TMP/TV/GV.
+  for (const z of [-1.9, 1.9]) {
+    mesh(body, new THREE.BoxGeometry(5.9, 0.16, 0.16), darkMetal, [0, -0.89, z]);
+    for (const x of [-2.85, 2.85]) {
+      mesh(body, new THREE.BoxGeometry(0.14, 2.55, 0.14), darkMetal, [x, -2.245, z]);
+      mesh(body, new THREE.BoxGeometry(0.4, 0.12, 0.4), darkMetal, [x, -3.54, z]);
+    }
+  }
   const liner = part('liner');
   ring(liner, 2.18, 2.29, 0.68, 2.12, ceramic, true);
   ring(liner, 2.18, 2.29, -0.3, 0.23, ceramic, true);
@@ -121,7 +130,8 @@ export function createChamber() {
   outerLead.push([3.0, 2.76, 0.4]);
   tube(coil, outerLead, 0.062, copper);
   tube(coil, [[0.3, 2.76, 0], [0.25, 2.95, -0.3], [2.9, 2.95, -0.3]], 0.055, copper);
-  mesh(coil, new THREE.BoxGeometry(0.68, 0.35, 1.05), darkMetal, [3.05, 2.83, 0.06]);
+  // The matching enclosure belongs to the independently selectable RF service
+  // assembly; these two coil leads terminate inside it.
   for (let i = 0; i < 4; i++) {
     const angle = i * Math.PI / 2;
     cylinder(coil, 0.09, 0.28, 2.58, ceramic, Math.sin(angle) * 2.25, Math.cos(angle) * 2.25);
@@ -144,7 +154,7 @@ export function createChamber() {
   cylinder(esc, 1.42, 0.24, 0.08, aluminum);
   cylinder(esc, 1.4, 0.1, 0.25, ceramic);
   cylinder(esc, 1.41, 0.055, 0.328, darkMetal);
-  cylinder(esc, 1.42, 0.06, 0.385, ceramic);
+  cylinder(esc, 1.42, 0.07, WAFER_SEAT.top - 0.035, ceramic);
   const focus = part('focus');
   ring(focus, 1.46, 1.68, 0.32, 0.45, ceramic);
   ring(focus, 1.67, 1.77, 0.22, 0.37, darkMetal);
@@ -198,7 +208,7 @@ export function createChamber() {
     const buckets = new Map();
     for (const node of group.children) {
       if (!node.isMesh) continue;
-      const key = `${node.userData.materialKey}-${node.userData.cutaway}`;
+      const key = `${node.userData.materialKey}-${node.userData.cutaway}-${!!node.geometry.index}`;
       if (!buckets.has(key)) buckets.set(key, []);
       buckets.get(key).push(node);
     }

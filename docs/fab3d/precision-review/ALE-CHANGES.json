@@ -1,0 +1,12 @@
+{
+  "base": "918264212e8e196409dba2322be53754fc96dd43",
+  "scope": "Explicitly authorized 3D display changes; historical Materials Learning ALE record remains unchanged",
+  "sha256": {
+    "ale-v092-fab.html": "7556bd01a66a8ec309ea73e4d295691a9228d975f5b4d837cbcc94850351dd68",
+    "src/fab3d/chamber.js": "4fac7922b64643098e27631cbb1325bc3d37e0f2314280c862f89fbe6bb40abe",
+    "src/fab3d/main.js": "10c506ed212fe59436497cb6c073073f3a3b65d33bf0218ea281ade8785fab97",
+    "src/fab3d/plasma.js": "94991af8413f37c3c76a56ec9b4640f3b2f9c9ba41866f1591708e4fe75b67e4",
+    "src/fab3d/software.js": "3f7cb83f6481199e175cc6e5b93b80544ab813cba5a17e64d0591c1a1b6d4b74",
+    "src/fab3d/vacuum-geometry.js": "3c2d37c7b768da929d9c174b61ee66c3001b998db380a1f621c156c796937ae3"
+  }
+}

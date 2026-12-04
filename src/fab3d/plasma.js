@@ -72,9 +72,10 @@ export function samplePlasmaParticles(clock, budget = 80) {
   if (clock.stageIndex === 1 || clock.stageIndex === 3) {
     const start = clock.stage.start;
     for (let i = 0; i < Math.floor(clock.gasResidual * 10); i++) {
-      const event = clock.plasmaEvents.find(e => e.type === 'precursor-inlet' && e.status === 'applied');
-      if (!event) break;
-      const site = SITES[i], p = clamp((t - start) / (clock.stage.end - start));
+      const site = SITES[i];
+      const event = clock.plasmaEvents.find(e => e.siteId === site.id && e.type === 'precursor-inlet' && e.status === 'applied');
+      if (!event) continue;
+      const p = clamp((t - start) / (clock.stage.end - start));
       const [x, y, z] = productPosition(site, p);
       add({ kind: 'molecule', species: GASES[r.gas].label, eventId: event.id, siteId: site.id, residual: true, x, y, z });
     }

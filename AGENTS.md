@@ -1,5 +1,11 @@
 # Functional Materials 작업 기준
 
+## 현재 ALE 3D 정밀 검토 (2026-12-04)
+
+- 사용자 지시문에 따라 PR #18 `9182642`에서 별도 `codex/ale-3d-precision-dec04` 브랜치로 진행한다. 아래 Materials Learning 작업의 ALE 제외 규칙은 완료된 이전 작업의 범위이다.
+- 현재 작업은 ALE의 확인된 3D 간섭·연결·표시 오류만 수정한다. Materials Learning 6테마·공통 자산과 기존 반응 계산·진공 인터록은 보존한다.
+- 재개 위치는 `docs/fab3d/precision-review/RESULTS.md`와 전후 동일 카메라 캡처이다. 사용자 검토 전 main 병합·공개 배포를 하지 않는다.
+
 - 최신 Git 상태와 `docs/integration/DEC01-PROGRESS.md`를 먼저 확인한다. 사용자 변경을 초기화하거나 검토 브랜치를 삭제하지 않는다.
 - 사용자 승인 전 main 병합·강제 push·공개 배포를 하지 않는다. 후속 검토 브랜치에서는 구현·검증·단계별 커밋을 계속한다.
 - ALE 외부 장비 기준은 PR #15와 `docs/integration/PR15-INTEGRATION.md`이다. TMP·배관·독립 LL Rotary·카메라·인터록을 다시 만들지 않는다.

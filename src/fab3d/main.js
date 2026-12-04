@@ -12,6 +12,8 @@ import { VacuumUI } from './vacuum-ui.js';
 import { EQUIPMENT_LAYOUT, EXTERNAL_COMPONENTS } from './equipment-layout.js';
 import { samplePlasmaParticles, PARTICLE_TYPES } from './plasma.js';
 import { ProcessUI } from './process-ui.js';
+import { PLASMA_VOLUME } from './spatial-layout.js';
+import { highlightPart } from './selection.js';
 
 const $ = id => document.getElementById(id);
 const viewport = $('viewport');
@@ -106,8 +108,8 @@ const warmLight = new THREE.DirectionalLight('#eec4a2', 1.0);
 warmLight.position.set(5, 1, -2); scene.add(warmLight);
 const grid = new THREE.GridHelper(12, 24, '#536d7a', '#344a58');
 grid.position.y = -3.6; grid.material.transparent = true; grid.material.opacity = 0.17; scene.add(grid);
-const glow = new THREE.Mesh(new THREE.SphereGeometry(1.75, 28, 18), new THREE.MeshBasicMaterial({ color: '#94cee9', transparent: true, opacity: 0.027, side: THREE.BackSide, depthWrite: false }));
-glow.position.y = 1.2; glow.scale.y = 0.48; glow.renderOrder = 2; glow.userData.softwareSkip = true; scene.add(glow);
+const glow = new THREE.Mesh(new THREE.SphereGeometry(PLASMA_VOLUME.radius, 28, 18), new THREE.MeshBasicMaterial({ color: '#94cee9', transparent: true, opacity: 0.027, side: THREE.BackSide, depthWrite: false }));
+glow.position.y = PLASMA_VOLUME.centerY; glow.scale.y = PLASMA_VOLUME.scaleY; glow.renderOrder = 2; glow.userData.softwareSkip = true; scene.add(glow);
 const sheath = new THREE.Mesh(new THREE.CylinderGeometry(1.47, 1.47, 0.43, 64), new THREE.MeshBasicMaterial({ color: '#e6af7e', transparent: true, opacity: 0.055, depthWrite: false }));
 sheath.position.y = 0.7; sheath.renderOrder = 3; sheath.userData.softwareSkip = true; scene.add(sheath);
 const sprite = document.createElement('canvas'); sprite.width = 32; sprite.height = 32;
@@ -145,6 +147,7 @@ function selectPart(id) {
   const part = [...COMPONENTS, ...EXTERNAL_COMPONENTS].find(item => item.id === id);
   if (!part) return;
   selectedPart = id;
+  highlightPart(chamber, vacuumAssembly, id);
   $('part-title').textContent = part.name;
   $('part-material').textContent = part.material;
   $('part-description').textContent = part.note;
@@ -416,7 +419,7 @@ function frame(now) {
   }
   frameHandle = requestAnimationFrame(frame);
 }
-window.__fab = { clock, chamber, camera, vacuum, vacuumAssembly, processUI, surfaceView, equipmentLayout: EQUIPMENT_LAYOUT,
+window.__fab = { clock, chamber, camera, vacuum, vacuumAssembly, processUI, surfaceView, plasmaVolume: { glow, sheath }, equipmentLayout: EQUIPMENT_LAYOUT,
   get drawCount() { return totalDraws; }, get rig() { return rig; }, get mode() { return mode; },
   get particles() { return liveParticles; }, get renderer() { return renderer; }, get selectedSite() { return selectedSite; }, ready: true };
 frameHandle = requestAnimationFrame(frame);

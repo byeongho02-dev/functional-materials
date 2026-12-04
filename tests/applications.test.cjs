@@ -53,10 +53,14 @@ test('real cases preserve distinct scientific scopes and attach only to selected
   assert.match(D.stories.meta.boundary,/任意|임의/);
   assert.ok(D.stories.hip.parts.some(p=>p.target?.select==='bone-member'));
 });
-test('the entire ALE source, model, build and backup baseline remains byte identical',()=>{
+test('historical ALE preservation allows only explicitly reviewed 3D display changes; models and backups remain identical',()=>{
   const baseline=JSON.parse(fs.readFileSync(path.join(root,'docs/materials-quality-dec01/ALE-PRESERVATION.json')));
+  const reviewPath=path.join(root,'docs/fab3d/precision-review/ALE-CHANGES.json');
+  const review=fs.existsSync(reviewPath)?JSON.parse(fs.readFileSync(reviewPath)):null;
+  const allowed=['ale-v092-fab.html','src/fab3d/chamber.js','src/fab3d/main.js','src/fab3d/plasma.js','src/fab3d/software.js','src/fab3d/vacuum-geometry.js'];
+  if(review){assert.equal(review.base,'918264212e8e196409dba2322be53754fc96dd43');assert.deepEqual(Object.keys(review.sha256).sort(),allowed.sort());}
   for(const [file,hash]of Object.entries(baseline.sha256)){
-    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),hash,file);
+    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),review?.sha256[file]??hash,file);
   }
   for(const file of ['ale.html','ale-v092-fab.html','ale-v092-fab-preview.html']){
     const html=fs.readFileSync(path.join(root,file),'utf8');assert.doesNotMatch(html,/applications\.css|application-stories\.js|learning-shared\/applications/);
