@@ -19,6 +19,7 @@ for(const width of [1440,390])test('reading hierarchy preserves all lessons, the
         return {key:k.getBoundingClientRect().bottom,model:m.getBoundingClientRect().top,closed:!t.open,case:c?.getBoundingClientRect().top,modelEnd:m.getBoundingClientRect().bottom};
       });
       expect(reading.key).toBeLessThan(reading.model);expect(reading.closed).toBe(true);
+      if(await page.locator('#gasOptions').count()){expect(await page.locator('#gasOptions').evaluate(e=>!!e.closest('#theoryDetails,.lab-grid'))).toBe(false);await expect(page.locator('#gasOptions > summary')).toBeVisible();await page.locator('#gasOptions > summary').focus();await page.keyboard.press('Enter');await expect(page.locator('#gasSize')).toBeVisible();await page.keyboard.press('Enter');}
       if(reading.case!==undefined)expect(reading.case).toBeGreaterThan(reading.modelEnd);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
       // Native keyboard disclosure exposes retained complete explanations on every chapter.

@@ -201,7 +201,7 @@
     if(c===8)html='<div class="application-options" role="group" aria-label="MOF 활용 분야">'+M.applications.map((a,i)=>`<button type="button" data-application="${i}" aria-pressed="${state.application===i}">${a.name}</button>`).join('')+'</div><p id="applicationWhy" class="control-note"></p>';
     $('chapterControls').innerHTML=html;
     const extra=$('gasOptions');
-    if(extra){extra.classList.add('full-width-controls');root.querySelector('.chapter-expansion .model-caption').after(extra);}
+    if(extra){extra.classList.add('full-width-controls');$('gasControlsAnchor').after(extra);}
     results();
   }
   function results(){
