@@ -135,8 +135,15 @@ for(const [width,height]of [[1440,1000],[1100,900],[900,900]]){
       }while(!await page.locator('#nextScene').isDisabled());
       const grid=await page.locator('.lab-grid').boundingBox(),shared=await page.locator('.chapter-expansion').boundingBox();
       expect(Math.abs(grid.width-shared.width)).toBeLessThan(2);
-      expect(shared.y-grid.y-grid.height).toBeLessThan(24);
-      expect(shared.y-grid.y-grid.height).toBeGreaterThanOrEqual(0);
+      // The new scope/case reading follows the model; measure actual empty space
+      // from the preceding visible block, retaining the original 24px gap limit.
+      const gap=await page.locator('.chapter-expansion').evaluate(el=>{
+        let previous=el.previousElementSibling;
+        while(previous&&(!previous.getBoundingClientRect().height||getComputedStyle(previous).display==='none'))previous=previous.previousElementSibling;
+        return el.getBoundingClientRect().top-previous.getBoundingClientRect().bottom;
+      });
+      expect(gap).toBeLessThan(24);
+      expect(gap).toBeGreaterThanOrEqual(0);
       if([0,2,1,7].includes(chapter)&&width!==900)await page.locator('.lab-grid').screenshot({path:'preview/fab-v092/mof-balanced-'+chapter+'-'+width+'.png'});
     }
     await page.locator('#theoryDetails > summary').click();
