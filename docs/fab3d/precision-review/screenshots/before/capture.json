@@ -1,0 +1,130 @@
+{
+  "baseURL": "http://127.0.0.1:4186",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "chromium": "156.0.8078.79",
+  "records": [
+    {
+      "name": "01-front",
+      "position": [
+        0,
+        1,
+        20
+      ],
+      "target": [
+        -0.4,
+        -0.3,
+        0
+      ],
+      "cutaway": false,
+      "mode": "webgl",
+      "clock": 4.01,
+      "waferTravel": 0
+    },
+    {
+      "name": "02-side",
+      "position": [
+        19,
+        1,
+        0
+      ],
+      "target": [
+        0.1,
+        -0.3,
+        0
+      ],
+      "cutaway": false,
+      "mode": "webgl",
+      "clock": 4.01,
+      "waferTravel": 0
+    },
+    {
+      "name": "03-tmp-exhaust",
+      "position": [
+        7.1,
+        -0.2,
+        7.3
+      ],
+      "target": [
+        2.5,
+        -2.05,
+        -0.55
+      ],
+      "cutaway": true,
+      "mode": "webgl",
+      "clock": 4.01,
+      "waferTravel": 0
+    },
+    {
+      "name": "04-chamber-cutaway",
+      "position": [
+        6.6,
+        3.9,
+        8
+      ],
+      "target": [
+        0,
+        0.9,
+        0
+      ],
+      "cutaway": true,
+      "mode": "webgl",
+      "clock": 4.01,
+      "waferTravel": 0
+    },
+    {
+      "name": "05-loadlock-transfer",
+      "position": [
+        -5.2,
+        2.2,
+        6.6
+      ],
+      "target": [
+        -3.3,
+        0.45,
+        0
+      ],
+      "cutaway": true,
+      "mode": "webgl",
+      "clock": 4.01,
+      "waferTravel": 0.5747500000000001
+    },
+    {
+      "name": "06-coil-rf",
+      "position": [
+        6.7,
+        6.5,
+        6
+      ],
+      "target": [
+        1.4,
+        2.7,
+        -0.8
+      ],
+      "cutaway": true,
+      "mode": "webgl",
+      "clock": 4.01,
+      "waferTravel": 0
+    },
+    {
+      "name": "07-plasma-sheath",
+      "position": [
+        4.2,
+        2.6,
+        6.1
+      ],
+      "target": [
+        0,
+        1.2,
+        0
+      ],
+      "cutaway": true,
+      "mode": "webgl",
+      "clock": 7.2,
+      "waferTravel": 0
+    }
+  ],
+  "errors": []
+}

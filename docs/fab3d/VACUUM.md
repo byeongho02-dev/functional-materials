@@ -14,7 +14,7 @@
 
 | 경로 | 연결 |
 | --- | --- |
-| Main 고진공 | Main → GV-M → TMP → FV → Main Dry Pump |
+| Main 고진공 | Main 하부 배기구 → TV → GV-M → TMP → FV → Main Dry Pump |
 | Main 러핑 | Main → RV-M → Main Dry Pump |
 | Load Lock 저진공 | Load Lock → RV-L → 전용 Rotary Pump |
 | 이송 | Main ↔ GV-L ↔ Load Lock |
@@ -29,6 +29,30 @@ Main 러핑에는 GV-M 격리·TMP 감속 완료·FV 닫힘이 필요합니다.
 3D에도 별도 Rotary Pump, RV-L과 독립 배관을 구성했습니다.
 도어·게이트·밸브·웨이퍼는 같은 모델 상태로 동작합니다. WebGL 미지원 시 같은
 Geometry의 CPU 투영 대체 화면을 사용합니다. Three.js는 0.182.0으로 고정합니다.
+
+TMP는 Main Chamber의 하부 오프셋 위치에 배치합니다. 중앙의 ESC 지지대·RF 피드를
+피해 환형 배기부 바닥과 챔버 바닥에 실제 개구부를 두었습니다. TV와 GV-M의 축은
+이 배기구와 일치하고, TMP의 측면 토출구에서 FV·backing manifold·Dry Pump로
+이어집니다. RV-M은 TV·TMP를 우회하며 LL 경로와 합쳐지지 않습니다.
+
+RF source 발생기와 코일 단자의 매칭부, 별도 bias 발생기/매칭부, 가스 공급/MFC,
+대표 압력 게이지를 기존 스타일의 개념 Geometry로 보강했습니다. 새 RF 스위치를
+만들지 않고 기존 ICP source / RF bias 상태를 램프에 공유합니다. 가스 배관은 은색,
+RF 연결은 구리색 케이블로 구분합니다. 실제 RF 회로·정합·DC 클램핑·가스 안전설비를
+계산하거나 재현하지 않습니다. 외부 장비는 기존 '3D 표시 · 부품'의 선택 목록에서
+같은 설명 패널로 확인합니다. Side 보기를 추가했고 Orbit의 전체 장비 범위와
+Front의 하부 시야를 조정했으며 Top·Wafer 보기는 유지했습니다.
+
+TV는 배기 전도도를 조절하는 역할, GV-M은 격리 역할입니다. 왼쪽의 TV 개도
+슬라이더는 Main 고진공 배기식의 속도 계수에 0–1의 개도를 곱합니다. 실제 개도와
+전도도가 선형이라는 뜻은 아닙니다. 공급 가스 부하·분자유동·정상상태 압력 피드백을
+계산하지 않아 **일정 가스 유입 중의 설정 압력 제어기는 아닙니다.** 전체 배기는
+TV를 열고 시작합니다. 수동 조작은 기존 정책대로 자동 시퀀스를 중단합니다.
+
+TV 0%는 이 정성 모형의 경로 차단이며 기밀 격리의 검증이 아닙니다. TMP 정지·러핑·벤트
+인터록은 계속 GV-M과 FV를 요구합니다. TV를 닫아 GV-M 격리를 대신할 수 없습니다.
+현재 모형은 ALE 재생 동안 연속 배기를 요구하므로 TV를 닫으면 RF와 공정 재생이
+정지합니다. 이것은 실제 모든 ALE recipe가 TV를 계속 열어야 한다는 일반 법칙이 아닙니다.
 
 ## 조작
 
@@ -73,7 +97,13 @@ Rotary Pump의 별도 도달 압력으로 완화합니다. GV-L 연결 시에는
 기존 하나의 ProcessClock과 surface-event 배열만 사용합니다. W001 왕복은 사건을
 유지하고 새 W002가 Main에 도착하면 ALE 사건을 초기화합니다.
 200 mm는 웨이퍼 시각화 기준이며 장비 실측 크기나 원자 스케일을 뜻하지 않습니다.
-계통도 강조선은 열린 연결·동작 경로로 실제 유량이 아닙니다. IG·Bourdon도 개념 표기입니다.
+계통도 강조선은 열린 연결·동작 경로로 실제 유량이 아닙니다. IG·CDG는 압력 범위에
+맞춰 센서를 선택한다는 개념 표기이며, 표시된 전체 압력이 한 센서의 측정값이라는
+뜻이 아닙니다. 기체·센서별 감도나 교정은 계산하지 않습니다.
+
+생성물 표시는 기존 site/event ID와 사건 시간을 그대로 사용하면서 환형 배기부 →
+하부 개구부 → TV/GV-M → TMP → FV → Dry Pump의 개념 경로를 따릅니다.
+진행률별 경로 분할은 실제 비행 시간·속도·유량이나 TMP 내부 충돌 궤적이 아닙니다.
 
 ## 코드와 검증
 
@@ -90,3 +120,5 @@ TMP와 backing pump의 일반적인 연결 원리는 아래 공개 자료를 참
 
 - [Leybold: Operating turbomolecular pumps](https://www.leybold.com/en-uk/knowledge/vacuum-fundamentals/vacuum-maintenance/operating-turbo-pumps)
 - [Pfeiffer: Turbomolecular technology](https://www.pfeiffervacuum.com/us/en/products/vacuum-pumps/turbomolecular/turbomolecular-technology/)
+
+외부 구조 수정의 출처·가정·검증은 [EQUIPMENT-REVIEW.md](./EQUIPMENT-REVIEW.md)에 있습니다.

@@ -42,12 +42,12 @@ test('cutaway clips shells and transparency disables their depth writes', () => 
   chamber.dispose();
 });
 
-test('four camera presets interpolate smoothly and arrive at their documented targets', () => {
+test('five camera presets interpolate smoothly and arrive at their documented targets', () => {
   const camera = new PerspectiveCamera();
   camera.position.set(7, 4, 9);
   const target = new Vector3();
   const rig = new CameraRig(camera, target);
-  assert.equal(Object.keys(VIEWS).length, 4);
+  assert.deepEqual(Object.keys(VIEWS), ['orbit', 'front', 'side', 'top', 'wafer']);
   for (const name of Object.keys(VIEWS)) {
     const start = camera.position.clone();
     rig.setView(name);

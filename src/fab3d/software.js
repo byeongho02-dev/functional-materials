@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { PARTICLE_TYPES } from './plasma.js';
 
 // CPU projection of the same chamber triangles. No WebGL context or raster image.
 // Painter ordering and a world-space clipping plane keep the fallback interactive.
@@ -31,7 +32,7 @@ export class SoftwareRenderer {
     ctx.strokeStyle = '#789db21a';
     ctx.lineWidth = 0.6;
     for (let d = -5; d <= 5; d += 0.5) {
-      for (const pair of [[[d, -2.1, -5], [d, -2.1, 5]], [[-5, -2.1, d], [5, -2.1, d]]]) {
+      for (const pair of [[[d, -3.6, -5], [d, -3.6, 5]], [[-5, -3.6, d], [5, -3.6, d]]]) {
         const a = project(new THREE.Vector3(...pair[0]));
         const b = project(new THREE.Vector3(...pair[1]));
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
@@ -68,12 +69,25 @@ export class SoftwareRenderer {
         const points = polygon.map(project);
         if (points.some(p => p[2] < -1 || p[2] > 1)) continue;
         const color = material.color.clone().multiplyScalar(0.49 + Math.abs(normal.dot(this.light)) * 0.65);
+        if (node.userData.selected) color.lerp(new THREE.Color('#70bca9'), 0.16);
         faces.push({ points, depth: points.reduce((sum, p) => sum + p[2], 0) / points.length,
           color: color.getStyle(), opacity: material.transparent ? material.opacity : 1 });
       }
     });
+    // Particle markers share the geometry's painter ordering, so an intact
+    // opaque chamber wall also hides markers in the software fallback.
+    for (const particle of particles) {
+      const p = project(new THREE.Vector3(particle.x, particle.y, particle.z));
+      if (p[2] >= -1 && p[2] <= 1) faces.push({ marker: p, kind: particle.kind, depth: p[2] });
+    }
     faces.sort((a, b) => b.depth - a.depth);
     for (const face of faces) {
+      if (face.marker) {
+        const type = PARTICLE_TYPES[face.kind];
+        ctx.globalAlpha = 1; ctx.fillStyle = type.color;
+        ctx.beginPath(); ctx.arc(face.marker[0], face.marker[1], type.size * 20, 0, Math.PI * 2); ctx.fill();
+        continue;
+      }
       ctx.globalAlpha = face.opacity;
       ctx.fillStyle = face.color;
       ctx.beginPath();
@@ -82,11 +96,6 @@ export class SoftwareRenderer {
       if (face.opacity === 1) { ctx.strokeStyle = face.color; ctx.lineWidth = 0.4; ctx.stroke(); }
     }
     ctx.globalAlpha = 1;
-    for (const particle of particles) {
-      const p = project(new THREE.Vector3(particle.x, particle.y, particle.z));
-      ctx.fillStyle = { cl: '#8be1bc', ion: '#83bffa', product: '#e9ac77' }[particle.kind];
-      ctx.beginPath(); ctx.arc(p[0], p[1], 1.4, 0, Math.PI * 2); ctx.fill();
-    }
   }
   dispose() {}
 }

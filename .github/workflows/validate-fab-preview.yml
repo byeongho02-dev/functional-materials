@@ -17,6 +17,9 @@ on:
       - 'assets/materials-lab.css'
       - 'assets/learning-story.css'
       - 'tests/group-a.test.cjs'
+      - 'tests/cooper-pair.test.cjs'
+      - 'tests/remaining-models.test.cjs'
+      - 'tests/platform-audit.test.cjs'
       - 'assets/materials-favicon.svg'
       - 'learning-hcp.html'
       - 'tests/hydrogen.test.cjs'
@@ -50,6 +53,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/sim-model.test.js
       - run: npm run test:fab
+      - name: Preserve chamber browser results before Pages tests
+        if: always()
+        run: |
+          if [ -f test-results/fab-browser-results.json ]; then
+            mkdir -p preview/equipment-layout
+            cp test-results/fab-browser-results.json preview/equipment-layout/fab-browser-results.json
+          fi
       - run: npm run test:pages
       - name: Verify committed Pages entry matches the sources
         run: git diff --exit-code -- ale-v092-fab.html
@@ -61,6 +71,8 @@ jobs:
             preview/fab-v092/
             preview/vacuum/
             preview/unified-icp/
+            preview/equipment-layout/
+            preview/ale-reactions/
             test-results/
           retention-days: 14
       - uses: actions/upload-artifact@v4
@@ -71,6 +83,8 @@ jobs:
             preview/learning-integration/
             preview/learning-style/
             preview/group-a/
+            preview/remaining-review/
+            preview/platform-audit/
             test-results/pages-browser-results.json
           retention-days: 14
       - uses: actions/upload-artifact@v4

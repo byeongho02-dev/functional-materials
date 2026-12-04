@@ -54,7 +54,7 @@ throttle/pumping line, RF bias feed. 본체에는 슬롯 개구부가 있고 이
 분해 슬라이더로 부품을 이동하고 체크박스로 각각 숨길 수 있습니다.
 
 - 드래그: 자유 회전. 휠/핀치: 확대. Shift + 드래그: 이동.
-- 카메라: Orbit / Front cutaway / Top / Wafer. 약 0.75초 보간 전환.
+- 카메라: Orbit / Front cutaway / Side / Top / Wafer. 약 0.75초 보간 전환.
 - 뷰포트에 키보드 포커스 후 방향키: 회전. `+` / `-`: 확대/축소.
 - 절개: 본체·라이너·플랜지에 공통 월드 공간 평면 적용.
 - 투명: 외벽 opacity와 depthWrite를 함께 전환. 투명 창은 별도 정렬.
@@ -131,6 +131,10 @@ plasma OFF / bias OFF, 4단계, 입자 상한·반응 독립성, 제외 패널,
 아래 자료에서 일반적인 ICP 구성 관계만 참고했습니다. 도면의 치수·형상을
 추적하거나 이미지/스크린샷/CAD를 복사하지 않았습니다.
 
+Main 하부 TMP·TV/GV-M 구분, RF·가스·게이지 연결 보강의 검토 결과와 참고자료는
+[EQUIPMENT-REVIEW.md](./EQUIPMENT-REVIEW.md)에 추가했습니다. 원본 소스는
+`equipment-layout.js`의 공통 배치를 챔버·진공 Geometry·배기 표시에 공유합니다.
+
 - [Lam Research Kiyo product family](https://www.lamresearch.com/product/kiyo-product-family/):
   산업용 conductor etch / ICP 계열의 맥락. 이 preview를 Kiyo 복제 모델로 취급하지 않습니다.
 - [Lam Research Reliant etch products](https://www.lamresearch.com/product/reliant-etch-products/):
@@ -151,3 +155,12 @@ plasma OFF / bias OFF, 4단계, 입자 상한·반응 독립성, 제외 패널,
 
 Three.js는 MIT 라이선스이며 전문은 [THREE-LICENSE.txt](./THREE-LICENSE.txt)에 보존했습니다.
 VTK와 gl-matrix는 이 구현의 의존성이 아니며 저장소에 포함하지 않았습니다.
+# 2026-12-01 내부 반응 확장 검토본
+
+PR #15의 외부 장비/진공/이송은 보존한다. 기존 표면 확대창의 `표면 원자` / `플라즈마 경로`로 같은 ProcessClock의 가열·충돌·활성종·쉬스·표면 반응을 비교한다.
+
+`반응 조건`에서 Si/Cl₂/Ar 또는 SiO₂/c-C₄F₈/Ar를 고르고 공급·Source·Bias·수송 비교 압력과 4단계 시간을 바꾼다. 목표 cycle은 연속 또는 지정 횟수이다. 조건 변경은 현재 실험을 초기화한다. 전원 스위치는 기존 인터록을 따른다.
+
+`반응 원리 · ALE window 분석`은 진행 중/완료 cycle과 동일 조건의 가상 비교를 구분한다. 개질 피복, 제거/깊이, FC 잔류, 비개질 sputtering과 반쪽 반응을 별도로 읽는다. 상세 범위와 참고자료는 [과학 검증](SCIENCE-DEC01.md)에 있다.
+
+입자 수는 표시 예산이며 밀도가 아니다. 모든 새로운 recipe 구동값·에너지·제거축은 정성 모형이다. 기존 진공 HUD 압력과 수송 비교 압력은 다르며 실제 MFC/압력 제어기를 풀지 않는다. 미지원 조합은 EPC를 계산하지 않는다. BF₃·추가 불소계 분자/재료의 설명은 후속 검증의 시작점이다.

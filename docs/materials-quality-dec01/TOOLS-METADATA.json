@@ -1,0 +1,141 @@
+[
+  {
+    "repo": "mrdoob/three.js",
+    "url": "https://github.com/mrdoob/three.js",
+    "archived": false,
+    "pushed_at": "2026-12-01T01:52:42Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "license_url": "https://github.com/mrdoob/three.js/blob/dev/LICENSE",
+    "size_kb_github": 1709698
+  },
+  {
+    "repo": "molstar/molstar",
+    "url": "https://github.com/molstar/molstar",
+    "archived": false,
+    "pushed_at": "2026-11-30T08:01:11Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "license_url": "https://github.com/molstar/molstar/blob/master/LICENSE",
+    "size_kb_github": 80288
+  },
+  {
+    "repo": "3dmol/3Dmol.js",
+    "url": "https://github.com/3dmol/3Dmol.js",
+    "archived": false,
+    "pushed_at": "2026-11-23T01:34:08Z",
+    "license": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "license_url": "https://github.com/3dmol/3Dmol.js/blob/master/LICENSE",
+    "size_kb_github": 1093746
+  },
+  {
+    "repo": "nglviewer/ngl",
+    "url": "https://github.com/nglviewer/ngl",
+    "archived": false,
+    "pushed_at": "2026-09-03T14:33:17Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "license_url": "https://github.com/nglviewer/ngl/blob/master/LICENSE",
+    "size_kb_github": 556764
+  },
+  {
+    "repo": "Jmol-SwingJS/Jmol-SwingJS",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "repo": "Kitware/vtk-js",
+    "url": "https://github.com/Kitware/vtk-js",
+    "archived": false,
+    "pushed_at": "2026-11-30T08:19:54Z",
+    "license": {
+      "key": "bsd-3-clause",
+      "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+      "spdx_id": "BSD-3-Clause",
+      "url": "https://api.github.com/licenses/bsd-3-clause",
+      "node_id": "MDc6TGljZW5zZTU="
+    },
+    "license_url": "https://github.com/Kitware/vtk-js/blob/master/LICENSE",
+    "size_kb_github": 98483
+  },
+  {
+    "repo": "Z-Anatomy/Models-of-human-anatomy",
+    "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+    "archived": false,
+    "pushed_at": "2026-11-29T23:33:45Z",
+    "license": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "license_url": "https://github.com/Z-Anatomy/Models-of-human-anatomy/blob/master/License.txt",
+    "size_kb_github": 103228
+  },
+  {
+    "repo": "plotly/plotly.js",
+    "url": "https://github.com/plotly/plotly.js",
+    "archived": false,
+    "pushed_at": "2026-11-30T21:19:26Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "license_url": "https://github.com/plotly/plotly.js/blob/main/LICENSE",
+    "size_kb_github": 2190201
+  },
+  {
+    "repo": "d3/d3",
+    "url": "https://github.com/d3/d3",
+    "archived": false,
+    "pushed_at": "2026-11-23T23:23:19Z",
+    "license": {
+      "key": "isc",
+      "name": "ISC License",
+      "spdx_id": "ISC",
+      "url": "https://api.github.com/licenses/isc",
+      "node_id": "MDc6TGljZW5zZTEw"
+    },
+    "license_url": "https://github.com/d3/d3/blob/main/LICENSE",
+    "size_kb_github": 59355
+  },
+  {
+    "repo": "apache/echarts",
+    "url": "https://github.com/apache/echarts",
+    "archived": false,
+    "pushed_at": "2026-11-25T18:39:25Z",
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "license_url": "https://github.com/apache/echarts/blob/master/LICENSE",
+    "size_kb_github": 271222
+  }
+]

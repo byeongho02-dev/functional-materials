@@ -21,6 +21,7 @@ export class VacuumUI {
       '<div class="vac-pump-control"><div><b>Dry Pump</b><small>Main 러핑 · TMP backing</small></div><button id="vac-dry" type="button" data-control="dry" aria-label="Dry Pump 전원">ON</button></div>',
       '<div class="vac-pump-control"><div><b>TMP</b><small id="vac-tmp-speed"></small></div><button id="vac-tmp" type="button" data-control="tmp" aria-label="TMP 전원">ON</button></div>',
       '<div class="vac-pump-control"><div><b>Rotary Pump</b><small>Load Lock 전용 · 저진공</small></div><button id="vac-rotary" type="button" data-control="rotary" aria-label="Rotary Pump 전원">OFF</button></div>',
+      '<label class="vac-throttle" for="vac-throttle">TV · 스로틀 개도 <output id="vac-throttle-value" for="vac-throttle">100%</output><input id="vac-throttle" type="range" min="0" max="100" step="5" value="100"><small>배기 속도 비교 · GV-M 격리와 구분<br>설정 압력의 자동 제어는 계산하지 않습니다.</small></label>',
       '<div id="vac-valves" class="vac-valves"></div>',
     ].join('');
     controls.append(pumps, structure);
@@ -48,7 +49,7 @@ export class VacuumUI {
     ].join('');
     right.append(operations, inspector);
     this.dialog = document.createElement('dialog'); this.dialog.id = 'vac-schematic-dialog'; this.dialog.setAttribute('aria-labelledby', 'vac-diagram-title');
-    this.dialog.innerHTML = '<div class="vac-dialog-heading"><div><h2 id="vac-diagram-title">배관 계통도</h2><p>Main: Dry Pump + TMP · Load Lock: 전용 Rotary Pump</p></div><button id="vac-close-diagram" type="button">닫기</button></div><div id="vac-schematic" class="vac-schematic"></div>';
+    this.dialog.innerHTML = '<div class="vac-dialog-heading"><div><h2 id="vac-diagram-title">배관 계통도</h2><p>Main → TV → GV-M → TMP → FV → Dry<br>Load Lock → RV-L → 전용 Rotary</p></div><button id="vac-close-diagram" type="button">닫기</button></div><div id="vac-schematic" class="vac-schematic"></div>';
     this.app.append(this.dialog);
     for (const valve of VACUUM_VALVES) {
       const row = document.createElement('div'); row.className = 'vac-valve-row'; row.title = valve.path;
@@ -76,6 +77,7 @@ export class VacuumUI {
     this.get('vac-sequence-stop').addEventListener('click', () => this.handlers.action(() => this.model.stopSequence()));
     this.get('vac-cold-reset').addEventListener('click', () => this.handlers.coldReset());
     this.get('vac-speed').addEventListener('change', event => { this.model.speed = Number(event.target.value); });
+    this.get('vac-throttle').addEventListener('input', event => this.handlers.action(() => this.model.setThrottle(Number(event.target.value) / 100)));
     this.resizeObserver = new ResizeObserver(() => this.drawDiagram()); this.resizeObserver.observe(this.get('vac-schematic'));
     this.update();
   }
@@ -90,10 +92,10 @@ export class VacuumUI {
     const svg = el('svg', { viewBox: '0 0 ' + w + ' ' + h, width: '100%', height: '100%', role: 'group', 'aria-label': '진공 펌프와 밸브 계통도' });
     svg.append(el('title', {}, 'Main Dry Pump·TMP와 Load Lock 전용 Rotary Pump의 분리된 배기 경로'));
     const c = mobile ? {
-      mx: w * 0.36, my: 180, mw: Math.min(170, w * 0.46), mh: 140, ly: 420, lh: 110,
-      tx: w * 0.83, ty: 215, dx: w * 0.83, dy: 65, trunk: w - 22,
+      mx: w * 0.29, my: 180, mw: Math.min(150, w * 0.4), mh: 140, ly: 420, lh: 110,
+      tx: w * 0.86, ty: 215, dx: w * 0.86, dy: 65, trunk: w - 18,
       gateM: [w * 0.67, 215], foreline: [w * 0.69, 125], roughM: [w * 0.69, 298],
-      roughL: [w * 0.69, 455], gateL: [w * 0.36, 300], ventM: [27, 180], ventL: [27, 420], ventF: [w * 0.75, 340],
+      roughL: [w * 0.69, 455], gateL: [w * 0.29, 300], ventM: [24, 180], ventL: [24, 420], ventF: [w * 0.75, 340],
     } : {
       mx: w * 0.26, my: h * 0.375, mw: Math.min(220, w * 0.27), mh: h * 0.42, ly: h * 0.84, lh: h * 0.21,
       tx: w * 0.64, ty: h * 0.34, dx: w * 0.91, dy: h * 0.12, trunk: w * 0.82,
@@ -109,6 +111,14 @@ export class VacuumUI {
       svg.append(path); if (id) this.edges.set(id, path); return path;
     };
     pipe('gateM', [[right, c.ty], c.gateM, [c.tx - 29, c.ty]]);
+    const tvX = mobile ? w * 0.55 : (right + c.gateM[0]) / 2;
+    const tv = el('g', { 'aria-label': 'TV 압력 조절 · 개도는 왼쪽 슬라이더로 제어', 'data-throttle-symbol': '' });
+    tv.append(el('circle', { cx: tvX, cy: c.ty, r: 8, class: 'vac-gauge' }));
+    const blade = el('line', { x1: tvX - 7, y1: c.ty, x2: tvX + 7, y2: c.ty, stroke: '#a5e3c9', 'stroke-width': 2 });
+    const value = el('text', { x: tvX, y: c.ty + 23, 'text-anchor': 'middle', class: 'vac-diagram-meta' });
+    tv.append(blade, el('text', { x: tvX, y: c.ty - 15, 'text-anchor': 'middle', class: 'vac-diagram-code' }, 'TV'), value);
+    this.fields.set('throttleValue', value); this.fields.set('throttleBlade', blade);
+    blade.dataset.x = tvX; blade.dataset.y = c.ty; svg.append(tv);
     if (mobile) pipe('foreline', [[c.tx, c.ty - 29], [c.foreline[0], c.ty - 29], c.foreline, [c.foreline[0], c.dy], [c.dx - 28, c.dy]]);
     else pipe('foreline', [[c.tx, c.ty - 29], [c.tx, c.dy], c.foreline, [c.dx - 28, c.dy]]);
     pipe('trunk', [[c.dx + (mobile ? 28 : -28), c.dy], [c.trunk, c.dy], [c.trunk, c.ventF[1]]]);
@@ -132,7 +142,7 @@ export class VacuumUI {
     };
     chamber('main', c.mx, c.my, c.mw, c.mh, 'Main Chamber');
     chamber('loadlock', c.mx, c.ly, c.mw, c.lh, 'Load Lock');
-    for (const [x, name] of [[c.mx - 40, 'IG'], [c.mx + 50, 'Bourdon']]) {
+    for (const [x, name] of [[c.mx - 40, 'IG'], [c.mx + 50, 'CDG']]) {
       pipe(null, [[x, 39], [x, mainTop]]);
       svg.append(el('circle', { cx: x, cy: 30, r: 9, class: 'vac-gauge' }));
       svg.append(el('text', { x, y: 14, 'text-anchor': 'middle', class: 'vac-diagram-meta' }, name));
@@ -142,7 +152,7 @@ export class VacuumUI {
       g.append(el('rect', { x: x - 23, y: y - 23, width: 46, height: 46, fill: 'transparent', class: 'vac-hit' }));
       if (pump) g.append(el('circle', { cx: x, cy: y, r: 29, class: 'vac-pump-symbol' }));
       else g.append(el('path', { d: 'M ' + (x - 12) + ' ' + (y - 11) + ' L ' + (x + 12) + ' ' + (y + 11) + ' L ' + (x + 12) + ' ' + (y - 11) + ' L ' + (x - 12) + ' ' + (y + 11) + ' Z', class: 'vac-valve-symbol' }));
-      const labelY = pump ? y + 5 : y - 18;
+      const labelY = pump ? y + 5 : y - (mobile && ['ventM', 'ventL'].includes(id) ? 45 : 18);
       g.append(el('text', { x: mobile && ['ventM', 'ventL'].includes(id) ? 7 : x, y: labelY, 'text-anchor': mobile && ['ventM', 'ventL'].includes(id) ? 'start' : 'middle', class: 'vac-diagram-code' }, code));
       g.addEventListener('click', () => this.command(id));
       g.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.command(id); } });
@@ -159,6 +169,9 @@ export class VacuumUI {
     this.fields.get('main')?.replaceChildren(document.createTextNode(formatPressure(m.pressure.main)));
     this.fields.get('loadlock')?.replaceChildren(document.createTextNode(formatPressure(m.pressure.loadlock)));
     this.fields.get('door')?.replaceChildren(document.createTextNode(m.doorOpen ? '도어 열림' : '도어 닫힘'));
+    this.fields.get('throttleValue')?.replaceChildren(document.createTextNode(Math.round(m.throttle * 100) + '%'));
+    const blade = this.fields.get('throttleBlade');
+    blade?.setAttribute('transform', 'rotate(' + (90 - m.throttle * 90) + ' ' + blade.dataset.x + ' ' + blade.dataset.y + ')');
     for (const [id, node] of this.devices) {
       const on = this.deviceState(id);
       node.dataset.on = String(on); node.setAttribute('aria-pressed', String(on));
@@ -171,6 +184,9 @@ export class VacuumUI {
   }
   update() {
     const m = this.model;
+    this.get('vac-throttle').value = String(Math.round(m.throttle * 100));
+    this.get('vac-throttle-value').textContent = Math.round(m.throttle * 100) + '%';
+    this.get('vac-throttle').setAttribute('aria-valuetext', Math.round(m.throttle * 100) + '% · 정성적 배기 속도 제어');
     for (const key of ['main', 'loadlock', 'foreline']) this.get('vac-pressure-' + key).textContent = formatPressure(m.pressure[key]);
     this.get('vac-ig').textContent = m.pressure.main <= 1e-3 ? 'IG · 고진공 개념 범위' : 'IG 대기 · 모델 압력 표시';
     this.get('vac-tmp-speed').textContent = Math.round(m.tmpSpeed * 100) + '% · ' + (m.tmpOn ? (m.tmpSpeed < 0.95 ? '가속' : '운전') : (m.tmpSpeed > 0.02 ? '감속' : '정지'));

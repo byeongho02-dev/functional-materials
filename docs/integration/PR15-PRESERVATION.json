@@ -1,0 +1,132 @@
+{
+  "review_date": "2026-12-01",
+  "latest_main": "e6ac1a7f18cbb35902d2176ba1d3fdf7ebd0387b",
+  "original_pr15_head": "66cf7c6ac4c1426c2d6eaf11b7da6566f09f6255",
+  "protected_learning": [
+    {
+      "path": "index.html",
+      "git_object": "16fb76475ee5c706319051c395e721b26174a6f0",
+      "matches_latest_main": true
+    },
+    {
+      "path": "learning-lecture1.html",
+      "git_object": "fbf16762973567d492e31c754d26b98050c284bb",
+      "matches_latest_main": true
+    },
+    {
+      "path": "learning-lecture2.html",
+      "git_object": "da607c49099f204e6daf9c459bcef68922c06856",
+      "matches_latest_main": true
+    },
+    {
+      "path": "learning-lecture3.html",
+      "git_object": "a91ad0c09209e6daa9f3fec5d61768a2d8044b98",
+      "matches_latest_main": true
+    },
+    {
+      "path": "learning-hcp.html",
+      "git_object": "4b8dc953909a2ac6863f692cd7ee082faf3cb1b6",
+      "matches_latest_main": true
+    },
+    {
+      "path": "learning-shared",
+      "git_object": "3fbde4f4d09d9715e19cc3d3381a01342bdf29db",
+      "matches_latest_main": true
+    },
+    {
+      "path": "learning-scenes",
+      "git_object": "02a4b2cac5823244f0502a9fb690c9e37d8ad33a",
+      "matches_latest_main": true
+    },
+    {
+      "path": "learning-electromagnetic",
+      "git_object": "0f911dbd4f1cf4a315b319919965e3c63a26bcf9",
+      "matches_latest_main": true
+    },
+    {
+      "path": "learning-hydrogen",
+      "git_object": "cd4ead36cf9ad1507091679bef04714f65e4a528",
+      "matches_latest_main": true
+    },
+    {
+      "path": "learning-mof",
+      "git_object": "3b11bf50e23dc35c7137ed73b4163fa5af110098",
+      "matches_latest_main": true
+    },
+    {
+      "path": "assets",
+      "git_object": "2e4726cf724c0cd94a477bda64ac185d091b5f6c",
+      "matches_latest_main": true
+    },
+    {
+      "path": "package.json",
+      "git_object": "29d414f93b42aff0690971fab4aad3c246ccf928",
+      "matches_latest_main": true
+    },
+    {
+      "path": "package-lock.json",
+      "git_object": "12737bb9c5e3473d27bcd931a8e89bb0d635c325",
+      "matches_latest_main": true
+    },
+    {
+      "path": "tests/pages",
+      "git_object": "77070859dcd8529f1e363a826d3f3d6b29955538",
+      "matches_latest_main": true
+    },
+    {
+      "path": "tests/group-a.test.cjs",
+      "git_object": "bef1b8170b9deba7380f04483be29fa021e80596",
+      "matches_latest_main": true
+    },
+    {
+      "path": "tests/learning-dom.test.cjs",
+      "git_object": "92b1b0efe2a371aae1542f59ae0f0fbd705a036c",
+      "matches_latest_main": true
+    },
+    {
+      "path": "preview/group-a",
+      "git_object": "b76ce06e23889d65bb5f0292b3f4a78ed580bac0",
+      "matches_latest_main": true
+    }
+  ],
+  "unchanged_pr15_implementation": [
+    {
+      "path": "src/fab3d",
+      "git_object": "aa71a26e8b8f2776b5fda12a827c1c622c9369a5",
+      "matches_original_pr15": true
+    },
+    {
+      "path": "ale-v092-fab-preview.html",
+      "git_object": "f793e3ba7195a5aeed28b01a6a486e71428f91a7",
+      "matches_original_pr15": true
+    },
+    {
+      "path": "ale-v092-fab.html",
+      "git_object": "751c3b74a77690420c0a3442c6e5b97cb4b6fc0c",
+      "matches_original_pr15": true
+    },
+    {
+      "path": "tests/fab3d",
+      "git_object": "8d36041a9e271db77920e605b281a69841636441",
+      "matches_original_pr15": true
+    },
+    {
+      "path": "docs/fab3d",
+      "git_object": "43f966cbf0b2e0e236f54eff40ea8d9c14f03ec0",
+      "matches_original_pr15": true
+    }
+  ],
+  "process_clock_and_event_definitions_sha256": "de1979f16ba8641462b0d3f9befefa1ae0ce774cdd04e57b9a586f26156d5ba0",
+  "static_entry": {
+    "bytes": 700396,
+    "sha256": "6fa2055ccb9328c32dba28a92bb5ebb28671dfc0ab17b8a80282f0ebb041f99f",
+    "matches_original_pr15_after_regeneration": true
+  },
+  "pr10_in_pr11": {
+    "pr10_head": "705f524629612e34e2a629ccc131181dcbf27c31",
+    "pr11_import_commit": "f7c83e410c61c92ba10bd91cf8f25d6bcf792b7f",
+    "tree_diff_paths": []
+  },
+  "production_main_merge": false,
+  "deployment": false
+}
