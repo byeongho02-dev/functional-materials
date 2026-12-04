@@ -86,6 +86,7 @@ function boot({width=800,reduced=false,three=false}={}){
     vm.runInContext(fs.readFileSync(vendor,'utf8'),context);
     sandbox.THREE.WebGLRenderer=class{constructor({canvas}){this.canvas=canvas;this.ratio=1;}setPixelRatio(v){this.ratio=v;}getPixelRatio(){return this.ratio;}setSize(w,h){this.canvas.width=w*this.ratio;this.canvas.height=h*this.ratio;}render(scene,camera){scene.updateMatrixWorld();camera.updateMatrixWorld();for(const o of scene.children)ok(o.matrixWorld.elements.every(Number.isFinite),'Real Three geometry matrices');renders++;}};
   }
+  vm.runInContext(fs.readFileSync(path.resolve(base,'../learning-shared/reading.js'),'utf8'),context);
   vm.runInContext(fs.readFileSync(path.join(base,'model.js'),'utf8'),context);vm.runInContext(fs.readFileSync(path.join(base,'molecular.js'),'utf8'),context);vm.runInContext(fs.readFileSync(path.join(base,'learning.js'),'utf8'),context);vm.runInContext(app,context);
   const fire=(s,type='click',extra={})=>{const e=new window.Event(type,{bubbles:true});Object.assign(e,extra);q(s).dispatchEvent(e);};
   const frames=(count=1,ms=100)=>{for(let i=0;i<count;i++){clock+=ms;const batch=[...pending.values()];pending.clear();batch.forEach(fn=>fn(clock));ok(pending.size<=1,'At most one animation frame pending');}};

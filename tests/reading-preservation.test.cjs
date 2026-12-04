@@ -1,0 +1,9 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),crypto=require('node:crypto');
+test('reading changes leave ALE, model/render engines, original academic data and images byte-identical',()=>{
+  const proof=require('../docs/materials-ux-dec04/PRESERVATION.json');
+  for(const [file,hash]of Object.entries(proof.sha256))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'),hash,file);
+  const page=fs.readFileSync('learning-hcp.html','utf8'),scripts=[...page.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].filter(m=>!/^<script[^>]*\bsrc=/.test(m[0]));
+  assert.deepEqual(scripts.map(m=>crypto.createHash('sha256').update(m[1]).digest('hex')),require('../docs/materials-ux-dec04/HCP-SCRIPTS.json').sha256);
+});
