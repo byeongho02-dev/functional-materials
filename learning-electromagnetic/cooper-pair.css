@@ -98,3 +98,15 @@
 #materialsLab .cp-theory { margin:0; padding:8px 24px 24px; }
 #materialsLab #cp-theory-body { max-width:90ch; margin:0 auto; }
 @media(max-width:520px){ #materialsLab .cp-theory { padding:8px 16px 20px; } }
+/* Current-stage meaning comes before both the visual and controls on every width. */
+#materialsLab .cp-step-heading{display:block;background:transparent;padding:18px 24px;border:0}
+#materialsLab .cp-step-heading h4{font-size:22px;line-height:1.4;margin:8px 0 12px}
+#materialsLab .cp-step-heading .cp-key{margin:0;max-width:65ch}
+#materialsLab .cp-key>p{font-size:20px;line-height:1.7;color:var(--lab-text)}
+@media(max-width:760px){#materialsLab .cp-step-heading{padding:16px}#materialsLab .cp-key>p{font-size:19px}}
+
+#materialsLab.visual-learning .cp-heading{padding-top:16px;gap:8px}
+#materialsLab.visual-learning .cp-scope{margin-top:12px;margin-bottom:12px}
+#materialsLab.visual-learning .cp-step-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;padding-top:12px;padding-bottom:12px}
+#materialsLab.visual-learning .cp-step-heading h4{margin:0}
+#materialsLab.visual-learning .cp-step-heading .cp-key{flex-basis:100%}
