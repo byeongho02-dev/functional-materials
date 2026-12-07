@@ -1,0 +1,86 @@
+{
+  "base": "918264212e8e196409dba2322be53754fc96dd43",
+  "task": "Materials Learning reading UX, 2026-12-07",
+  "scope": "Exact revisions of 19 existing presentation/content files plus one new presentation helper. Every other learning hash and every science hash stays unchanged.",
+  "files": {
+    "assets/applications.css": {
+      "before": "33100aeca4fa60a234002fc6cf2b48e36d64708927ddd6512667d1ae99f4f119",
+      "after": "f2a5a772c3c07e8de06c667237b0c9f724a793d49e570228e37502f7d38af2c5"
+    },
+    "assets/learning-common.css": {
+      "before": "0a18c0aa0062af32b6c7ee9e1913f6020d1ae17988c6471c294c67153f775726",
+      "after": "61711f3dca017658a994ad8a7a4ad35d23341a678bf0818725b9d87a9c73c936"
+    },
+    "learning-electromagnetic/cooper-pair.css": {
+      "before": "71adf8a88dbb34794ae5ce48ece710a55148a60e56ea89db9ca6e6af3d1d1325",
+      "after": "f2960f6972d06393d33e2ee19247fe4efa27d45ffb4c584a3d60804a65e09bc6"
+    },
+    "learning-electromagnetic/index.html": {
+      "before": "ebfaac237700cff895ecdf60d928e5e70806b1b77c5172e63a3319628f8f2df6",
+      "after": "08eb9586d59460c05e097d488ff6685a765841b227edf5faba42c3b871bc36d4"
+    },
+    "learning-electromagnetic/styles.css": {
+      "before": "140f990db5cfdd5238d0223308de9a8ab70c3ec6ccd22f05b41c8e7f33868115",
+      "after": "43e36ea84d95965594a168b2f63f1fc9beb9c2f72993859fa2f75b33826b419f"
+    },
+    "learning-hcp.html": {
+      "before": "de2ebc23123732f45f1000d84be78496f5758b00308c73d01e1ab8a343c7ed0e",
+      "after": "786a312011a0baddf0426e495d5d565c9928b63a9a4d5db363e293e8e8340b8b"
+    },
+    "learning-hydrogen/app.js": {
+      "before": "acfe95753ab3213ecaebd0bc04fc8d4cd05e220a7d27a631bfb7ebfb20b7dd59",
+      "after": "bd0a784d7ffd5d67e74c77f92e9d338e64dd8355f98266b62ef401f5297e0519"
+    },
+    "learning-hydrogen/content.js": {
+      "before": "04789ecd40ebd1054fa39a7ab50ffa750940b2a8ee3a66f5b48c28384577093e",
+      "after": "7452d9d2e1d500d76bcef751616b17974b3bbcbe5363a7364b41d89a907cf82f"
+    },
+    "learning-hydrogen/index.html": {
+      "before": "d3ab8dd84a5a3b15a8949ce99c49ccd0b221bf33a422947c9e26c599caa4c6ee",
+      "after": "72f60264eb97f1a9add201be71d2ba711bb08dcf820e2f1289cd09f8a0bfac0e"
+    },
+    "learning-lecture1.html": {
+      "before": "afa603cd993d68e6b790600d0e3208439d4ef6ba116a7edf0b31db3f2b0bbfdf",
+      "after": "aa0ac0401db820b5f746db6710f841d9ed8a71bd7dacc57896e4b3eaa931d938"
+    },
+    "learning-lecture2.html": {
+      "before": "a42f291b59eaad388c113fa4c81e05fab899c03c1b356b2508b4f4f82d2df56a",
+      "after": "295b5e9c59f7b9a22d9d86f779a8b4ed9ca09efa5103fe1ed586a85956a4e760"
+    },
+    "learning-lecture3.html": {
+      "before": "7be38ed727b1af0f4067e288f9071a9cb6f62b61dbc2335b1202513183d6c380",
+      "after": "26d37f0804fea2293a4658e82cd1922249338b623f01440628bd3bff9e9815c5"
+    },
+    "learning-mof/app.js": {
+      "before": "29cd0cfd0154963fc3c88786d1c85ea0ce1f95b4b553af9c998faa03a124ac35",
+      "after": "753ca378302865c17a0419c76badd37741c4288f5755489ef0e81fad5dc007d9"
+    },
+    "learning-mof/index.html": {
+      "before": "029c1a8b834e68d8f8ea1edbc3bdfc3728304e7990e7140e8412c8343333b9ff",
+      "after": "531e1b667b7af7c369f249daeec9ae610358fb71a55676e5e2a32a43be363fc4"
+    },
+    "learning-mof/learning.js": {
+      "before": "4c59fe749c9393993166c87f3c246e4d4d76a2d25dd119af5f2ede5a24564c5b",
+      "after": "72ca54d49133fc045330caa73a9a0534e47c55035e392f3055a260f6df8390e4"
+    },
+    "learning-shared/application-stories.js": {
+      "before": "ba0ee380bc56bc1811acd487bf3278742e84bd375e5a37e0e344573b1ced8123",
+      "after": "1ffba653c8957c069d989f78723150d5592b119aa268cb3afcdf5f21ad17956c"
+    },
+    "learning-shared/applications.js": {
+      "before": "c149313a78a4f46eafe419546d67504a9f0b9204c94338319fe4550459dbbc9f",
+      "after": "a44167bc18b7002d5547ac84cb2988f8ebac55b7973c3349608c70365b9ffec7"
+    },
+    "learning-shared/group-a-content.js": {
+      "before": "ec94a37c8a1b2d73e85cfafe78c4bb05fbe175587f8da065c535ef2f6d10b20b",
+      "after": "c7aa92f82f4eb81e7f36e5fb81da3a958d20bd75c722edc481166ef31846d0c3"
+    },
+    "learning-shared/ui.js": {
+      "before": "a6c0e4bf542e4285fb39afa75ebec62f53254c0d7121d247e1488bd61e1b53a9",
+      "after": "fd10cd671c77f0fb0760fe9d7dd2193ae106367c19d11c21f3aeb35f23d1109d"
+    }
+  },
+  "added": {
+    "learning-shared/reading.js": "dbaab82cee53031e430df65d9d39bd8e3c1d989ab99186a5bab07ced8743f09f"
+  }
+}
