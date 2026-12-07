@@ -47,3 +47,17 @@ for(const width of [1440,390])test('reading hierarchy preserves all lessons, the
   await page.locator('#next').click();await page.locator('[data-answer="ABAB"]').click();await expect(page.locator('#answer')).toContainText('정답');
   expect(errors).toEqual([]);
 });
+
+for(const width of [768,390])test('BCS playback reveals the scene before starting from lower controls at '+width,async({page})=>{
+  await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/learning-electromagnetic/index.html#cooper-lab');
+  await page.locator('[data-cp-step="6"]').click();await page.locator('#cp-reset').click();
+  await page.locator('#cp-play').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+  expect(await page.locator('.cp-stage').evaluate(el=>el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0);
+  await page.locator('#cp-play').focus();await page.keyboard.press('Enter');
+  await expect(page.locator('#cp-play')).toHaveAttribute('aria-pressed','true');
+  expect(await page.locator('.cp-stage').evaluate(el=>{const b=el.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight;})).toBe(true);
+  await expect.poll(async()=>Number(await page.locator('#cp-progress').inputValue())).toBeGreaterThan(0);
+  await page.keyboard.press('Enter');await expect(page.locator('#cp-play')).toHaveAttribute('aria-pressed','false');
+  const held=await page.locator('#cp-progress').inputValue();await page.waitForTimeout(200);await expect(page.locator('#cp-progress')).toHaveValue(held);
+});
