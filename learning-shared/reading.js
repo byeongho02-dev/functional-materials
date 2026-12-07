@@ -73,7 +73,7 @@
       }
     } else if (load) {
       const q = model.derive(state).parallel;
-      label(0, '뼈의 하중 분담'); label(1, '임플란트의 하중 분담'); label(2, '공통 변위 δ · 늘어난 길이');
+      label(0, '뼈의 하중 분담'); label(1, '임플란트의 하중 분담'); label(2, '공통 변위 δ · 길이 변화량');
       meaning.textContent = '탄성계수 E는 재료의 성질, 축강성 k=EA/L은 단면·길이까지 포함한 부품의 성질입니다. 같은 변위에서 강성이 큰 쪽이 하중을 더 받습니다.';
       bar([q.boneForce / q.totalForce * 100, q.implantForce / q.totalForce * 100], [g.LearningGeometry.colors.green, g.LearningGeometry.colors.load], ['뼈', '임플란트']);
     } else {
