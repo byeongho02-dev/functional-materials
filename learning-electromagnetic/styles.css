@@ -309,3 +309,19 @@ body:has(> #materialsLab) { margin: 0; background: #080f1c; }
 #materialsLab .mechanism-connect{font-size:16px;line-height:1.7;padding:12px 0}
 #materialsLab .reading-applications:empty{display:none}
 @media(max-width:760px){#materialsLab .easy-takeaway{font-size:19px}}
+
+/* Compact the surrounding chrome, preserving the reference type and scenes. */
+#materialsLab.visual-learning .site-header{min-height:64px;padding-top:8px;padding-bottom:8px}
+#materialsLab.visual-learning .intro{padding:12px 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+#materialsLab.visual-learning .intro h1{margin:0}
+#materialsLab.visual-learning .visual-course-scope{margin:0;border:0;color:var(--lab-muted)}
+#materialsLab.visual-learning .visual-course-scope>summary{font-size:16px;min-height:44px;padding:8px 0;cursor:pointer}
+#materialsLab.visual-learning .visual-course-scope[open]{flex-basis:100%}
+#materialsLab.visual-learning .lab-tabs{margin-bottom:18px}
+#materialsLab.visual-learning .topic-heading{margin-bottom:12px}
+#materialsLab.visual-learning .reading-flow{margin:8px 0 12px}
+#materialsLab.visual-learning .easy-takeaway{margin-top:0;margin-bottom:12px}
+#materialsLab.visual-learning .controls .focus-reading{margin:12px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--lab-line);background:transparent}
+#materialsLab.visual-learning .result-context{font-size:14px;line-height:1.7;color:var(--lab-muted);margin:8px 0}
+#materialsLab.visual-learning #metaExplanation{font-size:16px;line-height:1.7}
+@media(max-width:760px){#materialsLab.visual-learning .intro{display:block}#materialsLab.visual-learning .lab-tabs button{min-height:44px}}

@@ -223,6 +223,7 @@
       const diameter=100*Number(state.size);$('entryMolecule').style.width=diameter+'px';$('entryMolecule').style.height=diameter+'px';
       const entryText='같은 배율: 입구 폭 1에 대해 분자 지름 '+Number(state.size).toFixed(2)+'. '+(a.accessible?'이 모형에서는 통과 가능':'입구보다 커 통과 제한');
       $('entryFigure').setAttribute('aria-label',entryText);$('entryComparison').textContent=entryText+'. 단단한 입구와 구형 분자를 가정한 모식도이며 실제 분자 형태·골격 유연성은 생략합니다.';
+      html+='<p class="adsorption-meaning">'+(a.accessible?'입구 통과가 가능해도 흡착량은 별개입니다. 이 모형은 압력이 높을수록 표면 점유가 늘고, 온도가 높을수록 줄어드는 물리흡착을 표현합니다. A/B의 친화력 차이도 비교하세요.':'분자가 입구보다 커 접근이 제한된 상태입니다. 표면 친화력이 커도 이 입구를 통과할 수는 없습니다.')+'</p>';
       $('gasAdvancedResults').textContent='다른 기체를 단독으로 넣었을 때: '+(b.coverage*100).toFixed(1)+'%. 혼합 기체의 선택도를 뜻하지 않습니다.';
     }
     if(c===8)$('applicationWhy').textContent=M.applications[state.application].why;
