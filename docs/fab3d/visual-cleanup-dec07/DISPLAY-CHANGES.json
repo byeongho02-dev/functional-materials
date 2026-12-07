@@ -1,0 +1,11 @@
+{
+  "base": "d2df42d3b28c456ed50ffd2b9dd01691dec6b10b",
+  "before": {
+    "ale-v092-fab.html": "e215c2aa6ed6be0d8e2779cc7ec6ba334b0c6977300170d533968f8468a45ca2",
+    "src/fab3d/chamber.js": "4fac7922b64643098e27631cbb1325bc3d37e0f2314280c862f89fbe6bb40abe"
+  },
+  "sha256": {
+    "ale-v092-fab.html": "563224730d375ee2527ad2b2f4b5a3fd13a930b1028859eb42b7dee2606ce482",
+    "src/fab3d/chamber.js": "655606d0d4ec5e63ac205420b0d62f6bc3fb8d0f03a6f10f6112811dac6921d5"
+  }
+}
