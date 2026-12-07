@@ -85,6 +85,18 @@
   }
   g.MaterialsReading = { rich, flow, updatePicker, resultFeedback };
 
+  // Variable controls sit next to the hydrogen scene. Explicit playback from
+  // the lower process card should reveal it before its visibility-gated clock runs.
+  const hydrogen = document.getElementById('hydrogenLearning');
+  if (hydrogen) hydrogen.addEventListener('click', event => {
+    const button = event.target.closest('#playScene');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    const stage = hydrogen.querySelector('#viewport');
+    if (!stage) return;
+    const box = stage.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= g.innerHeight) stage.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, true);
+
   // The unchanged Cooper lab pauses rendering outside the viewport. Keep its
   // scene visible when starting it from controls below a long mobile figure.
   const lab = document.getElementById('materialsLab');

@@ -37,7 +37,7 @@
     },
     "learning-hydrogen/index.html": {
       "before": "d3ab8dd84a5a3b15a8949ce99c49ccd0b221bf33a422947c9e26c599caa4c6ee",
-      "after": "a0d8e335057fe2f29443b91b32d20c0448ad712ca7e9a2f2b9960bb57d466371"
+      "after": "0db8a126aa8e84cc391669e5a67457e23d845667537a6dd174a958a36e0a8c55"
     },
     "learning-lecture1.html": {
       "before": "afa603cd993d68e6b790600d0e3208439d4ef6ba116a7edf0b31db3f2b0bbfdf",
@@ -81,7 +81,7 @@
     }
   },
   "added": {
-    "learning-shared/reading.js": "2fd1f929258867679fcabfcf58e2a8813859a5a60666699d0ee859707bc730b1"
+    "learning-shared/reading.js": "38aaac828685c1b270368cbe743a1f71f169ff2be566624ef3aaf8c72111b3a3"
   },
   "reviewed_predecessor": "docs/materials-visual-dec07/PR20-UI-REVISION.json at 9116ceb; before hashes and strict 19-path scope retained"
 }
