@@ -59,8 +59,17 @@ test('historical ALE preservation allows only explicitly reviewed 3D display cha
   const review=fs.existsSync(reviewPath)?JSON.parse(fs.readFileSync(reviewPath)):null;
   const allowed=['ale-v092-fab.html','src/fab3d/chamber.js','src/fab3d/main.js','src/fab3d/plasma.js','src/fab3d/software.js','src/fab3d/vacuum-geometry.js'];
   if(review){assert.equal(review.base,'918264212e8e196409dba2322be53754fc96dd43');assert.deepEqual(Object.keys(review.sha256).sort(),allowed.sort());}
+  const cleanupPath=path.join(root,'docs/fab3d/visual-cleanup-dec07/DISPLAY-CHANGES.json');
+  const cleanup=fs.existsSync(cleanupPath)?JSON.parse(fs.readFileSync(cleanupPath)):null;
+  if(cleanup){
+    const displayOnly=['ale-v092-fab.html','src/fab3d/chamber.js'];
+    assert.equal(cleanup.base,'d2df42d3b28c456ed50ffd2b9dd01691dec6b10b');
+    assert.deepEqual(Object.keys(cleanup.sha256).sort(),displayOnly.sort());
+    assert.deepEqual(Object.keys(cleanup.before).sort(),displayOnly.sort());
+    for(const file of displayOnly)assert.equal(cleanup.before[file],review?.sha256[file]??baseline.sha256[file],file+' reviewed starting bytes');
+  }
   for(const [file,hash]of Object.entries(baseline.sha256)){
-    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),review?.sha256[file]??hash,file);
+    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),cleanup?.sha256[file]??review?.sha256[file]??hash,file);
   }
   for(const file of ['ale.html','ale-v092-fab.html','ale-v092-fab-preview.html']){
     const html=fs.readFileSync(path.join(root,file),'utf8');assert.doesNotMatch(html,/applications\.css|application-stories\.js|learning-shared\/applications/);

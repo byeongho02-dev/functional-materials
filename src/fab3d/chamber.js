@@ -32,15 +32,19 @@ export function createChamber() {
   const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.08);
   const clipped = [];
   const shells = [];
-  const aluminum = new THREE.MeshStandardMaterial({ color: '#a7b6c4', metalness: 0.86, roughness: 0.29 });
-  const darkMetal = new THREE.MeshStandardMaterial({ color: '#354658', metalness: 0.8, roughness: 0.31 });
-  const ceramic = new THREE.MeshStandardMaterial({ color: '#c2c8c8', metalness: 0.12, roughness: 0.39 });
-  const copper = new THREE.MeshStandardMaterial({ color: '#d49968', metalness: 0.86, roughness: 0.24 });
+  const aluminum = new THREE.MeshStandardMaterial({ color: '#a7b6c4', metalness: 0.86, roughness: 0.36 });
+  const darkMetal = new THREE.MeshStandardMaterial({ color: '#354658', metalness: 0.78, roughness: 0.4 });
+  const ceramic = new THREE.MeshStandardMaterial({ color: '#b9c1c4', metalness: 0, roughness: 0.5 });
+  const chuckCeramic = new THREE.MeshStandardMaterial({ color: '#a6b2ba', metalness: 0.02, roughness: 0.62 });
+  const edgeCeramic = new THREE.MeshStandardMaterial({ color: '#66727b', metalness: 0.08, roughness: 0.5 });
+  const nozzleMetal = new THREE.MeshStandardMaterial({ color: '#899aa4', metalness: 0.68, roughness: 0.43 });
+  const copper = new THREE.MeshStandardMaterial({ color: '#c38d63', metalness: 0.86, roughness: 0.31 });
   // PBR dielectric highlights with alpha compositing avoid an extra full-scene
   // refraction pass, especially costly on integrated/software GPUs.
-  const quartz = new THREE.MeshPhysicalMaterial({ color: '#b4e1e6', metalness: 0, roughness: 0.12,
-    clearcoat: 0.65, ior: 1.46, transparent: true, opacity: 0.25, depthWrite: false });
-  const silicon = new THREE.MeshPhysicalMaterial({ color: '#244b67', metalness: 0.72, roughness: 0.19, clearcoat: 1, clearcoatRoughness: 0.15 });
+  const quartz = new THREE.MeshPhysicalMaterial({ color: '#d2e8ed', metalness: 0, roughness: 0.13,
+    clearcoat: 0.45, ior: 1.46, transparent: true, opacity: 0.13, depthWrite: false });
+  const silicon = new THREE.MeshPhysicalMaterial({ color: '#273444', metalness: 0.36, roughness: 0.27,
+    clearcoat: 0.45, clearcoatRoughness: 0.32 });
 
   function part(id) {
     const group = new THREE.Group();
@@ -145,18 +149,26 @@ export function createChamber() {
   manifold.rotation.x = Math.PI / 2;
   for (let i = 0; i < 16; i++) {
     const a = i * Math.PI / 8;
-    cylinder(gas, 0.035, 0.2, 1.9, darkMetal, Math.sin(a) * 1.97, Math.cos(a) * 1.97);
+    // Same sixteen feed locations and vertical extent; a small hollow, tapered
+    // outlet replaces the solid pins. The cutaway follows its manifold shell.
+    const nozzle = mesh(gas, new THREE.LatheGeometry([
+      new THREE.Vector2(0.017, -0.1), new THREE.Vector2(0.027, -0.1),
+      new THREE.Vector2(0.036, 0.02), new THREE.Vector2(0.04, 0.1),
+      new THREE.Vector2(0.02, 0.1), new THREE.Vector2(0.017, -0.1),
+    ], 24), nozzleMetal, [Math.sin(a) * 1.97, 1.9, Math.cos(a) * 1.97], true);
+    nozzle.userData.role = 'gas-outlet';
   }
   tube(gas, [[0, 2, -1.97], [0, 2.1, -2.6], [0.2, 2.65, -2.85], [0.2, 3.1, -2.85]], 0.07, aluminum);
 
   const esc = part('esc');
   cylinder(esc, 0.56, 0.94, -0.43, darkMetal);
   cylinder(esc, 1.42, 0.24, 0.08, aluminum);
-  cylinder(esc, 1.4, 0.1, 0.25, ceramic);
+  cylinder(esc, 1.4, 0.1, 0.25, chuckCeramic);
   cylinder(esc, 1.41, 0.055, 0.328, darkMetal);
-  cylinder(esc, 1.42, 0.07, WAFER_SEAT.top - 0.035, ceramic);
+  cylinder(esc, 1.42, 0.07, WAFER_SEAT.top - 0.035, chuckCeramic);
   const focus = part('focus');
-  ring(focus, 1.46, 1.68, 0.32, 0.45, ceramic);
+  // Material contrast identifies the edge ring without changing transfer clearance.
+  ring(focus, 1.46, 1.68, 0.32, 0.45, edgeCeramic);
   ring(focus, 1.67, 1.77, 0.22, 0.37, darkMetal);
 
   const wafer = part('wafer');
@@ -170,14 +182,8 @@ export function createChamber() {
   }
   const disk = mesh(wafer, new THREE.ExtrudeGeometry(shape, { depth: 0.025, bevelEnabled: false }), silicon, [0, 0.45, 0]);
   disk.rotation.x = Math.PI / 2;
-  const gridPositions = [];
-  for (let d = -1.25; d <= 1.25; d += 0.19) {
-    const extent = Math.sqrt(1.43 ** 2 - d ** 2);
-    gridPositions.push(d, 0.452, -extent, d, 0.452, extent, -extent, 0.452, d, extent, 0.452, d);
-  }
-  const grid = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(gridPositions, 3)),
-    new THREE.LineBasicMaterial({ color: '#74a3ba', transparent: true, opacity: 0.18, depthWrite: false }));
-  wafer.add(grid);
+  // The equipment-scale wafer is smooth. Atomic sites and bonds remain in the
+  // existing surface-reaction view; no second grid or display clock is needed.
 
   const slit = part('slit');
   // The conceptual transfer opening is wider than the reference wafer diameter.
@@ -189,12 +195,8 @@ export function createChamber() {
   const exhaust = part('exhaust');
   boredPlate(exhaust, 1.77, 2.28, -0.33, -0.26, darkMetal);
   ring(exhaust, 2.22, 2.31, -0.25, 0.08, aluminum, true);
-  for (let i = 0; i < 28; i++) {
-    const angle = i / 28 * Math.PI * 2;
-    if (Math.hypot(Math.sin(angle) * 1.97 - L.outlet[0], Math.cos(angle) * 1.97 - L.outlet[2]) < L.boreRadius + 0.03) continue;
-    const spoke = mesh(exhaust, new THREE.BoxGeometry(0.04, 0.07, 0.42), aluminum, [Math.sin(angle) * 1.97, -0.2, Math.cos(angle) * 1.97]);
-    spoke.rotation.y = angle;
-  }
+  // The annular plate, wall and lower-outlet bore remain. Decorative radial
+  // blocks carried no pump/valve or transport calculation and are omitted.
   const pump = part('pump');
   tube(pump, [L.outlet, [2, -0.85, 0], [2, -1.17, 0]], L.outletRadius, aluminum);
   cylinder(pump, 0.32, 0.08, -1.17, darkMetal, L.outlet[0], L.outlet[2]);
@@ -244,9 +246,13 @@ export function createChamber() {
     transparent = Boolean(value);
     for (const shell of shells) {
       shell.material.transparent = transparent;
-      shell.material.opacity = transparent ? 0.18 : 1;
+      const opacity = { body: 0.08, liner: 0.11, window: 0.16, gas: 0.22 }[shell.userData.component] ?? 0.14;
+      shell.material.opacity = transparent ? opacity : 1;
       shell.material.depthWrite = !transparent;
-      shell.renderOrder = transparent ? 5 : 0;
+      shell.material.forceSinglePass = transparent;
+      // Share the dielectric's order so Three can depth-sort transparent
+      // component meshes together instead of always compositing walls last.
+      shell.renderOrder = transparent ? 4 : 0;
       shell.material.needsUpdate = true;
     }
   }
