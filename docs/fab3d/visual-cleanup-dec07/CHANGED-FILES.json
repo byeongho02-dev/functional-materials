@@ -1,9 +1,11 @@
 {
-  "base": "d2df42d3b28c456ed50ffd2b9dd01691dec6b10b",
+  "base": "caea7e92176840ec88738f776f7f834d295543c9",
   "files": [
     "ale-v092-fab.html",
     "docs/fab3d/visual-cleanup-dec07/CHANGED-FILES.json",
     "docs/fab3d/visual-cleanup-dec07/DISPLAY-CHANGES.json",
+    "docs/fab3d/visual-cleanup-dec07/MAIN-INTEGRATION.md",
+    "docs/fab3d/visual-cleanup-dec07/MAIN-PRESERVATION.json",
     "docs/fab3d/visual-cleanup-dec07/PRESERVATION.json",
     "docs/fab3d/visual-cleanup-dec07/PROGRESS.md",
     "docs/fab3d/visual-cleanup-dec07/RESULTS.md",
@@ -32,7 +34,10 @@
     "scripts/capture-fab-visual-cleanup.cjs",
     "src/fab3d/chamber.js",
     "tests/applications.test.cjs",
+    "tests/approved-ale-display.cjs",
     "tests/fab3d/visual-cleanup.spec.cjs",
-    "tests/fab3d/visual-cleanup.test.mjs"
+    "tests/fab3d/visual-cleanup.test.mjs",
+    "tests/reading-preservation.test.cjs",
+    "tests/visual-preservation.test.cjs"
   ]
 }

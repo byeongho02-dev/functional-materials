@@ -1,3 +1,4 @@
+const {chooseChapter}=require('./learning-nav.cjs');
 const {test,expect}=require('@playwright/test');
 const {mkdirSync}=require('node:fs');
 const folder='preview/learning-style';
@@ -43,10 +44,10 @@ for(const[width,height]of[[1440,1000],[768,1024],[390,844],[360,800]]){
     const nav=await page.locator('.outline').boundingBox(),hero=await page.locator('.course-hero').boundingBox();
     expect(nav.y).toBeGreaterThanOrEqual(hero.y+hero.height-1);
     await expect(page.locator('#chapterNav button')).toHaveCount(8);
-    await page.locator('#chapterNav [data-chapter="1"]').click();
+    await chooseChapter(page,'#chapterNav [data-chapter="1"]');
     await expect(page.locator('#viewport')).toHaveAttribute('data-chapter','1');
    }else if(name==='hydrogen'){
-    await page.locator('#chapterNav [data-chapter="1"]').click();
+    await chooseChapter(page,'#chapterNav [data-chapter="1"]');
     await expect(page.locator('#chapterTitle')).not.toBeEmpty();
    }else if(name==='mof'){
     await page.locator('[data-focus="node"]').click();

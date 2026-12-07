@@ -1,6 +1,6 @@
 # ICP ALE 기존 3D 모델 정리 · 2026-12-07
 
-기준은 배포된 main `d2df42d3b28c456ed50ffd2b9dd01691dec6b10b`(PR #19)이다. 별도 `codex/ale-visual-cleanup-dec07` 브랜치에서 표시만 정리했다. main 병합과 공개 GitHub Pages 배포는 하지 않는다.
+초기 검토는 main `d2df42d3b28c456ed50ffd2b9dd01691dec6b10b`(PR #19)에서 별도 ALE 브랜치로 진행했다. 아래 전후 비교와 초기 수치는 c0b195e 검토 기록이다. 이후 사용자가 배포를 승인하여 최신 학습 배포 main `caea7e9`와 통합한다. **최신 통합 기준/모델 59·브라우저 103개 범위는 [MAIN-INTEGRATION.md](MAIN-INTEGRATION.md), 최종 검사·공개 배포 결과는 [PR #22](https://github.com/byeongho02-dev/functional-materials/pull/22)에 기록한다.**
 
 ## 실제 발견 사항과 수정
 

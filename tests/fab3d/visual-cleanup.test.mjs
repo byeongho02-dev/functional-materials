@@ -9,7 +9,7 @@ const root = new URL('../../', import.meta.url);
 const read = file => readFileSync(new URL(file, root));
 const digest = value => createHash('sha256').update(value).digest('hex');
 const baseline = JSON.parse(read('docs/fab3d/visual-cleanup-dec07/baseline-audit.json'));
-const preservation = JSON.parse(read('docs/fab3d/visual-cleanup-dec07/PRESERVATION.json'));
+const preservation = JSON.parse(read('docs/fab3d/visual-cleanup-dec07/MAIN-PRESERVATION.json'));
 const shapeDigest = group => {
   const data = [];
   group.traverse(node => {
@@ -106,11 +106,19 @@ test('transparent shells preserve depth policy and restore opaque materials with
 });
 
 test('all baseline learning, runtime, physics, interlocks, existing regression suites and build inputs remain identical', () => {
-  assert.equal(preservation.base, 'd2df42d3b28c456ed50ffd2b9dd01691dec6b10b');
+  assert.equal(preservation.base, 'caea7e92176840ec88738f776f7f834d295543c9');
   assert.deepEqual(preservation.allowedDisplayChanges, ['ale-v092-fab.html', 'src/fab3d/chamber.js']);
   for (const essential of ['src/fab3d/process.js', 'src/fab3d/recipe.js', 'src/fab3d/vacuum-model.js', 'src/fab3d/spatial-layout.js',
     'src/fab3d/vacuum-geometry.js', 'src/fab3d/plasma.js', 'src/fab3d/surface.js', 'src/fab3d/main.js', 'src/fab3d/software.js',
     'tests/fab3d/precision.test.mjs', 'tests/fab3d/precision.spec.cjs', 'tests/pages/lectures.spec.cjs']) assert.ok(preservation.sha256[essential], essential);
   assert.ok(Object.keys(preservation.sha256).length > 100);
-  for (const [file, hash] of Object.entries(preservation.sha256)) assert.equal(digest(read(file)), hash, file);
+  const revisions = preservation.reviewedGuardRevisions;
+  assert.deepEqual(Object.keys(revisions).sort(), ['tests/applications.test.cjs', 'tests/reading-preservation.test.cjs', 'tests/visual-preservation.test.cjs']);
+  for (const [file, revision] of Object.entries(revisions)) {
+    assert.equal(revision.before, preservation.sha256[file], file);
+    assert.notEqual(revision.after, revision.before, file);
+  }
+  for (const [file, hash] of Object.entries(preservation.sha256)) assert.equal(digest(read(file)), revisions[file]?.after ?? hash, file);
+  assert.deepEqual(Object.keys(preservation.addedHelpers), ['tests/approved-ale-display.cjs']);
+  for (const [file, hash] of Object.entries(preservation.addedHelpers)) assert.equal(digest(read(file)), hash, file);
 });

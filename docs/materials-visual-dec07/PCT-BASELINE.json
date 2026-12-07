@@ -1,0 +1,36 @@
+{
+  "source": "9116ceb347821e5162de2419542fa2c87ce4aa79",
+  "conditions": "1440x1000, reduced motion, same original 720x300 SVG",
+  "rows": [
+    {
+      "temperature": 0.6,
+      "composition": 0.1,
+      "branch": "absorption",
+      "curvesSHA256": "7bff268d4f03b866b5deac65d64b03b07fe98fef4f96877421d37125c550fc06",
+      "point": [
+        "169.60000000000002",
+        "188.50424633431086"
+      ]
+    },
+    {
+      "temperature": 1,
+      "composition": 0.5,
+      "branch": "absorption",
+      "curvesSHA256": "1ec8e0700cbb2b018d1d387ea436c5e8e44dfe40168048fc9670dc3eb103899e",
+      "point": [
+        "608",
+        "122.20322580645161"
+      ]
+    },
+    {
+      "temperature": 1.6,
+      "composition": 0.9,
+      "branch": "desorption",
+      "curvesSHA256": "c7fb702a2dac92772e3f032b813b202af4644cd32af1a95f093439b930157c48",
+      "point": [
+        "1046.4",
+        "84.0844633431085"
+      ]
+    }
+  ]
+}

@@ -73,13 +73,15 @@
     const progress=Math.round(hydride?(step===4?4+(1-u/4):u)/5*100:state.phase*100);$('sceneProgress').value=progress;text('progressValue',progress+'%');
     for(const [id,value]of [['gasPressureValue',state.pressure.toFixed(2)],['gasTemperatureValue',state.temperature.toFixed(2)],['compositionValue',state.composition.toFixed(2)],['damageValue',['초기','변화 시작','변화 뚜렷'][Math.min(2,Math.round(state.damage*2))]]])text(id,value);
     const d=M.drive(state);text('driveStatus',d.label);if($('driveStatus'))$('driveStatus').dataset.direction=d.direction;
+    $('driveMeaning').hidden=state.chapter!==3;text('driveMeaning',d.direction==='absorb'?'수소화물 형성은 열을 내므로 열을 제거해야 흡수를 이어 가기 쉽습니다.':d.direction==='release'?'수소화물 분해는 열을 받으므로 방출을 이어 가려면 열 공급이 필요합니다.':'평형 기준과 가까우면 순흡수·순방출의 구동력이 작습니다. 온도는 평형 압력을 바꿉니다.');
     for(const key of ['alloy','application','branch','method'])for(const b of root.querySelectorAll('[data-'+key+']'))b.setAttribute('aria-pressed',String(state[key]===b.dataset[key]));
     for(const card of root.querySelectorAll('.method-card'))card.setAttribute('aria-current',String(card.dataset.methodCard===state.method));
     if($('alloyDetail')){$('alloyDetail').textContent=C.alloys[state.alloy].text;text('alloyFocus',C.alloys[state.alloy].focus);}
     if($('applicationDetail'))text('applicationDetail',C.applications[state.application].text);
     if(model){
       text('sceneModelName',model.name);text('sceneModelScope',model.molecular?'저장 장치 개념도':'공통 격자 모식도');
-      text('modelReadout',model.molecular?'용기 안 H₂ 6분자(총 H 원자 12개)를 표시했습니다. 금속 내부에 저장된 원자 H는 없으며, 그림의 분포는 실제 저장 밀도나 압력이 아닙니다.':'같은 H 원자 12개를 계속 추적합니다. 현재 금속 내부에 표시된 H는 '+model.stored+'개입니다. 실제 저장량을 뜻하지 않습니다.'+(state.chapter===7&&state.impurity?' 한 해리 자리를 막아 H₂ 한 쌍이 밖에서 기다리는 예입니다. 10/12를 실제 저장 용량이나 피독률로 환산하지 않습니다.':''));
+      text('modelReadoutFull',model.molecular?'용기 안 H₂ 6분자(총 H 원자 12개)를 표시했습니다. 금속 내부에 저장된 원자 H는 없으며, 그림의 분포는 실제 저장 밀도나 압력이 아닙니다.':'같은 H 원자 12개를 계속 추적합니다. 현재 금속 내부에 표시된 H는 '+model.stored+'개입니다. 실제 저장량을 뜻하지 않습니다.'+(state.chapter===7&&state.impurity?' 한 해리 자리를 막아 H₂ 한 쌍이 밖에서 기다리는 예입니다. 10/12를 실제 저장 용량이나 피독률로 환산하지 않습니다.':''));
+      text('modelReadout',model.molecular?'H₂ 6분자 · H 원자 총 12개 · 실제 밀도 아님':'추적 H 원자 12개 · 내부 '+model.stored+'개 · 실제 용량 아님');
       if(legendMode!==model.molecular){const entries=model.molecular?[['H₂ · 결합을 유지한 분자',M.colors.hydrogen],['흰 선 · H–H 결합',M.colors.bond],['용기·벽 · 장치의 개념',M.colors.guide]]:[['M · 금속 원자',M.colors.metal],['H · 수소 원자',M.colors.hydrogen],['흰 선 · H–H 결합',M.colors.bond],['초록 윤곽 · 간극',M.colors.site],['보라 · 수소화물 영역',M.colors.hydride],['주황 테 · 같은 한 쌍 추적',M.colors.heat]];const frag=document.createDocumentFragment();for(const [label,color]of entries){const li=document.createElement('li'),icon=document.createElement('i');icon.className='dot';icon.style.background=color;li.append(icon,document.createTextNode(label));frag.append(li);}$('sceneLegend').replaceChildren(frag);legendMode=model.molecular;}
       viewport.dataset.hydrogenCount=String(model.parts.filter(p=>p.element==='H').length);viewport.dataset.insideHydrogen=String(model.stored);viewport.dataset.coordinate=M.coordinate(state).toFixed(3);viewport.dataset.moleculeBonds=String(model.parts.filter(p=>p.bondType==='H-H').length);}
   }
@@ -95,7 +97,9 @@
     const pointY=M.pct(composition,state.temperature,state.branch,state.hysteresis);frag.append(svg('circle',{id:'compositionPoint',cx:xx(composition),cy:yy(pointY),r:5.5,fill:'#edf5ff',stroke:'#bd9aff','stroke-width':2}));
     if(state.chapter===3)frag.append(svg('line',{id:'supplyPressure',x1:left,y1:yy(state.pressure),x2:right,y2:yy(state.pressure),stroke:'#f5d77a','stroke-width':2,'stroke-dasharray':'6 5'}));
     words('α',xx(.1),top-10,{'text-anchor':'middle'});words('α + β · 두 상',xx(.5),top-10,{'text-anchor':'middle'});words('β',xx(.9),top-10,{'text-anchor':'middle'});words('수소 함량 · 상대 조성 (a.u.)',(left+right)/2,h-13,{'text-anchor':'middle'});words('0',left,bottom+20,{'text-anchor':'middle'});words('1',right,bottom+20,{'text-anchor':'middle'});words('상대 압력 · 로그 / a.u.',16,(top+bottom)/2,{transform:`rotate(-90 16 ${(top+bottom)/2})`,'text-anchor':'middle'});
-    chart.replaceChildren(frag);text('chartCaption',state.chapter===3?'노란 점선은 공급 압력입니다. 온도를 바꾸면 두 개념 곡선의 기준이 이동합니다. 실제 반응 속도·흡수량을 예측하지 않습니다.':'조성 슬라이더는 두 상의 비율과 모식도를 읽는 지수입니다. 흡수·방출 경로의 간격은 실제 합금의 이력 폭이 아닙니다.');
+    const region=composition<.22?'α상 · 고용 영역':composition>.78?'β상 · 수소화물 영역':'α + β · 두 상 공존';
+    words('현재 점: '+region,(left+right)/2,bottom-12,{'text-anchor':'middle',fill:'#edf5ff'});
+    chart.replaceChildren(frag);text('chartCaption','흰 점은 '+region+'을 읽는 위치입니다. '+(state.chapter===3?'노란 점선은 공급 압력입니다. 온도를 바꾸면 두 개념 곡선의 기준이 이동합니다. 실제 반응 속도·흡수량을 예측하지 않습니다.':'조성 슬라이더는 두 상의 비율과 모식도를 읽는 지수입니다. 흡수·방출 경로의 간격은 실제 합금의 이력 폭이 아닙니다.'));
   }
   function draw(){model=M.scene(state);if(state.chapter===4&&!state.compositionMode){state.composition=model.stored/12;if($('composition'))$('composition').value=state.composition;}if(renderer)drawThree();else drawFallback();drawLabels();syncReadout();drawPlot();dirty=false;}
   function fitLayout(){if(document.hidden)return;if((window.innerWidth||0)<=850){viewport.style.removeProperty('height');return;}const shell=viewport.closest('.stage-shell'),side=root.querySelector('.explanation-column'),a=shell.getBoundingClientRect().height,b=side.getBoundingClientRect().height,c=viewport.getBoundingClientRect().height;if(a&&b&&c){const target=Math.round(M.clamp(b-(a-c),300,720));if(Math.abs(target-c)>1)viewport.style.height=target+'px';}}
@@ -130,10 +134,11 @@
   }
   function selectChapter(index,initial=false){
     state={...state,chapter:M.clamp(index,0,7),step:C.chapters[M.clamp(index,0,7)].initial,method:Number(index)===0?'compressed':'hydride',phase:0,playing:false,response:null,coordinate:null,compositionMode:false};if(state.step===3)state.phase=1;if(state.chapter===4)state.compositionMode=true;
-    const c=C.chapters[state.chapter];text('chapterPosition','4강 · '+(state.chapter+1)+' / 8');text('chapterCount',(state.chapter+1)+' / 8');text('chapterTitle',c.title);text('chapterKey',c.key);text('chapterAnalogy',c.analogy);text('analogyBoundary','비유의 범위 · '+c.boundary);$('chapterIntro').innerHTML=c.intro;text('chapterWhy',c.why);text('chapterSummary',c.summary);text('chapterBridge',c.bridge);$('chapterTheory').innerHTML=c.theory;$('theoryDetails').open=false;
+    const c=C.chapters[state.chapter];text('chapterPosition','4강 · '+(state.chapter+1)+' / 8');text('chapterCount',(state.chapter+1)+' / 8');text('chapterTitle',c.title);window.MaterialsReading.rich($('chapterKey'),c.reading.key);text('originalChapterKey',c.key);window.MaterialsReading.flow($('readingFlow'),c.reading);text('readingTask',c.reading.task);text('readingScope',c.reading.scope);text('chapterAnalogy',c.analogy);text('analogyBoundary','비유의 범위 · '+c.boundary);$('chapterIntro').innerHTML=c.intro;text('chapterWhyFull',c.why);text('chapterWhy',c.reading.reason);text('chapterSummary',c.summary);text('chapterBridge',c.bridge);$('chapterTheory').innerHTML=c.theory;$('theoryDetails').open=false;
     text('lectureScope','현재 주제의 강의 개요 범위: '+c.pages+'쪽. 원본 PDF 직접 대조 전이며, 과학적 보강은 아래 출처를 구분해 사용했습니다.');
     $('chartSection').hidden=![3,4].includes(state.chapter);$('comparisonSection').hidden=state.chapter!==6;$('previousChapter').disabled=state.chapter===0;$('nextChapter').disabled=state.chapter===7;
     for(const b of root.querySelectorAll('[data-chapter]')){if(Number(b.dataset.chapter)===state.chapter)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');}
+    window.MaterialsReading.updatePicker(root,c.title,state.chapter,8);
     controls();plotKey='';lastTime=0;view('home',initial);syncReadout();fitLayout();invalidate(true);if(!initial)announce(c.title);
     const hash='#chapter-'+(state.chapter+1);if(!initial&&location.hash!==hash)history.replaceState(null,'',hash);
   }

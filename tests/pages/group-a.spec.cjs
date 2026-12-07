@@ -1,3 +1,4 @@
+const {chooseChapter}=require('./learning-nav.cjs');
 const {test,expect}=require('@playwright/test');
 const {mkdirSync}=require('node:fs');
 const folder='preview/group-a';mkdirSync(folder,{recursive:true});
@@ -15,20 +16,22 @@ for(const [width,height]of [[1440,1000],[390,844]]){
    expect(await page.locator('#lectureLab').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe(reference.background);
    expect(await page.locator('body').evaluate(e=>getComputedStyle(e).getPropertyValue('--ml-accent').trim())).toBe(reference.accent);
    for(let chapter=0;chapter<8;chapter++){
-    await page.locator('#chapterNav [data-chapter="'+chapter+'"]').click();
+    await chooseChapter(page,'#chapterNav [data-chapter="'+chapter+'"]');
     await expect(page.locator('#viewport')).toHaveAttribute('data-chapter',String(chapter));
-    await expect(page.locator('#lessonTerms dt')).toHaveCount(2);await expect(page.locator('#principleChain li')).toHaveCount(3);
+    await expect(page.locator('#lessonTerms dt')).toHaveCount(2);const compact=await page.evaluate(({course,chapter})=>MaterialsGroupA.courses[course].lessons[chapter].reading,{course,chapter});await expect(page.locator('#principleChain li')).toHaveCount(compact.flow.length);expect(compact.flow.length).toBeGreaterThanOrEqual(compact.kind==='compare'?2:3);await expect(page.locator('#fullPrincipleChain li')).toHaveCount(3);
     for(const id of ['courseGoal','lessonNeed','experimentTask','lessonApplication','explainPrompt','explainExample'])await expect(page.locator('#'+id)).not.toBeEmpty();
-    const order=await page.locator('.story-primer,.story-principle,.story-experiment,.lab-grid,.ml-cause-effect,.story-application,.takeaway').evaluateAll(es=>es.map(e=>({y:e.getBoundingClientRect().y,b:e.getBoundingClientRect().bottom})));
+    const order=await page.locator('#chapterKey,.story-principle,.lab-grid,.ml-cause-effect,.story-application,.reading-recap,#theoryDetails').evaluateAll(es=>es.map(e=>({y:e.getBoundingClientRect().y,b:e.getBoundingClientRect().bottom})));
     for(let i=1;i<order.length;i++)expect(order[i].y).toBeGreaterThanOrEqual(order[i-1].b-1);
+    await expect(page.locator('.stage-heading #experimentTask')).toBeVisible();
+    expect(await page.locator('#experimentTask').evaluate(e=>parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(16);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    }
    const selected=course===1?3:course===2?0:3;
-   await page.locator('#chapterNav [data-chapter="'+selected+'"]').click();
-   await page.locator('#lessonComparison > summary').click();await expect(page.locator('#comparisonTable')).toBeVisible();
+   await chooseChapter(page,'#chapterNav [data-chapter="'+selected+'"]');
+   await page.locator('#theoryDetails > summary').click();await page.locator('#lessonComparison > summary').click();await expect(page.locator('#comparisonTable')).toBeVisible();
    expect(await page.locator('#comparisonTable tbody tr').count()).toBe(course===1?3:2);
    await page.locator('#lessonComparison > summary').click();
-   await page.locator('.story-tellback > details > summary').click();await expect(page.locator('#explainExample')).toBeVisible();
+   await page.locator('.reading-recap > summary').click();await page.locator('.story-tellback > details > summary').click();await expect(page.locator('#explainExample')).toBeVisible();await page.locator('.reading-recap > summary').click();
    if(course===1){
     await page.locator('#lessonComparison > summary').click();await page.locator('#input-structure').selectOption('FCC');await expect(page.locator('#lessonComparison')).toHaveJSProperty('open',true);await page.locator('#lessonComparison > summary').click();
     for(const [type,count]of [['BCC','8'],['FCC','12'],['HCP','12']]){await page.locator('#input-structure').selectOption(type);await expect(page.locator('#viewport')).toHaveAttribute('data-neighbors',count);await expect(page.locator('#stateLine')).toContainText(type);}
@@ -38,18 +41,18 @@ for(const [width,height]of [[1440,1000],[390,844]]){
     await page.locator('.lab-grid').screenshot({path:folder+'/hcp-'+width+'.png'});
     await page.locator('#input-structure').selectOption('BCC');await page.locator('.lab-grid').screenshot({path:folder+'/bcc-'+width+'.png'});
     await page.locator('#input-structure').selectOption('FCC');await page.locator('.lab-grid').screenshot({path:folder+'/fcc-'+width+'.png'});
-    await page.locator('#chapterNav [data-chapter="1"]').click();await expect(page.locator('#viewport')).not.toHaveAttribute('data-neighbors',/./);
-    await page.locator('#chapterNav [data-chapter="3"]').click();await page.locator('#input-structure').selectOption('HCP');
+    await chooseChapter(page,'#chapterNav [data-chapter="1"]');await expect(page.locator('#viewport')).not.toHaveAttribute('data-neighbors',/./);
+    await chooseChapter(page,'#chapterNav [data-chapter="3"]');await page.locator('#input-structure').selectOption('HCP');
    }else if(course===2){
     await expect(page.locator('#observation')).toContainText('산화피막');await page.screenshot({path:folder+'/ti-surface-'+width+'.png',fullPage:true});
-    await page.locator('#chapterNav [data-chapter="2"]').click();await page.locator('#input-ratio').focus();await page.keyboard.press('End');await expect(page.locator('#observation')).toContainText('12.00배');
+    await chooseChapter(page,'#chapterNav [data-chapter="2"]');await page.locator('#input-ratio').focus();await page.keyboard.press('End');await expect(page.locator('#observation')).toContainText('12.00배');
    }else{
     await page.locator('#input-mode').selectOption('superelastic');await page.locator('#input-load').focus();await page.keyboard.press('End');await page.keyboard.press('Home');await expect(page.locator('#stateLine')).toContainText('오스테나이트');
    }
    await page.locator('#viewport').scrollIntoViewIfNeeded();
    await expect(page.locator('#viewport')).toHaveAttribute('data-renderer','webgl');
    await page.screenshot({path:folder+'/lecture'+course+'-'+width+'.png',fullPage:true});
-   await page.locator('#theoryDetails > summary').click();await expect(page.locator('#lessonSources')).not.toBeEmpty();
+   if(!await page.locator('#theoryDetails').evaluate(e=>e.open))await page.locator('#theoryDetails > summary').click();await expect(page.locator('#lessonSources')).toBeVisible();await expect(page.locator('#lessonSources')).not.toBeEmpty();
    expect(await page.locator('button:visible').evaluateAll(es=>es.filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.textContent))).toEqual([]);
   }
   expect(errors).toEqual([]);expect(bad).toEqual([]);

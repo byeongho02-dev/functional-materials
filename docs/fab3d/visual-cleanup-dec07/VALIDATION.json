@@ -13,5 +13,20 @@
   "pageExceptions": 0,
   "staticBytes": 751266,
   "staticSHA256": "563224730d375ee2527ad2b2f4b5a3fd13a930b1028859eb42b7dee2606ce482",
-  "surfaceCaptureUnchanged": true
+  "surfaceCaptureUnchanged": true,
+  "mainIntegration": {
+    "base": "caea7e92176840ec88738f776f7f834d295543c9",
+    "approvedALEHead": "c0b195e2aa54bb2b5156a715dc5917710e3642d1",
+    "modelPassedDirectly": 59,
+    "preservationTestsPassedDirectly": 8,
+    "browserScope": {
+      "ale": 35,
+      "pages": 68
+    },
+    "mainPaths": 136,
+    "byteIdenticalToMain": 133,
+    "explicitGuardRevisions": 3,
+    "learningAndAssetsUnchanged": 68,
+    "finalResults": "PR #22 description and Checks"
+  }
 }

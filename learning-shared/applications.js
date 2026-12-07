@@ -43,8 +43,13 @@
     host.classList.toggle('ml-case-portrait', asset.width / asset.height < .85);
     host.classList.toggle('ml-case-wide', asset.width / asset.height > 2.6);
     host.dataset.case = id;
+    delete host.dataset.imageError;
+    const brief = item.reading;
+    const details = element('details');
+    details.append(element('summary', '사례의 원리·모형 대응·자료'));
+    const fullPart = element('p');
     const heading = element('header', '', 'ml-case-heading');
-    heading.append(element('p', item.type, 'ml-case-kicker'), element('h3', item.title));
+    heading.append(element('p', item.type, 'ml-case-kicker'), element('h3', brief?.title || item.title));
     host.append(heading);
     const grid = element('div', '', 'ml-case-grid');
     const figure = element('figure');
@@ -62,12 +67,15 @@
     }, { once: true });
     zoom.append(img); picture.append(zoom); figure.append(picture);
     const caption = element('figcaption');
-    caption.append(element('p', item.caption), element('p', '', 'ml-case-credit'));
+    caption.append(element('p', brief?.caption || item.caption), element('p', '', 'ml-case-credit'));
     const credit = caption.lastChild;
     credit.append(document.createTextNode(asset.author + ' · '), link(asset.license, asset.licenseURL), document.createTextNode(' · '), link('원본·출처 ↗', asset.source), document.createTextNode(' · '), link('자료 이용 기록', 'ASSET_CREDITS.md'));
     figure.append(caption);
     const prose = element('div', '', 'ml-case-prose');
-    prose.append(element('p', item.lead, 'ml-case-lead'), element('p', item.cause));
+    prose.append(element('p', item.lead, 'ml-case-lead'), element('p', brief?.connection || item.cause));
+    details.append(element('p', item.caption), element('p', item.cause));
+    const originalApplication = root.querySelector('#lessonApplication');
+    if (originalApplication) details.append(element('p', originalApplication.textContent));
     if (item.parts) {
       const parts = element('div', '', 'ml-case-parts');
       parts.setAttribute('role', 'group'); parts.setAttribute('aria-label', '실제 부위와 원리 모형 연결');
@@ -77,7 +85,8 @@
         const part = item.parts[index];
         for (const b of parts.children) b.setAttribute('aria-pressed', String(Number(b.dataset.part) === index));
         for (const b of picture.querySelectorAll('.ml-case-marker')) b.setAttribute('aria-pressed', String(Number(b.dataset.part) === index));
-        explanation.replaceChildren(element('h4', part.name), element('p', part.text));
+        explanation.replaceChildren(element('h4', part.name), element('p', part.brief || part.text));
+        fullPart.textContent = part.name + '：' + part.text;
         if (part.target) {
           const action = element('button', part.action); action.type = 'button';
           action.addEventListener('click', () => navigate(root, part.target)); explanation.append(action);
@@ -93,19 +102,21 @@
           marker.addEventListener('click', () => update(index)); picture.append(marker);
         }
       });
-      prose.append(parts, explanation); update(0);
+      prose.append(parts, explanation); details.append(fullPart); update(0);
     } else if (item.mapping) {
       const dl = element('dl', '', 'ml-case-mapping');
       for (const [a, b] of item.mapping) { const row = element('div'); row.append(element('dt', a), element('dd', b)); dl.append(row); }
-      prose.append(dl);
+      details.append(dl);
     }
-    prose.append(element('p', item.boundary, 'ml-case-boundary'));
+    prose.append(element('p', brief?.scope || item.boundary, 'ml-case-boundary'));
+    details.append(element('p', item.boundary));
     if (item.advanced) {
-      const details = element('details'); details.append(element('summary', '심화 · 실제 설계에서 더 따질 것'), element('p', item.advanced));
+      details.append(element('p', item.advanced));
       const refs = element('ul');
       for (const ref of item.refs || []) { const li = element('li'); li.append(link(ref[0], ref[1])); refs.append(li); }
-      details.append(refs); prose.append(details);
+      details.append(refs);
     }
+    prose.append(details);
     if (item.target) {
       const action = element('button', item.action || '이 원리를 기존 모형에서 보기'); action.type = 'button';
       action.addEventListener('click', () => navigate(root, item.target)); prose.append(action);
@@ -120,8 +131,9 @@
       const anchor = root.querySelector('[data-application-anchor]');
       if (!anchor) return;
       const host = element('section', '', 'ml-real-case'); host.setAttribute('aria-label', '실제 사례와 학습 모형의 연결');
-      anchor.before(host); entry = { host, key: null }; mounted.set(root, entry);
+      anchor.append(host); entry = { host, key: null }; mounted.set(root, entry);
     }
+    for (const intro of root.querySelectorAll('[data-application-intro]')) intro.hidden = !!config;
     if (entry.key === key) return;
     entry.key = key;
     render(root, entry.host, config, 'case-' + course + '-' + chapter);

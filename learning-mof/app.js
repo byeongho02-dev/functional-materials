@@ -163,6 +163,12 @@
     $('molecularControls').hidden=state.chapter>=3||state.chapter===1;$('componentChoices').hidden=state.chapter===1;
     $('molecularOptions').hidden=state.chapter>=3;$('explodeModel').closest('label').hidden=state.chapter===1||state.chapter===2&&state.step<3;
     for(const b of root.querySelectorAll('[data-focus]'))b.setAttribute('aria-pressed',String(state.focus===b.dataset.focus));
+    // Highlight the existing role definition alongside the selected 3D component.
+    const roleIndex = state.chapter === 0 ? {node:0,linker:1,pore:2}[state.focus] : state.chapter === 2 ? {node:0,linker:1}[state.focus] : undefined;
+    root.querySelectorAll('#chapterControls .core-facts > div').forEach((row,index)=>{
+      row.classList.toggle('is-current',index===roleIndex);
+      if(index===roleIndex)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current');
+    });
     for(const b of root.querySelectorAll('[data-representation]'))b.setAttribute('aria-pressed',String(state.representation===b.dataset.representation));
     const atomicColors=window.MOFMolecular?.colors;
     const colorSet=new Set(model.parts.map(p=>p.color)),legendColors={node:model.atomic?atomicColors.Zn:M.colors.blue,linker:model.atomic?atomicColors.C:M.colors.green,pore:M.colors.yellow,second:M.colors.purple,gas:M.colors.orange,oxygen:atomicColors?.O,hydrogen:atomicColors?.H};
@@ -201,7 +207,7 @@
     if(c===8)html='<div class="application-options" role="group" aria-label="MOF 활용 분야">'+M.applications.map((a,i)=>`<button type="button" data-application="${i}" aria-pressed="${state.application===i}">${a.name}</button>`).join('')+'</div><p id="applicationWhy" class="control-note"></p>';
     $('chapterControls').innerHTML=html;
     const extra=$('gasOptions');
-    if(extra){extra.classList.add('full-width-controls');root.querySelector('.chapter-expansion .model-caption').after(extra);}
+    if(extra){extra.classList.add('full-width-controls');$('gasControlsAnchor').after(extra);}
     results();
   }
   function results(){
@@ -217,6 +223,7 @@
       const diameter=100*Number(state.size);$('entryMolecule').style.width=diameter+'px';$('entryMolecule').style.height=diameter+'px';
       const entryText='같은 배율: 입구 폭 1에 대해 분자 지름 '+Number(state.size).toFixed(2)+'. '+(a.accessible?'이 모형에서는 통과 가능':'입구보다 커 통과 제한');
       $('entryFigure').setAttribute('aria-label',entryText);$('entryComparison').textContent=entryText+'. 단단한 입구와 구형 분자를 가정한 모식도이며 실제 분자 형태·골격 유연성은 생략합니다.';
+      html+='<p class="adsorption-meaning">'+(a.accessible?'입구 통과와 표면 친화력은 별개입니다. 이 모형은 다른 조건이 같으면 높은 압력·낮은 온도에서 표면 점유가 커집니다.':'분자가 입구보다 커 접근이 제한된 상태입니다. 표면 친화력이 커도 이 입구를 통과할 수는 없습니다.')+'</p>';
       $('gasAdvancedResults').textContent='다른 기체를 단독으로 넣었을 때: '+(b.coverage*100).toFixed(1)+'%. 혼합 기체의 선택도를 뜻하지 않습니다.';
     }
     if(c===8)$('applicationWhy').textContent=M.applications[state.application].why;
@@ -228,7 +235,7 @@
     const lesson=L.lessons[state.chapter];
     $('lessonAnalogy').textContent=lesson.analogy;$('analogyBoundary').textContent='비유의 범위 · '+lesson.boundary;
     $('experimentDetails').innerHTML=lesson.experiment.reduce((html,text,i)=>i%2===0?html+`<div><dt>${text}</dt><dd>${lesson.experiment[i+1]}</dd></div>`:html,'');
-    $('experimentGuide').hidden=state.chapter<3;$('experimentGuide').open=[3,4,5,7].includes(state.chapter);
+    $('experimentGuide').hidden=state.chapter<3;$('experimentGuide').open=false;
     $('quantityGuide').hidden=![3,4,6,7].includes(state.chapter);$('quantityGuide').open=false;
     $('practicalNote').textContent=lesson.practical||'';$('practicalNote').hidden=!lesson.practical;
   }
@@ -256,7 +263,7 @@
     state.chapter=M.clamp(index,0,M.chapters.length-1);state.step=0;state.phase=0;state.playing=false;lastTime=0;
     const c=M.chapters[state.chapter];
     const coreIndex=coreOrder.indexOf(state.chapter);
-    $('chapterKicker').textContent=coreIndex>=0?`기초 ${coreIndex+1} / 3`:`심화 ${advancedOrder.indexOf(state.chapter)+1} / 6`; $('chapterTitle').textContent=c.title;$('chapterKey').textContent=c.key;
+    $('chapterKicker').textContent=coreIndex>=0?`기초 ${coreIndex+1} / 3`:`심화 ${advancedOrder.indexOf(state.chapter)+1} / 6`; $('chapterTitle').textContent=c.title;window.MaterialsReading.rich($('chapterKey'),L.lessons[state.chapter].reading.key);$('originalChapterKey').textContent=c.key;window.MaterialsReading.flow($('readingFlow'),L.lessons[state.chapter].reading);$('readingTask').textContent=L.lessons[state.chapter].reading.task;$('readingScope').textContent=L.lessons[state.chapter].reading.scope;
     $('storyTitle').textContent=c.storyTitle;$('storyBridge').textContent=c.bridge;$('storyBridgeLabel').textContent=state.chapter===1?'처음의 질문으로 돌아오면':state.chapter===8?'이야기를 마치며':'다음 이야기로';$('storyContinue').hidden=state.chapter!==1;
     $('chapterExplanation').innerHTML=c.explanation;$('chapterNote').textContent=c.note;$('chapterNote').hidden=!c.note;$('chapterTheory').innerHTML=c.theory;$('chapterCaution').textContent=c.caution;$('theoryDetails').open=false;
     for(const b of root.querySelectorAll('[data-chapter]')){if(Number(b.dataset.chapter)===state.chapter)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');}
