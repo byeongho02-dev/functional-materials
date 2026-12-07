@@ -1,6 +1,6 @@
 # 변경 파일
 
-기준 main `d2df42d`와 검토 브랜치의 차이입니다. 테스트가 생성한 기존 preview 이미지와 ALE 생성물은 포함하지 않습니다.
+기준 main `d2df42d`와 검토 브랜치의 차이입니다. 테스트가 생성한 기존 preview 이미지와 ALE 생성물은 포함하지 않습니다. ALE의 물리·공정·렌더 코드는 바꾸지 않았으며, 이전 작업의 학습 UI 고정 검사 한 파일은 허용 UI 해시를 명시하도록 개정했습니다.
 
 - [AGENTS.md](../../AGENTS.md)
 - [README.md](../../README.md)
@@ -8,6 +8,7 @@
 - [assets/learning-common.css](../../assets/learning-common.css)
 - [docs/materials-ux-dec04/CHANGED-FILES.md](../../docs/materials-ux-dec04/CHANGED-FILES.md)
 - [docs/materials-ux-dec04/HCP-SCRIPTS.json](../../docs/materials-ux-dec04/HCP-SCRIPTS.json)
+- [docs/materials-ux-dec04/LEARNING-CHANGES.json](../../docs/materials-ux-dec04/LEARNING-CHANGES.json)
 - [docs/materials-ux-dec04/PRESERVATION.json](../../docs/materials-ux-dec04/PRESERVATION.json)
 - [docs/materials-ux-dec04/PROGRESS.md](../../docs/materials-ux-dec04/PROGRESS.md)
 - [docs/materials-ux-dec04/README.md](../../docs/materials-ux-dec04/README.md)
@@ -44,6 +45,7 @@
 - [learning-shared/reading.js](../../learning-shared/reading.js)
 - [learning-shared/ui.js](../../learning-shared/ui.js)
 - [package.json](../../package.json)
+- [tests/fab3d/preservation.test.mjs](../../tests/fab3d/preservation.test.mjs)
 - [tests/hydrogen.test.cjs](../../tests/hydrogen.test.cjs)
 - [tests/learning-dom.test.cjs](../../tests/learning-dom.test.cjs)
 - [tests/mof.test.cjs](../../tests/mof.test.cjs)

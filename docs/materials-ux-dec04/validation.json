@@ -27,7 +27,6 @@
       "duration_ms": 57767.123
     }
   ],
-  "immutable_path_count": 98,
   "hcp_inline_engine_hash_unchanged": true,
   "optional_dom_note": "Linkedom is not installed. The optional Linkedom DOM tests are skipped by the existing harness; actual Chromium tests cover DOM, keyboard, CSS and WebGL/fallback.",
   "log_sha256": {
@@ -37,5 +36,13 @@
     "dec07-model-tests.log": "705c09016d080e7c068abbc5be68e88c08846d40df65b344c9c9124fc847f843",
     "dec07-static-tests.log": "d51b3a8c5436cce07d843694e051f2ae2eb29503d4ef43cee35641d72b680cc3"
   },
-  "final_full_gate": "The review PR Actions runs npm run test:pages on the final head (63 Pages browser cases), in addition to its existing checks. Read the final result in the PR Checks."
+  "final_full_gate": "The review PR Actions runs npm run test:pages on the final head (63 Pages browser cases), in addition to its existing checks. Read the final result in the PR Checks.",
+  "checked_path_count": 98,
+  "original_unchanged_path_count": 97,
+  "test_guard_revision": "tests/fab3d/preservation.test.mjs; exact allowed UI revisions, no protected model/source/image overrides",
+  "cross_preservation_model_tests": {
+    "passed": 53,
+    "failed": 0,
+    "log_sha256": "082ed47cb395a8313fb59502658e9f9c7fac38809eedcfb47536234a26f9e747"
+  }
 }

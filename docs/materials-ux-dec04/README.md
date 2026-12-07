@@ -47,7 +47,7 @@ Chromium, 1440×1000 / 390×1000 CSS px, 같은 단원·초기 정지 상태, re
 
 ## 보존·과학적 검토
 
-[PRESERVATION.json](PRESERVATION.json)은 latest main의 ALE 전체 관련 코드·모형/렌더 엔진·원본 학술 content.js·기존 사례 이미지 등 98개 경로의 SHA-256을 고정합니다. HCP의 inline 수학·렌더 코드는 [별도 해시](HCP-SCRIPTS.json)로 고정합니다. 계산식·시뮬레이션 수치·입자/이벤트·3D 모델을 변경하지 않았습니다. ALE를 위해 새 스타일·스크립트를 로드하지 않습니다.
+[PRESERVATION.json](PRESERVATION.json)은 latest main의 ALE 전체 관련 코드·모형/렌더 엔진·원본 학술 content.js·기존 사례 이미지 등 98개 경로의 원래 SHA-256을 기록합니다. 그중 97개는 원본과 동일합니다. 이전 ALE 작업에서 학습 페이지까지 고정했던 `tests/fab3d/preservation.test.mjs` 한 파일은 이번 UI 개선과 충돌하여 검사 기준을 명시적으로 확장했습니다. [LEARNING-CHANGES.json](LEARNING-CHANGES.json)에 19개 허용 UI 파일의 이전/이후 해시와 새 표시 도우미의 해시를 고정하고, 그 외 학습 파일과 과학·모형·이미지 경로에는 예외를 허용하지 않습니다. 개정한 검사 코드 자체의 해시도 별도로 고정합니다. HCP의 inline 수학·렌더 코드는 [별도 해시](HCP-SCRIPTS.json)로 고정합니다. 계산식·시뮬레이션 수치·입자/이벤트·3D 모델을 변경하지 않았습니다. ALE를 위해 새 스타일·스크립트를 로드하지 않습니다.
 
 - 이상 격자 이웃 수/충진율과 실제 강도·연성의 구분을 유지합니다. 연결 보기와 기존 공간충진 보기의 설명을 일치시켰습니다.
 - Ti의 부식 피막, 생체적합성, 탄성률, 부품 강성, 병렬 하중 모형과 임상 해석은 구별합니다.
@@ -69,7 +69,10 @@ Chromium, 1440×1000 / 390×1000 CSS px, 같은 단원·초기 정지 상태, re
 | 수정 후 MOF 재검 | 8/8 통과 | 1440/390px 내용·조작·320px 폭, WebGL fallback, 1440/1100/900px 열 균형·48px/24px 여백 기준 |
 | 12월 7일 BCS 재검 | 4/4 통과 | 새 화면 밖 시작/키보드 검사 2개 + 기존 768/390px 전체 주제·7단계 회귀 2개 |
 | `node --check`·`git diff --check` | 통과 | 변경한 표시 JS 및 기존 EMI/BCS 스크립트 구문·공백 |
-| 보호 파일 SHA-256 | 98개 일치 | ALE·모형/렌더/원본 이론/이미지, HCP inline engine 별도 일치 |
+| 보호 파일 SHA-256 | 98개 확인: 97개 원본 동일, 보존 검사 코드 1개 명시적 개정 | ALE·모형/렌더/원본 이론/이미지와 HCP inline engine은 변경 없음 |
+| `npm run test:fab:model` | 53개 통과 | 기존 52개 유지 + UI 해시 예외가 보호 경로를 침범하지 않는 검사 추가 |
+
+첫 PR Actions에서는 위의 역사적 PR18 학습 페이지 고정 검사가 요청된 UI 변경을 막아 Pages 단계 전에 실패했습니다. 이를 삭제하거나 건너뛰지 않고, 정확한 허용 UI 해시와 보호 경로 금지 검사를 추가했습니다. ALE 모델·공정·렌더·인터록 코드는 변경하지 않았습니다.
 
 최종 검토 PR의 Actions는 수정된 동일 head에서 `npm run test:pages`(신규 검사 포함 63개 브라우저 항목)와 기존 검증을 다시 실행합니다. 최종 전수 실행 결과는 PR의 **Checks**에 연결되며, 개별 재검·로그 해시·확인 범위는 [validation.json](validation.json)에 있습니다.
 
@@ -84,7 +87,7 @@ Chromium, 1440×1000 / 390×1000 CSS px, 같은 단원·초기 정지 상태, re
 - 수소저장: `learning-hydrogen/index.html`, `content.js`, `app.js`의 표시·내용 배치 부분.
 - MOF: `learning-mof/index.html`, `learning.js`, `app.js`의 표시·접기 부분.
 - 전자기: `learning-electromagnetic/index.html`, `styles.css`, `cooper-pair.css`만 변경. `app.js`/`cooper-pair.js` 보존. 공통 표시 도우미는 재생 시작 시 화면 밖 장면을 보이게 하는 이벤트만 담당합니다.
-- 보조/검증/기록: `learning-hcp.html`의 markup, `tests/pages/group-a.spec.cjs`, `mof.spec.cjs`, `reading-ux.spec.cjs`, `tests/reading-preservation.test.cjs`, DOM 검사 로더 3개, `package.json`, `README.md`, `AGENTS.md`, 이 폴더.
+- 보조/검증/기록: `learning-hcp.html`의 markup, `tests/pages/group-a.spec.cjs`, `mof.spec.cjs`, `reading-ux.spec.cjs`, `tests/reading-preservation.test.cjs`, DOM 검사 로더 3개, 기존 `tests/fab3d/preservation.test.mjs`의 학습 UI 기준, `package.json`, `README.md`, `AGENTS.md`, 이 폴더.
 
 ## 확인 한계와 다음 검토
 

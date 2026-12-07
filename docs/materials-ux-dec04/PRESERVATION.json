@@ -100,5 +100,11 @@
     "tests/fab3d/vacuum.spec.cjs": "71df07aacc53537e252d7cda0aad9469bc30c49a1ad16808f83edce822a00a18",
     "tests/fab3d/vacuum.test.mjs": "935644d13df92d1391879379e6aae8317c84d87aee97e780e99e0823fc6767d3",
     "vite.fab.config.mjs": "fe537b0e5113bc5f8fc5562ac78151492dfeb5874c96fd91bc45e157b851b8be"
+  },
+  "reviewed_test_revision": {
+    "path": "tests/fab3d/preservation.test.mjs",
+    "before": "4858119c03d0ac6ce4170af8ffe2a79f7e08debe6f98b438450b897e79cd0f4e",
+    "after": "4bc1757d46b35c118763c60b9b10ecbbfd8bea5ea67b18fa8c1461630cb4ef3b",
+    "reason": "The previous ALE-only task froze all learning UI at PR18. The current authorized UX task pins only its 19 explicit UI revisions and added helper; every other learning hash and all science locks remain strict."
   }
 }
