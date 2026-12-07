@@ -163,5 +163,5 @@ body.learning-home :is(.number,.pills span,.theme .learn){font-size:.875rem}
 .visual-learning .pct-regions{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;line-height:1.7;color:var(--ml-muted);margin:8px 0 12px}
 .visual-learning .pct-regions>span{flex:1 1 180px}
 .visual-learning .pct-regions b{color:var(--ml-accent)}
-.visual-learning .reading-drive{margin:0;padding:12px 20px;font-size:16px;line-height:1.7;border-left:2px solid var(--ml-accent)}
+.visual-learning .reading-drive{margin:0;padding:0 20px;font-size:16px;line-height:1.7;border-left:2px solid var(--ml-accent)}
 .visual-learning .adsorption-meaning{grid-column:1/-1;font-size:16px;line-height:1.7;margin:8px 0 0;color:var(--ml-text)}

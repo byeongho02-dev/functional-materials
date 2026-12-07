@@ -73,7 +73,7 @@
     const progress=Math.round(hydride?(step===4?4+(1-u/4):u)/5*100:state.phase*100);$('sceneProgress').value=progress;text('progressValue',progress+'%');
     for(const [id,value]of [['gasPressureValue',state.pressure.toFixed(2)],['gasTemperatureValue',state.temperature.toFixed(2)],['compositionValue',state.composition.toFixed(2)],['damageValue',['초기','변화 시작','변화 뚜렷'][Math.min(2,Math.round(state.damage*2))]]])text(id,value);
     const d=M.drive(state);text('driveStatus',d.label);if($('driveStatus'))$('driveStatus').dataset.direction=d.direction;
-    $('driveMeaning').hidden=state.chapter!==3;text('driveMeaning',d.direction==='absorb'?'공급 압력이 평형 기준보다 높아 흡수에 유리합니다. 수소화물 형성 때 나오는 열을 제거해야 이 조건을 유지하기 쉽습니다.':d.direction==='release'?'공급 압력이 평형 기준보다 낮아 방출에 유리합니다. 수소화물을 분해하며 열을 받으므로 열 공급이 필요합니다.':'평형 기준과 가까우면 순흡수·순방출의 구동력이 작습니다. 온도는 평형 압력을 바꿉니다.');
+    $('driveMeaning').hidden=state.chapter!==3;text('driveMeaning',d.direction==='absorb'?'수소화물 형성은 열을 내므로 열을 제거해야 흡수를 이어 가기 쉽습니다.':d.direction==='release'?'수소화물 분해는 열을 받으므로 방출을 이어 가려면 열 공급이 필요합니다.':'평형 기준과 가까우면 순흡수·순방출의 구동력이 작습니다. 온도는 평형 압력을 바꿉니다.');
     for(const key of ['alloy','application','branch','method'])for(const b of root.querySelectorAll('[data-'+key+']'))b.setAttribute('aria-pressed',String(state[key]===b.dataset[key]));
     for(const card of root.querySelectorAll('.method-card'))card.setAttribute('aria-current',String(card.dataset.methodCard===state.method));
     if($('alloyDetail')){$('alloyDetail').textContent=C.alloys[state.alloy].text;text('alloyFocus',C.alloys[state.alloy].focus);}

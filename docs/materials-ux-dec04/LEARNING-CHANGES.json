@@ -9,7 +9,7 @@
     },
     "assets/learning-common.css": {
       "before": "0a18c0aa0062af32b6c7ee9e1913f6020d1ae17988c6471c294c67153f775726",
-      "after": "6cf130111836fe6c89151bfc52290a542d32f9501f84a57d30ebb57738b3f4b3"
+      "after": "f23bd89c080e7e32d76530f19681f37cc029ca30295e527eecfc47ff340633c1"
     },
     "learning-electromagnetic/cooper-pair.css": {
       "before": "71adf8a88dbb34794ae5ce48ece710a55148a60e56ea89db9ca6e6af3d1d1325",
@@ -29,7 +29,7 @@
     },
     "learning-hydrogen/app.js": {
       "before": "acfe95753ab3213ecaebd0bc04fc8d4cd05e220a7d27a631bfb7ebfb20b7dd59",
-      "after": "da927be9adf5245d61c9844269828416bb8804f4a78fbd808fdf3ed893e9d800"
+      "after": "f7c0d048a9b7ff72d78916dec7f1aae0beac8fbde36bcafc8c8a22e790c05d53"
     },
     "learning-hydrogen/content.js": {
       "before": "04789ecd40ebd1054fa39a7ab50ffa750940b2a8ee3a66f5b48c28384577093e",
