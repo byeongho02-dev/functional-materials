@@ -1,3 +1,4 @@
+const {chooseChapter}=require('./learning-nav.cjs');
 const {test,expect}=require('@playwright/test');
 
 for(const width of [1440,390])test('reading hierarchy preserves all lessons, theory and BCS stages at '+width,async({page})=>{
@@ -10,7 +11,7 @@ for(const width of [1440,390])test('reading hierarchy preserves all lessons, the
     const buttons=page.locator(root+' button[data-chapter]');await expect(buttons).toHaveCount(count);
     for(let i=0;i<count;i++){
       if(url.includes('mof')&&![0,1,2].includes(i))await page.locator('#advancedTopics').evaluate(e=>e.open=true);
-      await buttons.nth(i).click();
+      await chooseChapter(page,root+' button[data-chapter="'+i+'"]');
       const key=page.locator('#chapterKey'),model=page.locator('#viewport');
       await expect(key).toBeVisible();await expect(model).toBeVisible();
       expect(await key.evaluate(e=>parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(19);

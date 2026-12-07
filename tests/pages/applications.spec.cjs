@@ -1,3 +1,4 @@
+const {chooseChapter}=require('./learning-nav.cjs');
 const {test,expect}=require('@playwright/test');
 const fs=require('node:fs');
 const folder='preview/materials-quality';fs.mkdirSync(folder,{recursive:true});
@@ -21,7 +22,7 @@ for(const width of [1440,390])test('real case images, part mapping and existing 
       await expect(page.locator('#objectSelect')).toHaveValue('implant-member');await expect(page.locator('#viewport')).toBeFocused();
       await page.locator('.ml-case-marker[aria-label="주변 대퇴골"]').click();
       await page.getByRole('button',{name:'뼈가 받는 힘을 3D에서 보기'}).click();await expect(page.locator('#objectSelect')).toHaveValue('bone-member');
-      await page.locator('#chapterNav [data-chapter="1"]').click();await expect(page.locator('.ml-real-case')).toBeHidden();
+      await chooseChapter(page,'#chapterNav [data-chapter="1"]');await expect(page.locator('.ml-real-case')).toBeHidden();
     }
     if(id==='steel'){
       for(const structure of ['BCC','FCC','HCP']){

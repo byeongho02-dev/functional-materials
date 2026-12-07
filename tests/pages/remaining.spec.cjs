@@ -1,3 +1,4 @@
+const {chooseChapter}=require('./learning-nav.cjs');
 const {test,expect}=require('@playwright/test');
 for(const [width,height]of [[1440,1000],[1280,900],[768,1024],[390,844],[360,800]]){
   test('remaining lessons review: causal scenes, controls and layout at '+width,async({page})=>{
@@ -12,7 +13,7 @@ for(const [width,height]of [[1440,1000],[1280,900],[768,1024],[390,844],[360,800
     const labelFit=async()=>{await expect.poll(()=>page.locator('#objectLabels .object-label').evaluateAll(es=>{const boxes=es.map(e=>({...e.getBoundingClientRect().toJSON(),text:e.textContent})),bad=[];for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];if(a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)bad.push([a.text,b.text]);}return bad;})).toEqual([]);};
     await page.goto('/learning-hydrogen/index.html');await expect(page.locator('#viewport')).toHaveAttribute('data-renderer','webgl');
     for(let c=0;c<8;c++){
-      await page.locator('[data-chapter="'+c+'"]').click();await fits();
+      await chooseChapter(page,'[data-chapter="'+c+'"]');await fits();
       await expect(page.locator('#sceneLegend')).toContainText(c===0?'용기':'M · 금속 원자');
       if(c===0){for(const method of ['compressed','liquid','hydride']){await page.locator('[data-method="'+method+'"]').first().click();await expect(page.locator('#sceneModelName')).toContainText(method==='hydride'?'금속수소화물':method==='liquid'?'액체':'압축');await expect(page.locator('#sceneLegend')).toContainText(method==='hydride'?'M · 금속 원자':'용기');if(capture)await page.locator('#hydrogenLab .lab-grid').screenshot({path:'preview/remaining-review/hydrogen/'+size+'/storage-'+method+'.png'});}}
       if(c===7){await page.locator('#impurity').check();await page.locator('[data-step="3"]').click();await expect(page.locator('#viewport')).toHaveAttribute('data-inside-hydrogen','10');await expect(page.locator('#objectLabels')).toContainText('차단');await labelFit();const before=await page.locator('#objectLabels').innerHTML();await page.locator('#viewport').focus();await page.keyboard.press('ArrowRight');await expect.poll(()=>page.locator('#objectLabels').innerHTML()).not.toBe(before);await labelFit();await page.keyboard.press('Home');}
@@ -24,7 +25,7 @@ for(const [width,height]of [[1440,1000],[1280,900],[768,1024],[390,844],[360,800
     await page.locator('[data-focus="linker"]').click();await expect(page.locator('#sceneWhy')).toContainText('카복실레이트');
     await page.locator('#advancedTopics').evaluate(el=>el.open=true);
     for(let c=0;c<9;c++){
-      await page.locator('[data-chapter="'+c+'"]').click();await fits();
+      await chooseChapter(page,'[data-chapter="'+c+'"]');await fits();
       if(c===7){
         await page.locator('#gasOptions').evaluate(el=>el.open=true);await input('gasSize',1.3);await expect(page.locator('#entryComparison')).toContainText('통과 제한');await expect(page.locator('#liveResults')).toContainText('0.0%');
         await input('gasSize',.65);await input('gasPressure',1);await page.locator('#nextScene').click();await expect(page.locator('#componentReadout')).toContainText('교환');

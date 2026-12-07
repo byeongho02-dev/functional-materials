@@ -1,3 +1,4 @@
+const {chooseChapter}=require('./learning-nav.cjs');
 const {test,expect}=require('@playwright/test');
 test('ALE remains usable after leaving and returning through browser history',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -22,9 +23,9 @@ for(const [width,height]of [[1440,1000],[390,844]])test('platform audit causal r
   await page.goto('/learning-lecture1.html#chapter-4');await expect(page.locator('#links a[href="learning-hcp.html"]')).toBeVisible();await page.locator('#links a[href="learning-hcp.html"]').click();await expect(page).toHaveURL(/learning-hcp.html/);await page.locator('[data-layer="B"]').click();await expect(page.locator('#hint')).toContainText('B층');await page.locator('#viewport').focus();const hcpBefore=await page.locator('#model').evaluate(c=>c.toDataURL());await page.keyboard.press('ArrowRight');expect(await page.locator('#model').evaluate(c=>c.toDataURL())).not.toBe(hcpBefore);await page.keyboard.press('Home');await page.goBack();
   await page.goto('/learning-lecture2.html#chapter-1');await expect(page.locator('#chapterWhy')).toContainText('생체적합성');await shot('biocompatibility','#lectureLab');
   await page.goto('/learning-lecture3.html#chapter-7');await page.locator('#input-biasSpring').uncheck();await page.locator('#input-constrained').check();await input('input-temperature',.95);await input('input-temperature',.15);await page.locator('#input-constrained').uncheck();await expect(page.locator('#metrics')).toContainText('0.00 a.u.');await fit();await shot('sma-history','#lectureLab');
-  await page.locator('[data-chapter="5"]').click();await page.locator('#input-application').selectOption('robot');await input('input-temperature',.95);await fit();await shot('sma-robot','#lectureLab');
+  await chooseChapter(page,'[data-chapter="5"]');await page.locator('#input-application').selectOption('robot');await input('input-temperature',.95);await fit();await shot('sma-robot','#lectureLab');
   await page.goto('/learning-hydrogen/index.html#chapter-3');await page.locator('[data-step="1"]').click();await expect(page.locator('#observation')).toContainText('해리 흡착');await shot('hydrogen-adsorption','#hydrogenLab .lab-grid');
-  await page.goto('/learning-mof/index.html');await page.locator('#advancedTopics').evaluate(el=>el.open=true);await page.locator('[data-chapter="5"]').click();await page.locator('#interpenetration').check();await page.locator('#viewSettings').evaluate(el=>el.open=true);await page.locator('#previousScene').click();await expect(page.locator('#sceneWhy')).toContainText('두 연결망');await page.locator('#interpenetration').uncheck();await page.locator('#nextScene').click();await page.locator('#nextScene').click();await expect(page.locator('#sceneWhy')).toContainText('연결망 하나');await fit();await shot('mof-network-state','#mofLab .lab-grid');
+  await page.goto('/learning-mof/index.html');await page.locator('#advancedTopics').evaluate(el=>el.open=true);await chooseChapter(page,'[data-chapter="5"]');await page.locator('#interpenetration').check();await page.locator('#viewSettings').evaluate(el=>el.open=true);await page.locator('#previousScene').click();await expect(page.locator('#sceneWhy')).toContainText('두 연결망');await page.locator('#interpenetration').uncheck();await page.locator('#nextScene').click();await page.locator('#nextScene').click();await expect(page.locator('#sceneWhy')).toContainText('연결망 하나');await fit();await shot('mof-network-state','#mofLab .lab-grid');
   await page.goto('/learning-electromagnetic/index.html#cooper-lab');await page.locator('#superConditions').evaluate(el=>el.open=true);await expect(page.locator('#superConditions')).toContainText('임계전류');await fit();await shot('super-conditions','#superConditions');
   await page.goto('/ale-v092-fab.html');await page.waitForFunction(()=>window.__fab?.ready);await page.locator('#viewport').scrollIntoViewIfNeeded();if(await page.evaluate(()=>window.__fab.clock.playing))await page.locator('#play').click();
   // PR15 adds an independently running vacuum model. Freeze both before the idle-render assertion.
@@ -44,7 +45,7 @@ test('platform audit memory reuse after repeated lesson navigation',async({page}
     for(let cycle=0;cycle<3;cycle++){
       for(let chapter=0;chapter<8;chapter++){
         const beforeDraws=Number(await page.locator('#viewport').getAttribute('data-draws'));
-        await page.locator('#chapterNav [data-chapter="'+chapter+'"]').click();await page.locator('#viewport').scrollIntoViewIfNeeded();
+        await chooseChapter(page,'#chapterNav [data-chapter="'+chapter+'"]');await page.locator('#viewport').scrollIntoViewIfNeeded();
         await expect.poll(()=>page.locator('#viewport').getAttribute('data-draws').then(Number)).toBeGreaterThan(beforeDraws);
         await expect(page.locator('#viewport')).toHaveAttribute('data-chapter',String(chapter));
         await expect.poll(()=>page.locator('#viewport').getAttribute('data-geometry-count').then(Number)).toBeGreaterThan(0);
