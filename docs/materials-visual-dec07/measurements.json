@@ -1414,5 +1414,6 @@
       }
     ],
     "errors": []
-  }
+  },
+  "final_hydrogen_layout": "Controls moved before process card; same paused state and viewport conditions, captured again after final correction."
 }

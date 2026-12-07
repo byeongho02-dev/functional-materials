@@ -42,7 +42,7 @@ Chromium, 1440/390 × 1000 CSS px, reduced motion, 같은 초기 단원·조건�
 
 ## 실제 브라우저 전후 화면
 
-같은 1000px 높이의 첫 화면 원본입니다.
+같은 1000px 높이의 첫 화면 원본입니다. 최종 수소 조작 배치는 [PC](screenshots/hydrogen-1440-after.png) / [모바일](screenshots/hydrogen-390-after.png)에서도 볼 수 있습니다.
 
 | 단원 | PC 전 / 후 | 모바일 전 / 후 |
 |---|---|---|

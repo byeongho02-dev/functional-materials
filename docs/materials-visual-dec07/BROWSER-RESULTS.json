@@ -1,0 +1,431 @@
+{
+  "scope": "Initial full 67-case run plus 11 focused tests after correction; not a single all-green full run",
+  "initial": {
+    "startTime": "2026-12-07T02:15:45.245Z",
+    "duration": 1449661.9319999998,
+    "expected": 65,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  },
+  "after_correction": {
+    "startTime": "2026-12-07T02:41:41.777Z",
+    "duration": 174488.309,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unique_cases": 68,
+  "passed_unique_cases": 68,
+  "cases": [
+    {
+      "file": "applications.spec.cjs",
+      "title": "real case images, part mapping and existing models at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "applications.spec.cjs",
+      "title": "real case images, part mapping and existing models at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "applications.spec.cjs",
+      "title": "real-case links and space filling remain usable with WebGL disabled and keyboard input",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "group-a.spec.cjs",
+      "title": "Group A teaching flow and controls remain connected at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "group-a.spec.cjs",
+      "title": "Group A teaching flow and controls remain connected at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "group-a.spec.cjs",
+      "title": "HCP layer exploration also works in the existing software 3D fallback",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "homepage.spec.cjs",
+      "title": "homepage opens the published ICP page and preserves learning at 1440×900",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "homepage.spec.cjs",
+      "title": "homepage opens the published ICP page and preserves learning at 390×844",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "homepage.spec.cjs",
+      "title": "the published static entry retains the no-WebGL software fallback",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "homepage.spec.cjs",
+      "title": "published vacuum deep link runs the new equipment controls without remote assets",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "hydrogen.spec.cjs",
+      "title": "hydrogen lecture, conserved atoms and responsive controls at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:41:41.777Z"
+    },
+    {
+      "file": "hydrogen.spec.cjs",
+      "title": "hydrogen lecture, conserved atoms and responsive controls at 1280",
+      "status": "passed",
+      "phase": "2026-12-07T02:41:41.777Z"
+    },
+    {
+      "file": "hydrogen.spec.cjs",
+      "title": "hydrogen lecture, conserved atoms and responsive controls at 768",
+      "status": "passed",
+      "phase": "2026-12-07T02:41:41.777Z"
+    },
+    {
+      "file": "hydrogen.spec.cjs",
+      "title": "hydrogen lecture, conserved atoms and responsive controls at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:41:41.777Z"
+    },
+    {
+      "file": "hydrogen.spec.cjs",
+      "title": "hydrogen lecture, conserved atoms and responsive controls at 360",
+      "status": "passed",
+      "phase": "2026-12-07T02:41:41.777Z"
+    },
+    {
+      "file": "hydrogen.spec.cjs",
+      "title": "hydrogen no-WebGL fallback, reduced motion and hidden-page suspension",
+      "status": "passed",
+      "phase": "2026-12-07T02:41:41.777Z"
+    },
+    {
+      "file": "integration.spec.cjs",
+      "title": "six themes and existing course interactions at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "integration.spec.cjs",
+      "title": "six themes and existing course interactions at 1280",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "integration.spec.cjs",
+      "title": "six themes and existing course interactions at 768",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "integration.spec.cjs",
+      "title": "six themes and existing course interactions at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "integration.spec.cjs",
+      "title": "six themes and existing course interactions at 360",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "learning-style.spec.cjs",
+      "title": "electromagnetic learning style across the hub and all lessons at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "learning-style.spec.cjs",
+      "title": "electromagnetic learning style across the hub and all lessons at 768",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "learning-style.spec.cjs",
+      "title": "electromagnetic learning style across the hub and all lessons at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "learning-style.spec.cjs",
+      "title": "electromagnetic learning style across the hub and all lessons at 360",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 1 all eight units at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 1 all eight units at 1280",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 1 all eight units at 768",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 1 all eight units at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 1 all eight units at 360",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 2 all eight units at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 2 all eight units at 1280",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 2 all eight units at 768",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 2 all eight units at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 2 all eight units at 360",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 3 all eight units at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 3 all eight units at 1280",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 3 all eight units at 768",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 3 all eight units at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "lecture 3 all eight units at 360",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "all lectures retain model, selection and controls without WebGL",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "lectures.spec.cjs",
+      "title": "200 percent equivalent reflow, keyboard and visible-scene suspend/resume",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "mof.spec.cjs",
+      "title": "MOF foundations and molecular views at 1440x1000",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "mof.spec.cjs",
+      "title": "MOF foundations and molecular views at 390x844",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "mof.spec.cjs",
+      "title": "MOF streamlined lessons and experiment guidance at 1440x1000",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "mof.spec.cjs",
+      "title": "MOF streamlined lessons and experiment guidance at 390x844",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "mof.spec.cjs",
+      "title": "molecular controls remain usable without WebGL",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "mof.spec.cjs",
+      "title": "MOF chapter columns stay balanced at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "mof.spec.cjs",
+      "title": "MOF chapter columns stay balanced at 1100",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "mof.spec.cjs",
+      "title": "MOF chapter columns stay balanced at 900",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "platform-audit.spec.cjs",
+      "title": "ALE remains usable after leaving and returning through browser history",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "platform-audit.spec.cjs",
+      "title": "platform audit causal regressions and readable theory at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "platform-audit.spec.cjs",
+      "title": "platform audit causal regressions and readable theory at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "platform-audit.spec.cjs",
+      "title": "platform audit memory reuse after repeated lesson navigation",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "reading-ux.spec.cjs",
+      "title": "reading hierarchy preserves all lessons, theory and BCS stages at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "reading-ux.spec.cjs",
+      "title": "reading hierarchy preserves all lessons, theory and BCS stages at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "reading-ux.spec.cjs",
+      "title": "BCS playback reveals the scene before starting from lower controls at 768",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "reading-ux.spec.cjs",
+      "title": "BCS playback reveals the scene before starting from lower controls at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "remaining.spec.cjs",
+      "title": "remaining lessons review: causal scenes, controls and layout at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "remaining.spec.cjs",
+      "title": "remaining lessons review: causal scenes, controls and layout at 1280",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "remaining.spec.cjs",
+      "title": "remaining lessons review: causal scenes, controls and layout at 768",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "remaining.spec.cjs",
+      "title": "remaining lessons review: causal scenes, controls and layout at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "remaining.spec.cjs",
+      "title": "remaining lessons review: causal scenes, controls and layout at 360",
+      "status": "passed",
+      "phase": "2026-12-07T02:15:45.245Z"
+    },
+    {
+      "file": "visual-learning.spec.cjs",
+      "title": "visual meanings follow existing crystal, load, phase and MOF outputs at 1440",
+      "status": "passed",
+      "phase": "2026-12-07T02:41:41.777Z"
+    },
+    {
+      "file": "visual-learning.spec.cjs",
+      "title": "visual meanings follow existing crystal, load, phase and MOF outputs at 390",
+      "status": "passed",
+      "phase": "2026-12-07T02:41:41.777Z"
+    },
+    {
+      "file": "visual-learning.spec.cjs",
+      "title": "mobile native chapter menu supports keyboard and restores desktop navigation",
+      "status": "passed",
+      "phase": "2026-12-07T02:41:41.777Z"
+    },
+    {
+      "file": "visual-learning.spec.cjs",
+      "title": "PCT meaning labels preserve the exact reviewed curves and current points",
+      "status": "passed",
+      "phase": "2026-12-07T02:41:41.777Z"
+    },
+    {
+      "file": "hydrogen-view.spec.cjs",
+      "title": "hydrogen controls stay beside the scene and lower playback reveals it without altering pause",
+      "status": "passed",
+      "phase": "2026-12-07T02:41:41.777Z"
+    }
+  ]
+}
