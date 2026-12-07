@@ -1,6 +1,6 @@
 # 학습 화면·시각적 전달력 개선
 
-PR #20이 미병합인 상태를 확인하고 검증된 `9116ceb`에서 별도 브랜치를 만들었습니다. 검토 PR은 [#21](https://github.com/byeongho02-dev/functional-materials/pull/21)이며, base는 `codex/materials-reading-ux-dec04`입니다. 기존 읽기 개선 위에 이번 차이만 검토할 수 있습니다. main 및 공개 GitHub Pages는 변경하지 않습니다.
+PR #20이 미병합인 상태를 확인하고 검증된 `9116ceb`에서 별도 브랜치를 만들었습니다. 검토 PR은 [#21](https://github.com/byeongho02-dev/functional-materials/pull/21)이며, base는 `codex/materials-reading-ux-dec04`입니다. 기존 읽기 개선 위에 이번 차이만 검토할 수 있습니다. 검토 단계에서는 main과 공개 GitHub Pages를 보류했습니다. 2026-12-07 사용자 배포 승인에 따라 PR #21의 대상을 main으로 변경하고 최종 CI와 공개 반영을 진행합니다.
 
 검토용 실행 미리보기: https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/index.html#learning (소유자 전용). 배포된 소스 커밋과 검사 기록은 미리보기의 `/source.json`, `/validation.json`에서 확인합니다.
 
