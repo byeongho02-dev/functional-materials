@@ -1,0 +1,20 @@
+{
+  "base": "d2df42d3b28c456ed50ffd2b9dd01691dec6b10b",
+  "annulusRaySamples": 112,
+  "rayHitsAbovePlate": 27,
+  "waferLineObjects": 1,
+  "componentShapeSHA256": {
+    "body": "3f42c76a89462d5c4774ac5d527b6af35cb586faad1178e8997120812746af1c",
+    "liner": "d4c7d8456a19114419ce59946b98a9ef40a0104b273a9f5db367bf46e76305e6",
+    "coil": "54d430b09a9bf52b100ee84a26bd68384282c3915f05ccf0a3ff5b13c345a27b",
+    "window": "f2c672b1610903204241e0de063d72602701594444c44098d522da44679e99f7",
+    "gas": "912da9d284f3b1c04ddacee313283e39e170bd802f7040d317ce4bed9f305ee2",
+    "esc": "bb7fac2a817a448588419dbd8a1701e54402f3e2e2cc7bd487a9eea8e9d0ca21",
+    "focus": "7371604ced1c39d473aace0c8699be2cd06bf200e1d86179482b734f6c8bc285",
+    "wafer": "5e090b2a351819751c7494195bd4f4e6cf86b1b0ebe7bc520781327763303525",
+    "slit": "a6815b3ba13a49d9a3ce2bcb439e2074870bd3e7eec3a77fd551ead0fff060ea",
+    "exhaust": "d8632e90c68c45edb83875a145afaa0aa3d09de5822fb40831a8a4dcaf7de0f1",
+    "pump": "f586d11eabe7f0dcb5c69f48749b6e3c1eb6b12af874fd98d247aed2f5e590b2",
+    "bias": "e597c907fa9ce13bc2a1faddbdc9e75a3b31225c0292237d46dd3da3da3cf26d"
+  }
+}
