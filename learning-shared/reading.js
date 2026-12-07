@@ -78,8 +78,9 @@
       bar([q.boneForce / q.totalForce * 100, q.implantForce / q.totalForce * 100], [g.LearningGeometry.colors.green, g.LearningGeometry.colors.load], ['뼈', '임플란트']);
     } else {
       const values = output.metrics.slice(0, 2).map(pair => parseFloat(pair[1]));
-      meaning.textContent = state.mode === 'superelastic' ? '현재 상 분율과 형상을 함께 보세요. 적절한 온도에서 하중으로 생긴 마르텐사이트가 제하 때 되돌아가는 경로입니다.' : '현재 상 분율과 와이어·코일 형상을 함께 보세요. 가열 회복과 냉각 시 복귀는 하중·편향·구속 이력에 따라 달라집니다.';
-      bar(values, [g.LearningGeometry.colors.metal, g.LearningGeometry.colors.phase], ['오스테나이트', '마르텐사이트 · 모형 분율']);
+      const phaseState = model.derive(state);
+      meaning.textContent = state.mode === 'superelastic' ? (phaseState.superelasticValid ? '하중으로 생긴 마르텐사이트가 제하 때 되돌아갑니다. 상 분율 막대와 와이어의 휨을 함께 비교하세요.' : '현재 온도는 이 모형의 초탄성 범위 밖입니다. 하중을 제거하는 조작과 가열 회복은 서로 다릅니다.') : state.chapter === 6 ? (state.constrained ? '상은 바뀌어도 고정 구속이 코일의 길이 변화를 막습니다. 상 분율과 상대 변위를 구분해 보세요.' : state.biasSpring ? '가열 시 역변태로 코일이 수축합니다. 냉각 시에는 편향 스프링의 외력이 다시 늘립니다.' : '가열 회복 뒤 냉각만으로 원래 길이가 돌아오지는 않습니다. 편향 스프링 유무를 비교하세요.') : '내부 상과 전체 형상은 다른 정보입니다. 저온에서 방향 영역이 재배열되면 변형이 남고, 가열 역변태로 회복될 수 있습니다.';
+      bar(values, [g.LearningGeometry.colors.electron, g.LearningGeometry.colors.load], ['오스테나이트', '마르텐사이트 · 모형 분율']);
     }
   }
   g.MaterialsReading = { rich, flow, updatePicker, resultFeedback };
