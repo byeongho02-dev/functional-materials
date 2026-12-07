@@ -290,6 +290,8 @@
 };
   const scope=(n,i)=>n===1?(i===1||i===2?'Bohr 교육 모형 · 실제 전자 궤적이 아닙니다.':i===3?'이상 격자 · 이웃 수·충진율은 전체 배열 기준입니다.':'구조·결합의 교육 모형 · 실제 제품 성능을 계산하지 않습니다.'):n===2?(i===2||i===3?'같은 변형의 병렬 부재 예시 · 임상 응력 해석이 아닙니다.':i===4?'선형 탄성 예시 · 파괴강도를 뜻하지 않습니다.':i===6||i===7?'복셀 기공 모형 · 실제 Ti 조직이나 임상 결과가 아닙니다.':'교육용 장치·변형 모형 · 생체적합성이나 수명을 예측하지 않습니다.'):'구조·변태의 정성 모형 · 실제 온도·응력·수명값을 예측하지 않습니다.';
   for(const [n,items] of Object.entries(reading))items.forEach((r,i)=>{courses[n].lessons[i].reading={key:r[0],flow:r[1],task:r[2],kind:r[3]||'process',scope:scope(Number(n),i)};});
+  courses[1].lessons[3].reading.flow=['배위수 · 가장 가까운 이웃 수','원자충진율 · 원자 구가 채우는 부피 비율','적층 · 원자층의 반복 순서'];
+  courses[2].lessons[2].reading.flow=['재료의 탄성계수 E','단면·길이와 함께 부품 강성 결정','하중 분담 → 뼈의 기계적 자극'];
   courses[1].lessons[3].reading.title='재료 분류와 BCC·FCC·HCP 결정구조';
   const api = { sources, courses };
   if (typeof module === 'object' && module.exports) module.exports = api;

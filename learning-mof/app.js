@@ -163,6 +163,12 @@
     $('molecularControls').hidden=state.chapter>=3||state.chapter===1;$('componentChoices').hidden=state.chapter===1;
     $('molecularOptions').hidden=state.chapter>=3;$('explodeModel').closest('label').hidden=state.chapter===1||state.chapter===2&&state.step<3;
     for(const b of root.querySelectorAll('[data-focus]'))b.setAttribute('aria-pressed',String(state.focus===b.dataset.focus));
+    // Highlight the existing role definition alongside the selected 3D component.
+    const roleIndex = state.chapter === 0 ? {node:0,linker:1,pore:2}[state.focus] : state.chapter === 2 ? {node:0,linker:1}[state.focus] : undefined;
+    root.querySelectorAll('#chapterControls .core-facts > div').forEach((row,index)=>{
+      row.classList.toggle('is-current',index===roleIndex);
+      if(index===roleIndex)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current');
+    });
     for(const b of root.querySelectorAll('[data-representation]'))b.setAttribute('aria-pressed',String(state.representation===b.dataset.representation));
     const atomicColors=window.MOFMolecular?.colors;
     const colorSet=new Set(model.parts.map(p=>p.color)),legendColors={node:model.atomic?atomicColors.Zn:M.colors.blue,linker:model.atomic?atomicColors.C:M.colors.green,pore:M.colors.yellow,second:M.colors.purple,gas:M.colors.orange,oxygen:atomicColors?.O,hydrogen:atomicColors?.H};

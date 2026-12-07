@@ -108,3 +108,46 @@ body.learning-home :is(.number,.pills span,.theme .learn){font-size:.875rem}
 .reading-ux.materials-lab-page .reading-recap .story-bridge{margin:12px 0;padding:0;border:0}
 .reading-ux.materials-lab-page .ml-real-case figcaption p{font-size:13px;line-height:1.7}
 .reading-ux.materials-lab-page .ml-real-case .ml-case-boundary{font-size:14px;line-height:1.7}
+
+/* PR20 follow-up: space comes from duplicate headings/margins, never smaller type. */
+.visual-learning.reading-ux.materials-lab-page :is(.learning-header,.site-header){min-height:64px;padding-top:8px!important;padding-bottom:8px!important}
+.visual-learning.reading-ux.materials-lab-page :is(.hero,.course-hero){padding:12px 0 8px}
+.visual-learning.reading-ux.materials-lab-page :is(.hero,.course-hero)>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px}
+.visual-learning.reading-ux.materials-lab-page :is(.hero,.course-hero) h1{margin:0}
+.visual-learning.reading-ux.materials-lab-page .reading-course-scope{margin:0}
+.visual-learning.reading-ux.materials-lab-page .reading-course-scope[open]{flex-basis:100%}
+.visual-learning.reading-ux.materials-lab-page .outline{margin:8px 0 12px}
+.visual-learning.reading-ux.materials-lab-page #chapterPosition{margin:8px 0 4px}
+.visual-learning.reading-ux.materials-lab-page :is(.chapter-heading){margin:12px 0 10px}
+.visual-learning.reading-ux.materials-lab-page #chapterTitle{margin:4px 0 8px}
+.visual-learning.reading-ux.materials-lab-page #chapterKey{margin:8px 0 12px}
+.visual-learning.reading-ux.materials-lab-page .story-principle{margin:8px 0}
+.visual-learning.reading-ux.materials-lab-page .story-principle>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.visual-learning.reading-ux.materials-lab-page .reading-flow{margin:8px 0 12px}
+.visual-learning.reading-ux.materials-lab-page .stage-heading .story-experiment{display:block;flex:1;margin:0;padding:0;border:0}
+.visual-learning.reading-ux.materials-lab-page .stage-heading .story-experiment>strong{display:none}
+.visual-learning.reading-ux.materials-lab-page .stage-heading .story-experiment p{font-size:16px;line-height:1.7}
+.visual-learning .chapter-picker{border:0;margin:0;padding:0}
+.visual-learning .chapter-picker>summary{min-height:44px;padding:8px 12px;font-size:16px;color:var(--ml-text);cursor:pointer}
+.visual-learning #chapterPickerCurrent{margin-left:12px;color:var(--ml-accent)}
+.visual-learning .reading-results[hidden]{display:none}
+.visual-learning .reading-results{margin:12px 0;padding:12px 0;border-top:1px solid var(--ml-line)}
+.visual-learning .result-meaning{font-size:16px;line-height:1.7;margin:0 0 10px;color:var(--ml-text)}
+.visual-learning #readingResults .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;background:transparent;border:0}
+.visual-learning #readingResults .metric{padding:6px 0;border:0;border-top:1px solid var(--ml-line);background:transparent}
+.visual-learning #readingResults .metric dt{font-size:14px;line-height:1.65}
+.visual-learning #readingResults .metric dd{font-size:18px;line-height:1.6;margin:4px 0}
+.visual-learning .meaning-bar{display:flex;width:100%;height:12px;border-radius:3px;overflow:hidden;background:var(--ml-line)}
+.visual-learning .meaning-bar>span{height:100%;flex-shrink:0}
+.visual-learning .meaning-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0;font-size:14px;line-height:1.6}
+.visual-learning .meaning-legend>span{border-left:3px solid;padding-left:7px}
+.visual-learning .result-note{font-size:14px;line-height:1.7;color:var(--ml-muted);margin:8px 0}
+.visual-learning .stacking-comparison p{display:flex;gap:4px;align-items:center;font-size:14px;margin:6px 0;color:var(--ml-muted)}
+.visual-learning .stacking-comparison .is-current{color:var(--ml-text);font-weight:650}
+.visual-learning .stacking-comparison span{display:inline-grid;place-items:center;min-width:22px;min-height:22px;border-radius:50%;border:1px solid var(--ml-line)}
+.visual-learning [data-layer-symbol=A]{color:#71dfe5}.visual-learning [data-layer-symbol=B]{color:#ffae8b}.visual-learning [data-layer-symbol=C]{color:#bd9bff}
+@media(min-width:761px){.visual-learning .chapter-picker>summary{display:none}}
+@media(min-width:1280px){.visual-learning.reading-ux.materials-lab-page .chapter-picker #chapterNav{grid-template-columns:repeat(8,minmax(0,1fr))}.visual-learning.reading-ux.materials-lab-page .chapter-picker #chapterNav button{padding:10px 8px;gap:5px}}
+@media(max-width:760px){.visual-learning .chapter-picker{border-block:1px solid var(--ml-line)}.visual-learning .chapter-picker #chapterNav{border:0}.visual-learning.reading-ux.materials-lab-page #mofLearning #chapterNav{grid-template-columns:repeat(3,minmax(0,1fr))}.visual-learning.reading-ux.materials-lab-page #mofLearning #chapterNav button{padding:10px 8px;display:block}.visual-learning.reading-ux.materials-lab-page :is(.hero,.course-hero)>div{display:block}.visual-learning.reading-ux.materials-lab-page .reading-course-scope{margin-top:6px}}
+
+.visual-learning #chapterControls .core-facts>div.is-current{border-left:3px solid var(--ml-accent);padding-left:10px;background:rgba(113,223,229,.06)}
