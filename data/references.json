@@ -110,7 +110,8 @@
       ],
       "findings": [
         "RGM의 mesh를 통한 선택적 라디칼 공급으로 Si ALE를 수행했다. 약 0.11 nm/cycle과 5–30 s 노출 구간의 유사 EPC를 보고했다.",
-        "7 V는 바이어스 전압이며 이온 에너지나 보편적 스퍼터링 임계값이 아니다. 30 s/5 s 시간 비율로 k_ads가 6배라고 결정할 수 없다."
+        "7 V는 바이어스 전압이며 이온 에너지나 보편적 스퍼터링 임계값이 아니다. 30 s/5 s 시간 비율로 k_ads가 6배라고 결정할 수 없다.",
+        "Figure 4 본문의 Cl2 압력은 0.4 Pa, Figure 6 본문은 4 Pa로 표기되어 있다. 원문 표기 차이를 임의 통일하지 않고 40-cycle 조건을 별도 확인해야 한다."
       ],
       "simulatorUse": [
         "Phase 2 Si/Cl2 방법론 및 추후 조건별 benchmark 후보; 아직 계수/데이터셋으로 사용하지 않음"
@@ -133,7 +134,8 @@
         ]
       },
       "extractionLocations": [
-        "Experimental methods; Results, Figures 3–5; Abstract (40 cycles)"
+        "Experimental methods; Results, Figures 3–5; Abstract (40 cycles)",
+        "Results, Figure 6 (Cl2 pressure text differs from Figure 4)"
       ],
       "rights": {
         "licenseURL": "https://creativecommons.org/licenses/by/4.0/",

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import * as THREE from 'three';
+import research from '../approved-research-foundation.cjs';
 import { createChamber } from '../../src/fab3d/chamber.js';
 import { EQUIPMENT_LAYOUT as L } from '../../src/fab3d/equipment-layout.js';
 const root = new URL('../../', import.meta.url);
@@ -105,7 +106,7 @@ test('transparent shells preserve depth policy and restore opaque materials with
   } finally { chamber.dispose(); }
 });
 
-test('all baseline learning, runtime, physics, interlocks, existing regression suites and build inputs remain identical', () => {
+test('baseline learning, physics and interlocks remain identical with explicit Research mode/guard wiring', () => {
   assert.equal(preservation.base, 'caea7e92176840ec88738f776f7f834d295543c9');
   assert.deepEqual(preservation.allowedDisplayChanges, ['ale-v092-fab.html', 'src/fab3d/chamber.js']);
   for (const essential of ['src/fab3d/process.js', 'src/fab3d/recipe.js', 'src/fab3d/vacuum-model.js', 'src/fab3d/spatial-layout.js',
@@ -118,7 +119,7 @@ test('all baseline learning, runtime, physics, interlocks, existing regression s
     assert.equal(revision.before, preservation.sha256[file], file);
     assert.notEqual(revision.after, revision.before, file);
   }
-  for (const [file, hash] of Object.entries(preservation.sha256)) assert.equal(digest(read(file)), revisions[file]?.after ?? hash, file);
+  for (const [file, hash] of Object.entries(preservation.sha256)) assert.equal(digest(read(file)), research.expectedHash(file, revisions[file]?.after ?? hash), file);
   assert.deepEqual(Object.keys(preservation.addedHelpers), ['tests/approved-ale-display.cjs']);
   for (const [file, hash] of Object.entries(preservation.addedHelpers)) assert.equal(digest(read(file)), hash, file);
 });

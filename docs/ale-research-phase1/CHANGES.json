@@ -1,0 +1,51 @@
+{
+  "base": "6e9890c4af6f520b6209205b4f6380ed30bc47bb",
+  "scope": "User-authorized Research Phase 1 hooks, appended styles, generated static page, exact guard/CI revisions. No Concept physics or learning exceptions.",
+  "files": {
+    ".github/workflows/validate-fab-preview.yml": {
+      "before": "9e09253911fbe32f3ded87550a06b03a70dd9afe52b886d36822107002d4581c",
+      "beforeBytes": 4035,
+      "after": "fadd4df09869ced33c30a31a3c114fa4a9bb744c277ec5574e40d01cc3283861"
+    },
+    "AGENTS.md": {
+      "before": "4c5952c9e7994bd98848988f1adc64471ae659a74e62aa7d3d3be1e36aa46c9a",
+      "beforeBytes": 6540,
+      "after": "86ca9dbc043bbfac4f73d3ebaa30ac1272a3926791c17dabac8f8ed33d685248"
+    },
+    "ale-v092-fab.html": {
+      "before": "563224730d375ee2527ad2b2f4b5a3fd13a930b1028859eb42b7dee2606ce482",
+      "beforeBytes": 751266,
+      "after": "6a8230b7f1e8b0a0a273f69eddffec2889e8ed5257299fd9eea76e68af836f77"
+    },
+    "src/fab3d/main.js": {
+      "before": "10c506ed212fe59436497cb6c073073f3a3b65d33bf0218ea281ade8785fab97",
+      "beforeBytes": 26744,
+      "after": "dce29873ba9fc740942494c406625b25e02ca0eb333a3185b3e755e8c9957fb2"
+    },
+    "src/fab3d/style.css": {
+      "before": "e2c1c3fdb349314b3bc7ee2a9fc5e1ae384b4f4c87712f44e83e2c64c93243d5",
+      "beforeBytes": 31531,
+      "after": "7b5a8d93f318c5dd02cf4523745616e030cd343053914aecd15d294fc4b4e8fd"
+    },
+    "tests/applications.test.cjs": {
+      "before": "b5ac35cc136baf0dab76977f9bddc37c256de2552835a03f1b9a115904d9f800",
+      "beforeBytes": 5225,
+      "after": "91a73fa57285d9a79614756c528e210eeb79a5ee9330efc34ac47b2d70ad40de"
+    },
+    "tests/fab3d/visual-cleanup.test.mjs": {
+      "before": "77ae97d2147c4ae52c1162a2c16d70469d622d10fe30e036ef5e55794a430d66",
+      "beforeBytes": 7077,
+      "after": "e8d8f6d6df5865c8207d209b964411818139f9ed34ec8949fe7c42f56f346f6f"
+    },
+    "tests/reading-preservation.test.cjs": {
+      "before": "8a06502d4361b61b3d9847072cc53d59b31b23ab0c781ea775c164a0a6450255",
+      "beforeBytes": 1143,
+      "after": "45b0eca660a7fc34598162a3deb79d5f6b7e973c131e158850936c4ce056ffae"
+    },
+    "tests/visual-preservation.test.cjs": {
+      "before": "4f16e04e9563405b70301ab56dcff248761731e06b598fc3f44f332ffe3d41da",
+      "beforeBytes": 1119,
+      "after": "a2ee5d6da4ceca5f1345caec30bd4f1168f7718695f192977ef67663ecebbbb0"
+    }
+  }
+}

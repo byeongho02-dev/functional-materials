@@ -14,6 +14,7 @@ import { samplePlasmaParticles, PARTICLE_TYPES } from './plasma.js';
 import { ProcessUI } from './process-ui.js';
 import { PLASMA_VOLUME } from './spatial-layout.js';
 import { highlightPart } from './selection.js';
+import { mountResearchUI } from './research/research-ui.js';
 
 const $ = id => document.getElementById(id);
 const viewport = $('viewport');
@@ -422,6 +423,8 @@ function frame(now) {
 window.__fab = { clock, chamber, camera, vacuum, vacuumAssembly, processUI, surfaceView, plasmaVolume: { glow, sheath }, equipmentLayout: EQUIPMENT_LAYOUT,
   get drawCount() { return totalDraws; }, get rig() { return rig; }, get mode() { return mode; },
   get particles() { return liveParticles; }, get renderer() { return renderer; }, get selectedSite() { return selectedSite; }, ready: true };
+const researchUI = mountResearchUI({ clock, setPlaying });
+window.__fab.research = researchUI;
 frameHandle = requestAnimationFrame(frame);
 let cachedPage = false, disposedPage = false;
 window.addEventListener('pagehide', event => {
@@ -430,7 +433,7 @@ window.addEventListener('pagehide', event => {
   if (disposedPage) return;
   disposedPage = true;
   controls.dispose(); renderer.dispose();
-  vacuumUI.dispose(); vacuumAssembly.dispose(); chamber.dispose(); processUI.dispose();
+  vacuumUI.dispose(); vacuumAssembly.dispose(); chamber.dispose(); processUI.dispose(); researchUI.dispose();
   environment?.dispose();
   for (const layer of Object.values(particleLayers)) { layer.geometry.dispose(); layer.mesh.material.dispose(); }
   spriteTexture.dispose(); siteMarkers.geometry.dispose(); siteMarkers.material.dispose();

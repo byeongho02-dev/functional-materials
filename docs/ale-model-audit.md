@@ -74,6 +74,7 @@
 13개 DOI 중 **원문 4 / 초록 8 / 서지 1**이다. Jung, Kang은 공개 XML/PDF, Koo/Kim은 DOI가 연결한 공식 KoreaScience 원문을 읽었다. JSSE 두 DOI는 Crossref에서 404였지만 공식 DOI 목적지의 citation metadata 및 PDF로 확인했으며 invalid DOI로 처리하지 않았다.
 
 - Jung의 7 V와 0.11 nm/cycle, 5–30 s 비교를 구별한다. `0.11 × 40`은 산술이지 별도 측정값이 아니다.
+  Figure 4 본문의 Cl₂ 압력 0.4 Pa와 Figure 6 본문의 4 Pa 표기 차이는 별도 기록했다. 40-cycle 조건을 같은 recipe로 임의 병합하지 않는다.
 - Kang의 C₄H₂F₆는 읽은 원문에서 이성질체가 특정되지 않았다. source 40/300 W, bias 21 V 및 2/3 mTorr를 채널·단위별로 구별한다. Figure 4 본문 값은 문맥 정보만 등록했다.
 - Koo는 bias RF 12.56/41.68/60 MHz와 duty를 비교한다. 60 MHz/30%의 초록·결론과 본문 근사 EPC 기술 차이는 기록하고 아직 benchmark를 만들지 않았다.
 - Kim의 polymer sensor 원문은 **Si₃N₄** 실험이다. 5 W / 약 −24 V는 별도 입력이며 Δfrequency를 보정 없이 절대 radical density나 nm로 바꾸지 않는다.
