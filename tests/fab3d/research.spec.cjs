@@ -67,6 +67,22 @@ test('Research validates physical units, preserves zero/30s and never infers eV 
   await expect(page.locator('#research-run')).toBeDisabled();
   expect(errors).toEqual([]);
 });
+test('Research pauses a pending vacuum sequence and restores its prior running state without changing its physics', async ({ page }) => {
+  const errors = await open(page, '?software=1');
+  const paused = await page.evaluate(() => {
+    const f = window.__fab; f.vacuum.startSequence('pumpLL'); f.research.setMode('research');
+    return f.vacuum.snapshot();
+  });
+  await expect(page.locator('#vac-open-diagram')).toBeDisabled();
+  await page.waitForTimeout(350);
+  expect(await page.evaluate(() => window.__fab.vacuum.snapshot())).toEqual(paused);
+  const restored = await page.evaluate(() => { const f = window.__fab; f.research.setMode('concept'); return { running: f.vacuum.running, state: f.vacuum.snapshot() }; });
+  expect(restored.running).toBe(true); expect(restored.state).toEqual(paused);
+  await expect(page.locator('#vac-open-diagram')).toBeEnabled();
+  await expect.poll(() => page.evaluate(() => window.__fab.vacuum.time)).toBeGreaterThan(paused.time);
+  expect(await page.evaluate(() => { const f = window.__fab; f.vacuum.running = false; f.research.setMode('research'); f.research.setMode('concept'); return f.vacuum.running; })).toBe(false);
+  expect(errors).toEqual([]);
+});
 test('all five Research sections show unavailable results and provenance without invented plots', async ({ page }) => {
   const errors = await open(page, '?mode=research');
   await expect(page.locator('#research-results [data-research-metric]')).toHaveCount(6);

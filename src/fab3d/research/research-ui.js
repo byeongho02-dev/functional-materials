@@ -10,12 +10,13 @@ const element = (tag, text, className) => {
   return node;
 };
 
-export function mountResearchUI({ clock, setPlaying }) {
+export function mountResearchUI({ clock, vacuum, setPlaying }) {
   const abort = new AbortController();
   const on = (node, type, fn) => node.addEventListener(type, fn, { signal: abort.signal });
   const workspace = document.querySelector('.workspace');
   const conceptPanels = [workspace.querySelector('.control-panel'), workspace.querySelector('.detail-panel')];
   const sequence = workspace.querySelector('.sequence');
+  const vacuumDiagram = document.getElementById('vac-open-diagram');
   const originalSequence = [...sequence.children];
   const modeBar = element('div', undefined, 'research-mode-switch');
   modeBar.setAttribute('role', 'group'); modeBar.setAttribute('aria-label', 'ALE 사용 모드');
@@ -24,7 +25,8 @@ export function mountResearchUI({ clock, setPlaying }) {
   const modeLabel = element('span', '정성 · 무차원');
   modeBar.append(conceptButton, researchButton, modeLabel);
   document.querySelector('.title-block').append(modeBar);
-  let active = 'concept', savedPlaying = false, savedPanels, savedSequence, left, right, note;
+  let active = 'concept', savedPlaying = false, savedVacuumRunning = true, savedDiagramDisabled = false;
+  let savedPanels, savedSequence, left, right, note;
   let draft = emptyRecipe(), result = inspectResearchRecipe(draft);
   const inputs = new Map();
 
@@ -117,7 +119,7 @@ export function mountResearchUI({ clock, setPlaying }) {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }); right.append(download);
     workspace.insertBefore(left, conceptPanels[0]); workspace.insertBefore(right, conceptPanels[1]);
-    note = element('p', 'Research Mode · 3D는 Concept 모형의 정지 화면입니다. 연구 계산과 아직 연결되지 않았습니다.', 'research-view-note');
+    note = element('p', 'Research Mode · Concept 공정·장비 운전 일시정지. 3D는 연구 계산과 아직 연결되지 않았습니다.', 'research-view-note');
     sequence.append(note); update();
   }
   function update() {
@@ -139,9 +141,11 @@ export function mountResearchUI({ clock, setPlaying }) {
     if (next === 'research') {
       if (!left) build();
       savedPlaying = clock.playing;
+      savedVacuumRunning = vacuum.running; savedDiagramDisabled = vacuumDiagram.disabled;
       savedPanels = conceptPanels.map(panel => panel.hidden);
       savedSequence = originalSequence.map(node => ({ visibility: node.style.visibility, inert: node.inert, aria: node.getAttribute('aria-hidden') }));
       setPlaying(false);
+      vacuum.running = false; vacuumDiagram.disabled = true;
       conceptPanels.forEach(panel => { panel.hidden = true; });
       originalSequence.forEach(node => { node.style.visibility = 'hidden'; node.inert = true; node.setAttribute('aria-hidden', 'true'); });
       left.hidden = false; right.hidden = false; note.hidden = false;
@@ -152,6 +156,7 @@ export function mountResearchUI({ clock, setPlaying }) {
         const saved = savedSequence[index]; node.style.visibility = saved.visibility; node.inert = saved.inert;
         if (saved.aria === null) node.removeAttribute('aria-hidden'); else node.setAttribute('aria-hidden', saved.aria);
       });
+      vacuum.running = savedVacuumRunning; vacuumDiagram.disabled = savedDiagramDisabled;
       setPlaying(savedPlaying);
     }
     active = next; workspace.dataset.aleMode = active;

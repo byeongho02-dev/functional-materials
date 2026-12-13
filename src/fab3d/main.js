@@ -423,7 +423,7 @@ function frame(now) {
 window.__fab = { clock, chamber, camera, vacuum, vacuumAssembly, processUI, surfaceView, plasmaVolume: { glow, sheath }, equipmentLayout: EQUIPMENT_LAYOUT,
   get drawCount() { return totalDraws; }, get rig() { return rig; }, get mode() { return mode; },
   get particles() { return liveParticles; }, get renderer() { return renderer; }, get selectedSite() { return selectedSite; }, ready: true };
-const researchUI = mountResearchUI({ clock, setPlaying });
+const researchUI = mountResearchUI({ clock, vacuum, setPlaying });
 window.__fab.research = researchUI;
 frameHandle = requestAnimationFrame(frame);
 let cachedPage = false, disposedPage = false;

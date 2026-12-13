@@ -62,7 +62,7 @@
 
 `src/fab3d/research/`에 Recipe → provided plasma input → surface state contract → cycle solver gate → unavailable result → UI/JSON 경계를 만들었다. Three/DOM/ProcessClock을 연구 physics 모듈이 import하지 않는다. 기존 process/recipe/geometry/진공/학습 계산은 수정하지 않는다.
 
-- 기본 Concept는 기존 화면·시계를 유지하며 정성/무차원 표기를 추가한다. Research 진입 시 공정을 정지하고 기존 조건·사건을 유지한다. 돌아올 때 기존 재생 상태를 복구하되 기존 진공 인터록이 계속 우선한다.
+- 기본 Concept는 기존 화면·시계를 유지하며 정성/무차원 표기를 추가한다. Research 진입 시 공정 시계와 기존 `vacuum.running`을 함께 일시정지하고, 운전 계통도 버튼을 잠가 진행 중인 자동 배기/이송과 조건·사건을 유지한다. 돌아올 때 양쪽의 기존 실행 상태를 복구하되 기존 진공 인터록이 계속 우선한다. 진공 계산·frame 로직은 바꾸지 않는다.
 - Research 입력은 모든 수치를 nullable로 관리한다. 명시적 0을 유지하며 결측은 null/Missing이다. 유한수·단위·정수 cycle·기하학적 bounds를 검사하고 잘못된 값을 조용히 clamp하지 않는다. 30 s는 Concept 시간 상한으로 잘리지 않는다.
 - main/RGM source W, bias W, **부호 있는 bias V**, source/bias RF MHz, eV, flux/fluence를 따로 저장한다. W→절대 flux, V→eV 및 flux×time 추정은 하지 않는다.
 - 표면 계약은 coverage, FC layer, modified interface, residual polymer, substrate depth를 구분하고 unknown은 null이다. 전달된 coverage 범위 밖/음의 polymer 상태는 거부한다. 아직 상태 진화식은 없다.

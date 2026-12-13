@@ -15,12 +15,12 @@
     "ale-v092-fab.html": {
       "before": "563224730d375ee2527ad2b2f4b5a3fd13a930b1028859eb42b7dee2606ce482",
       "beforeBytes": 751266,
-      "after": "6a8230b7f1e8b0a0a273f69eddffec2889e8ed5257299fd9eea76e68af836f77"
+      "after": "4438daaea18a1e8b6e9020fa064e88e0b7295b35c895f477e00aa7d98a1e939c"
     },
     "src/fab3d/main.js": {
       "before": "10c506ed212fe59436497cb6c073073f3a3b65d33bf0218ea281ade8785fab97",
       "beforeBytes": 26744,
-      "after": "dce29873ba9fc740942494c406625b25e02ca0eb333a3185b3e755e8c9957fb2"
+      "after": "d9ebda82b7f6538c597869f027278d9024bc2cbf855ff18cd58cabbf347a5ffd"
     },
     "src/fab3d/style.css": {
       "before": "e2c1c3fdb349314b3bc7ee2a9fc5e1ae384b4f4c87712f44e83e2c64c93243d5",
