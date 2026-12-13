@@ -1,0 +1,1067 @@
+{
+  "schemaVersion": 1,
+  "verificationLevels": [
+    "Full-text verified",
+    "Abstract verified",
+    "Metadata only"
+  ],
+  "dataKinds": [
+    "Digitized data",
+    "Assumed parameter",
+    "Experimental data",
+    "Simulation result",
+    "Synthetic / Illustrative data",
+    "Unverified user input"
+  ],
+  "note": "Verification level describes reading access; dataKind describes evidence origin. Article conditions are context only, not a fitted dataset. No invented coefficients or graphs.",
+  "references": [
+    {
+      "id": "jung2023",
+      "doi": "10.3390/ma16103611",
+      "title": "Atomic Layer Etching Using a Novel Radical Generation Module",
+      "authors": [
+        "Junho Jung",
+        "Kyongnam Kim"
+      ],
+      "year": 2023,
+      "journal": "Materials",
+      "urls": {
+        "doi": "https://doi.org/10.3390/ma16103611",
+        "publisher": "https://www.mdpi.com/1996-1944/16/10/3611",
+        "fullText": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML"
+      },
+      "materials": [
+        "PolySi (SOI)"
+      ],
+      "gases": [
+        "Cl2",
+        "Ar"
+      ],
+      "conditions": [
+        {
+          "quantity": "Bias voltage",
+          "value": 7,
+          "unit": "V",
+          "location": "Results, Figure 3; Figure 4",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Adsorption time comparison",
+          "value": [
+            5,
+            30
+          ],
+          "unit": "s",
+          "location": "Results, Figure 5",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Source power",
+          "value": 200,
+          "unit": "W",
+          "location": "Results, Figure 4",
+          "channel": "main desorption",
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Source power",
+          "value": 30,
+          "unit": "W",
+          "location": "Results, Figure 4",
+          "channel": "radical module adsorption",
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "EPC",
+          "value": 0.11,
+          "unit": "nm/cycle",
+          "location": "Abstract; Results, Figure 4",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Cycle count (reported test extent)",
+          "value": 40,
+          "unit": "cycle",
+          "location": "Abstract",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        }
+      ],
+      "findings": [
+        "RGM의 mesh를 통한 선택적 라디칼 공급으로 Si ALE를 수행했다. 약 0.11 nm/cycle과 5–30 s 노출 구간의 유사 EPC를 보고했다.",
+        "7 V는 바이어스 전압이며 이온 에너지나 보편적 스퍼터링 임계값이 아니다. 30 s/5 s 시간 비율로 k_ads가 6배라고 결정할 수 없다."
+      ],
+      "simulatorUse": [
+        "Phase 2 Si/Cl2 방법론 및 추후 조건별 benchmark 후보; 아직 계수/데이터셋으로 사용하지 않음"
+      ],
+      "verification": {
+        "level": "Full-text verified",
+        "checkedAt": "2026-12-13",
+        "scope": "원문의 방법·관련 결과·결론 및 해당 Figure/Table 설명 확인. 그림 digitization·원자료/오차 확보·모델 재현은 하지 않음.",
+        "sources": [
+          {
+            "url": "https://api.crossref.org/works/10.3390/ma16103611",
+            "role": "metadata",
+            "sha256": "2d5a957faddd2fec58c82eb0352c1ec337046190f15371fc3672885d7e830301"
+          },
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+            "role": "full text",
+            "sha256": "022104b5d5eaa846d6dfb704b660db98ebd06a7b51075ed4dfc0830ee17a2d1a"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Experimental methods; Results, Figures 3–5; Abstract (40 cycles)"
+      ],
+      "rights": {
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "note": "CC BY 4.0 확인. 저장소에는 서지 사실과 자체 요약만 등록.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "vella2025",
+      "doi": "10.1021/acs.jpcb.5c01378",
+      "title": "Si–Cl2–Ar+ Atomic Layer Etching Window: A Fundamental Study Using Molecular Dynamics Simulations and a Reduced Order Model",
+      "authors": [
+        "Joseph R. Vella",
+        "David B. Graves"
+      ],
+      "year": 2025,
+      "journal": "The Journal of Physical Chemistry B",
+      "urls": {
+        "doi": "https://doi.org/10.1021/acs.jpcb.5c01378",
+        "publisher": "https://pubs.acs.org/doi/10.1021/acs.jpcb.5c01378",
+        "fullText": null
+      },
+      "materials": [
+        "Si"
+      ],
+      "gases": [
+        "Cl2",
+        "Ar+"
+      ],
+      "conditions": [],
+      "findings": [
+        "초록은 MD와 ROM을 결합한 Si ALE의 좁은 에너지 window와 ion fluence 효과를 설명한다. 전체 방정식·매개변수는 확인하지 못했다.",
+        "초록의 약 15–20 eV는 해당 MD/ROM 조건의 계산 결과이며 실험값·보편적 임계값으로 사용하지 않는다. 초기 Langmuir 모델을 이 논문의 전체 ROM 구현이라고 부르지 않는다."
+      ],
+      "simulatorUse": [
+        "Si 기준 ROM 방법론 검토 후보; 전체 ROM 구현·계수 추출 보류"
+      ],
+      "verification": {
+        "level": "Abstract verified",
+        "checkedAt": "2026-12-13",
+        "scope": "초록 및 서지 정보만 확인. 전체 방법·반응 계수·원그래프 미확인.",
+        "sources": [
+          {
+            "url": "https://api.crossref.org/works/10.1021/acs.jpcb.5c01378",
+            "role": "metadata",
+            "sha256": "c75865c667a4963d18b153de7516e4ccd0fc2fd02f5bec150efc4ae41e301b44"
+          },
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40456023%20AND%20SRC:MED&format=json&resultType=core",
+            "role": "abstract",
+            "sha256": "cfcd90423306c8950a814dd6887efa10440f877b40d875901b353815857f0137"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Abstract (PubMed 40456023 / Europe PMC)"
+      ],
+      "rights": {
+        "licenseURL": null,
+        "note": "공개 접근 가능 여부와 재사용 허가는 별개. 논문/데이터 재사용 라이선스 미확인; 서지 사실·자체 요약만 등록, 원문·그림 재배포 없음.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "kang2025",
+      "doi": "10.5757/asct.2025.34.3.115",
+      "title": "Atomic Layer Etching of SiO2 Utilizing a Radical Generation Module with C4H2F6 Gas",
+      "authors": [
+        "Eunchong Kang",
+        "Hongjun Kim",
+        "Min Koo",
+        "Kyongnam Kim"
+      ],
+      "year": 2025,
+      "journal": "Applied Science and Convergence Technology",
+      "urls": {
+        "doi": "https://doi.org/10.5757/asct.2025.34.3.115",
+        "publisher": "http://www.e-asct.org/journal/view.html?doi=10.5757/ASCT.2025.34.3.115",
+        "fullText": "https://pdf.medrang.co.kr/ASCT/2025/034/ASCT034-03-115.pdf"
+      },
+      "materials": [
+        "SiO2"
+      ],
+      "gases": [
+        "C4H2F6 (isomer unspecified)",
+        "Ar"
+      ],
+      "conditions": [
+        {
+          "quantity": "Source power",
+          "value": 40,
+          "unit": "W",
+          "location": "Methods, p.116",
+          "channel": "radical module adsorption",
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Source power",
+          "value": 300,
+          "unit": "W",
+          "location": "Methods, p.116",
+          "channel": "main activation",
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Bias voltage",
+          "value": 21,
+          "unit": "V",
+          "location": "Methods, p.116",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Adsorption time",
+          "value": [
+            5,
+            10,
+            15,
+            20
+          ],
+          "unit": "s",
+          "location": "Results, Figure 4, p.117",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "EPC (matching adsorption times)",
+          "value": [
+            4.24,
+            5.46,
+            6.86,
+            7.69
+          ],
+          "unit": "Å/cycle",
+          "location": "Results text, Figure 4, p.117",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Cycle count",
+          "value": 30,
+          "unit": "cycle",
+          "location": "Methods, p.116",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        }
+      ],
+      "findings": [
+        "RGM 기반 SiO2 ALE에서 증착 시간 5, 10, 15, 20 s에 대해 각각 4.24, 5.46, 6.86, 7.69 Å/cycle을 본문에 보고했다. 이 구간을 포화로 단정하지 않는다.",
+        "XPS의 잔류 C/F 증가와 EPC의 관계는 FC 잔류 상태 모델 검토 근거이다. C4H2F6 이성질체와 잔류막 두께 계수는 확인되지 않았다.",
+        "RGM 40 W와 주 챔버 source 300 W 및 bias 21 V를 구별한다. 2/3 mTorr는 가스 유량(sccm)이 아니다."
+      ],
+      "simulatorUse": [
+        "Phase 3 SiO2/C4H2F6 우선 보정 후보; 원자료·오차·이성질체 확인 후 사용"
+      ],
+      "verification": {
+        "level": "Full-text verified",
+        "checkedAt": "2026-12-13",
+        "scope": "원문의 방법·관련 결과·결론 및 해당 Figure/Table 설명 확인. 그림 digitization·원자료/오차 확보·모델 재현은 하지 않음.",
+        "sources": [
+          {
+            "url": "https://api.crossref.org/works/10.5757/asct.2025.34.3.115",
+            "role": "metadata",
+            "sha256": "971198e9b0db806ff0b3a4797e32ee0ef9a80b267366551b09e2ecb35beac185"
+          },
+          {
+            "url": "https://pdf.medrang.co.kr/ASCT/2025/034/ASCT034-03-115.pdf",
+            "role": "full text",
+            "sha256": "407c7f26f04a9ea452ca5890edf016c0dcd8b9078999716d7a8eb0b4fa181ac4"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Methods, pp. 115–116; Results, Figure 4, p. 117; XPS Figure 5"
+      ],
+      "rights": {
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "note": "CC BY-NC-ND 4.0 확인. PDF·그림·수정 도판은 재배포하지 않음; 데이터 재사용 범위는 benchmark 도입 시 재검토.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "koo2025",
+      "doi": "10.5695/JSSE.2025.58.2.104",
+      "title": "A Study on the Application of Atomic Layer Etching Using Radical Selective Adsorption and Ion Energy Control",
+      "authors": [
+        "Min Koo",
+        "Kyong-Nam Kim"
+      ],
+      "year": 2025,
+      "journal": "Journal of Surface Science and Engineering",
+      "urls": {
+        "doi": "https://doi.org/10.5695/JSSE.2025.58.2.104",
+        "publisher": "https://koreascience.or.kr/article/JAKO202514261207664.page",
+        "fullText": "https://koreascience.or.kr/article/JAKO202514261207664.pdf"
+      },
+      "materials": [
+        "PolySi (SOI)"
+      ],
+      "gases": [
+        "Cl2",
+        "Ar"
+      ],
+      "conditions": [
+        {
+          "quantity": "Bias voltage",
+          "value": 7,
+          "unit": "V",
+          "location": "Results, Figure 4(b), pp.108–110",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Bias RF frequency",
+          "value": [
+            12.56,
+            41.68,
+            60
+          ],
+          "unit": "MHz",
+          "location": "Figure 4; Methods/Results",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Pulse duty comparison",
+          "value": [
+            100,
+            60,
+            30
+          ],
+          "unit": "%",
+          "location": "Figure 5, pp.109–110",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        }
+      ],
+      "findings": [
+        "선택적 흡착과 bias RF 주파수·pulse duty에 따른 IEDF/EPC를 검토한다. 7 V 조건에서 12.56/41.68/60 MHz의 EPC 약 1.1 Å/cycle을 보고했다.",
+        "30% duty, 60 MHz의 EPC는 초록·결론에서 1.1, 결과 본문 p.110에서 약 1.0 Å/cycle로 기술된다. 통일한 수치를 임의 선택하지 않으며 benchmark 등록 전 원 그래프·저자 확인이 필요하다.",
+        "IEDF 피크는 RFEA로 별도 측정한 분포 정보이다. bias V를 eV로 치환하지 않는다."
+      ],
+      "simulatorUse": [
+        "Phase 2 RF frequency/duty/IEDF 비교 후보; raw IEDF와 조건별 uncertainty 미확보"
+      ],
+      "verification": {
+        "level": "Full-text verified",
+        "checkedAt": "2026-12-13",
+        "scope": "원문의 방법·관련 결과·결론 및 해당 Figure/Table 설명 확인. 그림 digitization·원자료/오차 확보·모델 재현은 하지 않음.",
+        "sources": [
+          {
+            "url": "https://koreascience.or.kr/article/JAKO202514261207664.page",
+            "role": "metadata",
+            "sha256": "d16262894fe961bed1f544d46c4424d88c60581117951610a5b736b7a9f231d0"
+          },
+          {
+            "url": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+            "role": "full text",
+            "sha256": "0450cfb195ddf0d0408a5159447cef15be6c6af6b23d43732cd9386d46e0acc9"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Methods, pp.105–107; Figure 4, pp.108–110; Figure 5 and text p.110; Abstract/Conclusion"
+      ],
+      "rights": {
+        "licenseURL": null,
+        "note": "공개 접근 가능 여부와 재사용 허가는 별개. 논문/데이터 재사용 라이선스 미확인; 서지 사실·자체 요약만 등록, 원문·그림 재배포 없음.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "choi2025",
+      "doi": "10.1166/jno.2025.3834",
+      "title": "Atomic Layer Etching Characteristics of SiO\n                    2\n                    Using Reactive Species Controlled from Low-GWP C\n                    4\n                    H\n                    2\n                    F\n                    6\n                    Isomers",
+      "authors": [
+        "Jinwoo Choi",
+        "Junyeob Lee",
+        "Dohoon Kim",
+        "Byeongho Song",
+        "Sehan Lee",
+        "Daewoong Kim",
+        "Kyongnam Kim"
+      ],
+      "year": 2025,
+      "journal": "Journal of Nanoelectronics and Optoelectronics",
+      "urls": {
+        "doi": "https://doi.org/10.1166/jno.2025.3834",
+        "publisher": "https://www.ingentaconnect.com/content/10.1166/jno.2025.3834",
+        "fullText": null
+      },
+      "materials": [
+        "SiO2"
+      ],
+      "gases": [
+        "C4H2F6-iso",
+        "C4H2F6-E"
+      ],
+      "conditions": [],
+      "findings": [
+        "초록은 RGM으로 실온에서의 낮은 physisorption 문제를 보완하고, 증착 시간 증가에 따른 C/F 및 EPC 증가를 설명한다.",
+        "초록에서 iso가 E보다 다소 높은 EPC를 보였으나 정량 계수·원그래프는 확인하지 못했다. 이성질체를 동일 계수로 취급할 근거가 아니다."
+      ],
+      "simulatorUse": [
+        "Phase 3 이성질체별 분리 필요성; 정량 보정 전 원문 확보"
+      ],
+      "verification": {
+        "level": "Abstract verified",
+        "checkedAt": "2026-12-13",
+        "scope": "초록 및 서지 정보만 확인. 전체 방법·반응 계수·원그래프 미확인.",
+        "sources": [
+          {
+            "url": "https://api.crossref.org/works/10.1166/jno.2025.3834",
+            "role": "metadata",
+            "sha256": "0fcb2aaeaca0fe9141fb7ea1f8a7b7be0bfde2111239f16b3813af9a798b9a2b"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Publisher-deposited abstract via Crossref"
+      ],
+      "rights": {
+        "licenseURL": null,
+        "note": "공개 접근 가능 여부와 재사용 허가는 별개. 논문/데이터 재사용 라이선스 미확인; 서지 사실·자체 요약만 등록, 원문·그림 재배포 없음.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "wang2021",
+      "doi": "10.1116/6.0000941",
+      "title": "Scaling of atomic layer etching of SiO2 in fluorocarbon plasmas: Transient etching and surface roughness",
+      "authors": [
+        "Xifeng Wang",
+        "Mingmei Wang",
+        "Peter Biolsi",
+        "Mark J. Kushner"
+      ],
+      "year": 2021,
+      "journal": "Journal of Vacuum Science & Technology A: Vacuum, Surfaces, and Films",
+      "urls": {
+        "doi": "https://doi.org/10.1116/6.0000941",
+        "publisher": "https://pubs.aip.org/jva/article/39/3/033003/1079734/Scaling-of-atomic-layer-etching-of-SiO2-in",
+        "fullText": null
+      },
+      "materials": [
+        "SiO2"
+      ],
+      "gases": [
+        "fluorocarbon (abstract does not identify every recipe)",
+        "Ar"
+      ],
+      "conditions": [],
+      "findings": [
+        "초록은 계산 연구에서 사이클 간 미제거 폴리머가 축적되며 EPC 저하·거칠기·etch-stop으로 이어질 수 있음을 설명한다.",
+        "증착과 제거의 경쟁을 다루지만 전체 반응 계수·실험 원자료를 확인하지 못했다. 특정 두께 하나로 etch-stop을 판정하지 않는다."
+      ],
+      "simulatorUse": [
+        "Phase 3 cycle-memory 구조의 참고; 계수 전용 불가"
+      ],
+      "verification": {
+        "level": "Abstract verified",
+        "checkedAt": "2026-12-13",
+        "scope": "초록 및 서지 정보만 확인. 전체 방법·반응 계수·원그래프 미확인.",
+        "sources": [
+          {
+            "url": "https://api.crossref.org/works/10.1116/6.0000941",
+            "role": "metadata",
+            "sha256": "e763a2bb8bc49011baf98533f38c991207f4481e1d99389dc48209c09a8e24a7"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Publisher-deposited abstract via Crossref"
+      ],
+      "rights": {
+        "licenseURL": null,
+        "note": "공개 접근 가능 여부와 재사용 허가는 별개. 논문/데이터 재사용 라이선스 미확인; 서지 사실·자체 요약만 등록, 원문·그림 재배포 없음.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "proshina2026",
+      "doi": "10.1116/6.0005124",
+      "title": "Fluorocarbon (C4F8) assisted plasma-enhanced atomic layer etching of SiO2 with high repeatability of cycles in industrial ICP reactor. II. Simulation",
+      "authors": [
+        "Olga Proshina",
+        "Andrey Kropotkin",
+        "Dmitry Voloshin",
+        "Tatyana Rakhimova",
+        "Alexander Rakhimov"
+      ],
+      "year": 2026,
+      "journal": "Journal of Vacuum Science & Technology A",
+      "urls": {
+        "doi": "https://doi.org/10.1116/6.0005124",
+        "publisher": "https://pubs.aip.org/jva/article/44/2/023014/3380280/Fluorocarbon-C4F8-assisted-plasma-enhanced-atomic",
+        "fullText": null
+      },
+      "materials": [
+        "SiO2"
+      ],
+      "gases": [
+        "Ar/C4F8",
+        "Ar",
+        "Ar/O2"
+      ],
+      "conditions": [],
+      "findings": [
+        "초록은 FC 표면 및 기판 계면 site coverage의 0D kinetic balance와 2D ICP fluid 모델의 결합을 설명한다.",
+        "증착·활성화·cleaning 단계를 포함한 실험 recipe와의 비교를 보고한다. 전체 반응표·계수·검증 데이터는 미확보이다."
+      ],
+      "simulatorUse": [
+        "Phase 3 잔류층·계면 상태·선택 cleaning 인터페이스 설계 참고; 전체 solver 구현 아님"
+      ],
+      "verification": {
+        "level": "Abstract verified",
+        "checkedAt": "2026-12-13",
+        "scope": "초록 및 서지 정보만 확인. 전체 방법·반응 계수·원그래프 미확인.",
+        "sources": [
+          {
+            "url": "https://api.crossref.org/works/10.1116/6.0005124",
+            "role": "metadata",
+            "sha256": "7cc4aec0031d442772e0ef2a5dbe2912e97be4c0633014a9503066840b7914be"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Publisher-deposited abstract via Crossref"
+      ],
+      "rights": {
+        "licenseURL": null,
+        "note": "공개 접근 가능 여부와 재사용 허가는 별개. 논문/데이터 재사용 라이선스 미확인; 서지 사실·자체 요약만 등록, 원문·그림 재배포 없음.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "chang2025",
+      "doi": "10.1166/jno.2025.3821",
+      "title": "Mechanistic Analysis and Process Characteristics of Si\n                    3\n                    N\n                    4\n                    and SiO\n                    2\n                    Etching Using C\n                    4\n                    H\n                    2\n                    F\n                    6\n                    Isomers",
+      "authors": [
+        "Ho June Chang",
+        "Jeongoun Bae",
+        "Kyung Hee Yang",
+        "Kyongnam Kim"
+      ],
+      "year": 2025,
+      "journal": "Journal of Nanoelectronics and Optoelectronics",
+      "urls": {
+        "doi": "https://doi.org/10.1166/jno.2025.3821",
+        "publisher": "https://www.ingentaconnect.com/content/10.1166/jno.2025.3821",
+        "fullText": null
+      },
+      "materials": [
+        "SiO2",
+        "Si3N4",
+        "ACL mask"
+      ],
+      "gases": [
+        "C4H2F6-E",
+        "C4H2F6-iso",
+        "O2"
+      ],
+      "conditions": [],
+      "findings": [
+        "초록에서 저온 ICP 식각의 온도·source power·산소 유량에 따른 물질별 속도 및 선택비 차이를 보고한다.",
+        "이 초록만으로 ALE cycle의 EPC/자기제한 모델로 옮길 수 없다. SiO2/Si3N4와 mask 선택비를 구별해야 한다."
+      ],
+      "simulatorUse": [
+        "Phase 3 물질·이성질체별 반응 차이 검토; ALE benchmark로 사용하지 않음"
+      ],
+      "verification": {
+        "level": "Abstract verified",
+        "checkedAt": "2026-12-13",
+        "scope": "초록 및 서지 정보만 확인. 전체 방법·반응 계수·원그래프 미확인.",
+        "sources": [
+          {
+            "url": "https://api.crossref.org/works/10.1166/jno.2025.3821",
+            "role": "metadata",
+            "sha256": "50435fc2fec22c2a3f206b36db987f00e15289d7c8c67340c6e4f0822c799f1d"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Publisher-deposited abstract via Crossref"
+      ],
+      "rights": {
+        "licenseURL": null,
+        "note": "공개 접근 가능 여부와 재사용 허가는 별개. 논문/데이터 재사용 라이선스 미확인; 서지 사실·자체 요약만 등록, 원문·그림 재배포 없음.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "sung2024",
+      "doi": "10.1039/d4nr02085e",
+      "title": "Clean SiO\n                    2\n                    atomic layer etching based on physisorption of high boiling point perfluorocarbon",
+      "authors": [
+        "Dain Sung",
+        "Hyunwoo Tak",
+        "Heeju Kim",
+        "Dongwoo Kim",
+        "Kyongnam Kim",
+        "Geunyoung Yeom"
+      ],
+      "year": 2024,
+      "journal": "Nanoscale",
+      "urls": {
+        "doi": "https://doi.org/10.1039/d4nr02085e",
+        "publisher": "https://pubs.rsc.org/nr/article/16/30/14433-14440/859521",
+        "fullText": null
+      },
+      "materials": [
+        "SiO2",
+        "Si3N4"
+      ],
+      "gases": [
+        "C5F8",
+        "C7F14",
+        "C6F6",
+        "C7F8"
+      ],
+      "conditions": [],
+      "findings": [
+        "확인된 초록은 고비점 PFC의 physisorption 기반 SiO2 ALE와 Si3N4 선택성을 다룬다.",
+        "이 가스들은 본 프로젝트의 저-GWP C4H2F6/C4F6와 동일하지 않으며 반응 계수를 전용하지 않는다. Crossref의 초록은 짧아 정량 결과는 미확인이다."
+      ],
+      "simulatorUse": [
+        "Phase 3 물리흡착·선택성 문맥 비교; 현재 가스 계수 근거로 사용하지 않음"
+      ],
+      "verification": {
+        "level": "Abstract verified",
+        "checkedAt": "2026-12-13",
+        "scope": "초록 및 서지 정보만 확인. 전체 방법·반응 계수·원그래프 미확인.",
+        "sources": [
+          {
+            "url": "https://api.crossref.org/works/10.1039/d4nr02085e",
+            "role": "metadata",
+            "sha256": "9b19e592c99096dbfe715d91e70f9cdae18d81c6d42a984dca44037744e3bb5b"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Publisher-deposited abstract via Crossref (short abstract)"
+      ],
+      "rights": {
+        "licenseURL": null,
+        "note": "공개 접근 가능 여부와 재사용 허가는 별개. 논문/데이터 재사용 라이선스 미확인; 서지 사실·자체 요약만 등록, 원문·그림 재배포 없음.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "kim2025",
+      "doi": "10.5695/JSSE.2025.58.6.371",
+      "title": "Development of a polymer sensor for in-situ diagnosis of atomic layer etching",
+      "authors": [
+        "Kyong-Nam Kim",
+        "Kyung-hee Yang",
+        "Jun-Yeob Lee",
+        "Jin-Woo Choi",
+        "Do-Hoon Kim"
+      ],
+      "year": 2025,
+      "journal": "Journal of Surface Science and Engineering",
+      "urls": {
+        "doi": "https://doi.org/10.5695/JSSE.2025.58.6.371",
+        "publisher": "https://koreascience.or.kr/article/JAKO202504450521478.page",
+        "fullText": "https://koreascience.or.kr/article/JAKO202504450521478.pdf"
+      },
+      "materials": [
+        "Si3N4"
+      ],
+      "gases": [
+        "C4H2F6 (isomer unspecified)",
+        "Ar",
+        "O2 (sensor cleaning)"
+      ],
+      "conditions": [
+        {
+          "quantity": "Source power",
+          "value": 40,
+          "unit": "W",
+          "location": "Table 1, p.375",
+          "channel": "radical module deposition",
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Source power",
+          "value": 300,
+          "unit": "W",
+          "location": "Table 1, p.375",
+          "channel": "main desorption",
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Bias power",
+          "value": 5,
+          "unit": "W",
+          "location": "Methods p.373; Table 1 p.375",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Bias voltage (approximate)",
+          "value": -24,
+          "unit": "V",
+          "location": "Methods, p.373",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        },
+        {
+          "quantity": "Cycle count",
+          "value": 30,
+          "unit": "cycle",
+          "location": "Methods, p.373",
+          "channel": null,
+          "dataKind": "Experimental data",
+          "extractionMethod": "article text (context only)",
+          "measurementUncertainty": null,
+          "calibrationAllowed": false
+        }
+      ],
+      "findings": [
+        "석영 기반 polymer sensor의 주파수 변화로 증착 상태를 추적하고 Si3N4 ALE·XPS와 비교한다. SiO2 실험으로 오기하지 않는다.",
+        "Table 1 및 본문은 main source 300 W, bias power 5 W와 약 −24 V를 별도로 보고한다. 센서 Δfrequency를 보정 없이 절대 radical density나 polymer nm로 전환하지 않는다.",
+        "Table 1의 증착시간 10–90 s와 Figure 5 식각 실험의 5–20 s는 서로 다른 비교 범위이다. 데이터셋 통합 전 조건 매칭이 필요하다."
+      ],
+      "simulatorUse": [
+        "Phase 4 polymer sensor 진단 인터페이스 후보; 반응 계수·두께 환산은 미보정"
+      ],
+      "verification": {
+        "level": "Full-text verified",
+        "checkedAt": "2026-12-13",
+        "scope": "원문의 방법·관련 결과·결론 및 해당 Figure/Table 설명 확인. 그림 digitization·원자료/오차 확보·모델 재현은 하지 않음.",
+        "sources": [
+          {
+            "url": "https://koreascience.or.kr/article/JAKO202504450521478.page",
+            "role": "metadata",
+            "sha256": "fa0857f0c3d6e36af7563f8ecd93289c8b539b4d700ce62f5179d2071f076efb"
+          },
+          {
+            "url": "https://koreascience.or.kr/article/JAKO202504450521478.pdf",
+            "role": "full text",
+            "sha256": "2add426b16249c7df5ec8ef8f1563a6ba9da138f56c61a32fcb403214a3c4443"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Methods, pp.372–373; Table 1, p.375; Figures 3–7, pp.374–377"
+      ],
+      "rights": {
+        "licenseURL": null,
+        "note": "공개 접근 가능 여부와 재사용 허가는 별개. 논문/데이터 재사용 라이선스 미확인; 서지 사실·자체 요약만 등록, 원문·그림 재배포 없음.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "kanarik2018",
+      "doi": "10.1021/acs.jpclett.8b00997",
+      "title": "Atomic Layer Etching: Rethinking the Art of Etch",
+      "authors": [
+        "Keren J. Kanarik",
+        "Samantha Tan",
+        "Richard A. Gottscho"
+      ],
+      "year": 2018,
+      "journal": "The Journal of Physical Chemistry Letters",
+      "urls": {
+        "doi": "https://doi.org/10.1021/acs.jpclett.8b00997",
+        "publisher": "https://pubs.acs.org/jpclcd/article/9/16/4814/874012/Atomic-Layer-Etching-Rethinking-the-Art-of-Etch",
+        "fullText": null
+      },
+      "materials": [
+        "Si",
+        "C",
+        "Ta",
+        "W",
+        "Ru"
+      ],
+      "gases": [],
+      "conditions": [],
+      "findings": [
+        "Perspective 초록은 ALE의 분리 단계와 생산 공정 맥락 및 smoothing 효과를 논의한다.",
+        "여러 물질의 전망을 다룬 것으로 본 프로젝트의 FC 수율·보정 계수를 제공한다고 가정하지 않는다."
+      ],
+      "simulatorUse": [
+        "ALE 개념·적용 범위 설명; 직접 정량 계수 아님"
+      ],
+      "verification": {
+        "level": "Abstract verified",
+        "checkedAt": "2026-12-13",
+        "scope": "초록 및 서지 정보만 확인. 전체 방법·반응 계수·원그래프 미확인.",
+        "sources": [
+          {
+            "url": "https://api.crossref.org/works/10.1021/acs.jpclett.8b00997",
+            "role": "metadata",
+            "sha256": "a0e75a6c7844c54a39f099e099e1d8b547947a73f4b015457b81abdca16671d4"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Publisher-deposited abstract via Crossref"
+      ],
+      "rights": {
+        "licenseURL": null,
+        "note": "공개 접근 가능 여부와 재사용 허가는 별개. 논문/데이터 재사용 라이선스 미확인; 서지 사실·자체 요약만 등록, 원문·그림 재배포 없음.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "huard2017",
+      "doi": "10.1116/1.4979661",
+      "title": "Atomic layer etching of 3D structures in silicon: Self-limiting and nonideal reactions",
+      "authors": [
+        "Chad M. Huard",
+        "Yiting Zhang",
+        "Saravanapriyan Sriraman",
+        "Alex Paterson",
+        "Keren J. Kanarik",
+        "Mark J. Kushner"
+      ],
+      "year": 2017,
+      "journal": "Journal of Vacuum Science & Technology A: Vacuum, Surfaces, and Films",
+      "urls": {
+        "doi": "https://doi.org/10.1116/1.4979661",
+        "publisher": "https://pubs.aip.org/jva/article/35/3/031306/245603/Atomic-layer-etching-of-3D-structures-in-silicon",
+        "fullText": null
+      },
+      "materials": [
+        "Si"
+      ],
+      "gases": [
+        "Ar",
+        "Cl2"
+      ],
+      "conditions": [],
+      "findings": [
+        "초록은 Si 2D/3D 계산 연구에서 비자기제한 반응이 ARDE와 거칠기를 유발하고 subcycle 시간 조절로 완화될 수 있음을 설명한다.",
+        "단일 EPC 결과만으로 자기제한을 검증할 수 없다는 방법론 참고이다. 전체 반응표와 flux 경계조건은 미확보이다."
+      ],
+      "simulatorUse": [
+        "Phase 2 자기제한 검증 설계 참고; Phase 5 pattern 모델은 보류"
+      ],
+      "verification": {
+        "level": "Abstract verified",
+        "checkedAt": "2026-12-13",
+        "scope": "초록 및 서지 정보만 확인. 전체 방법·반응 계수·원그래프 미확인.",
+        "sources": [
+          {
+            "url": "https://api.crossref.org/works/10.1116/1.4979661",
+            "role": "metadata",
+            "sha256": "5fbf14b4ff78d04c0c9129f64635f0c756a374632470f5df13a68e53c36afd2c"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Publisher-deposited abstract via Crossref"
+      ],
+      "rights": {
+        "licenseURL": null,
+        "note": "공개 접근 가능 여부와 재사용 허가는 별개. 논문/데이터 재사용 라이선스 미확인; 서지 사실·자체 요약만 등록, 원문·그림 재배포 없음.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    },
+    {
+      "id": "feng2026",
+      "doi": "10.1016/j.vacuum.2025.114864",
+      "title": "Process condition optimization for atomic layer etching: Insights into surface phenomena from multiscale computational framework and experiments",
+      "authors": [
+        "Yuqun Feng",
+        "Bowen Sun",
+        "Fan Yang",
+        "Kun Cao",
+        "Bin Shan",
+        "Yuan Gao",
+        "Rong Chen"
+      ],
+      "year": 2026,
+      "journal": "Vacuum",
+      "urls": {
+        "doi": "https://doi.org/10.1016/j.vacuum.2025.114864",
+        "publisher": "https://linkinghub.elsevier.com/retrieve/pii/S0042207X25008541",
+        "fullText": null
+      },
+      "materials": [],
+      "gases": [],
+      "conditions": [],
+      "findings": [
+        "DOI 서지 정보만 확인했다. 제목을 근거로 세부 재료·가스·수율·방정식을 추정하지 않는다."
+      ],
+      "simulatorUse": [
+        "장기 multiscale 방법론 검토 후보; 모델 적용 보류"
+      ],
+      "verification": {
+        "level": "Metadata only",
+        "checkedAt": "2026-12-13",
+        "scope": "제목·저자·연도·DOI 서지 정보만 확인. 연구 내용·수치·계수 미확인.",
+        "sources": [
+          {
+            "url": "https://api.crossref.org/works/10.1016/j.vacuum.2025.114864",
+            "role": "metadata",
+            "sha256": "903527d9844329fe17bb7298119b6c50c33f1b3587758e5e47d9e8fc281126a9"
+          }
+        ]
+      },
+      "extractionLocations": [
+        "Crossref bibliographic metadata; abstract/full text unavailable"
+      ],
+      "rights": {
+        "licenseURL": null,
+        "note": "공개 접근 가능 여부와 재사용 허가는 별개. 논문/데이터 재사용 라이선스 미확인; 서지 사실·자체 요약만 등록, 원문·그림 재배포 없음.",
+        "redistributedAssets": false,
+        "datasetReuse": "not assessed; no executable dataset registered"
+      },
+      "dataStatus": {
+        "benchmarkRecords": 0,
+        "digitizedRecords": 0,
+        "calibrationParameters": 0
+      }
+    }
+  ]
+}
