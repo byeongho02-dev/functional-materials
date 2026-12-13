@@ -5,7 +5,7 @@
     ".github/workflows/validate-fab-preview.yml": {
       "before": "9e09253911fbe32f3ded87550a06b03a70dd9afe52b886d36822107002d4581c",
       "beforeBytes": 4035,
-      "after": "fadd4df09869ced33c30a31a3c114fa4a9bb744c277ec5574e40d01cc3283861"
+      "after": "960e25b3ba913ae1de05ca5ca0c6a72ae92de76499a6233ab920f07780bb5ae5"
     },
     "AGENTS.md": {
       "before": "4c5952c9e7994bd98848988f1adc64471ae659a74e62aa7d3d3be1e36aa46c9a",

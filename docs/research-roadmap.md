@@ -8,7 +8,7 @@
 - [x] Task 02 Concept 기본값과 Research 입력/비활성 결과/출처·JSON 경계
 - [x] Task 03 13개 DOI 및 확인 수준·조건·권한·추출 위치 등록 (원문 4 / 초록 8 / 서지 1)
 - [x] Task 04 unitful recipe, provided plasma adapter, surface-state/model/cycle-solver **계약** 분리
-- [ ] 통합 검사·최종 화면·결과 보고 확정: `ale-research-phase1/RESULTS.md`
+- [x] 통합 검사·최종 화면·결과 보고 확정: `ale-research-phase1/RESULTS.md`
 
 수치 모델·CSV·피팅·진단·연구 그래프는 아직 구현되지 않았다. 문헌 표의 조건은 calibration 데이터셋이 아니다. 입력 초기값은 null이며 정량 결과는 N/A이다.
 

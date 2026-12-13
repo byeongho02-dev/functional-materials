@@ -1,0 +1,61 @@
+{
+  "base": "6e9890c4af6f520b6209205b4f6380ed30bc47bb",
+  "runtimeCommit": "1dcda7d98cfa08e1e895c6253a4dfb1976bc21c1",
+  "researchModelVersion": "ale-research-foundation-1.0.0",
+  "quantitativePredictionEnabled": false,
+  "references": {
+    "Full-text verified": 4,
+    "Abstract verified": 8,
+    "Metadata only": 1
+  },
+  "calibrationDatasets": 0,
+  "validationDatasets": 0,
+  "local": {
+    "fabModel": {
+      "passed": 74,
+      "failed": 0
+    },
+    "fabBrowser": {
+      "startTime": "2026-12-13T19:00:18.704Z",
+      "duration": 899705.9689999999,
+      "expected": 46,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "pagesBrowser": {
+      "startTime": "2026-12-13T19:15:22.842Z",
+      "duration": 928216.606,
+      "expected": 69,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "learningAssertions": 394030,
+    "learningNodeTests": 31,
+    "staticTests": 3,
+    "preservationGuardRetest": 16,
+    "legacyModel": "passed",
+    "optionalLinkedom": "not installed; skipped; actual DOM tested in Chromium"
+  },
+  "ci": {
+    "runtimeCommit": "1dcda7d98cfa08e1e895c6253a4dfb1976bc21c1",
+    "previewRun": 49149296983,
+    "staticRun": 49149296986,
+    "status": "success",
+    "fabModelPassed": 74,
+    "fabBrowserPassed": 46,
+    "pagesBrowserPassed": 69
+  },
+  "standalone": {
+    "file": "ale-v092-fab.html",
+    "bytes": 808252,
+    "sha256": "4438daaea18a1e8b6e9020fa064e88e0b7295b35c895f477e00aa7d98a1e939c"
+  },
+  "limitations": [
+    "No research reaction solver, fitted coefficients or experimental validation yet.",
+    "Chromium desktop/mobile viewport emulation and SwiftShader; no physical-device or Safari/Firefox validation.",
+    "Superseded/interrupted infrastructure runs excluded from final pass counts.",
+    "No main merge or public deployment."
+  ]
+}
