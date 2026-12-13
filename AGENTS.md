@@ -1,5 +1,14 @@
 # Functional Materials 작업 기준
 
+## 현재 우선 작업 — ALE Research Phase 1 (2026-12-13)
+
+- 최신 main `6e9890c`에서 `codex/ale-research-foundation-dec13`으로 분리한다. 재개 위치: `docs/ale-research-phase1/PROGRESS.md`.
+- 이번 사용자 요청은 Task 01–04: 기존 계산 감사, Concept/Research 모드, 검증 수준별 문헌 목록, 렌더링과 분리된 연구 입력·엔진 계약이다. 아래 과거 Research Tools 제외 규칙은 이전 작업 범위이다.
+- Concept 계산·공정 시계·3D·진공 인터록과 모든 학습 자료를 보존한다. 미구현 연구 모델은 N/A이며 정량 예측을 활성화하지 않는다. Phase 2–5는 `docs/research-roadmap.md`에만 기록한다.
+- W/V/eV 및 RF 채널을 분리한다. 논문 확인 수준과 데이터 종류를 구별하며 문헌 사실을 보정 계수로 자동 전환하지 않는다. 미공개 데이터는 외부 전송·저장소 추가 금지.
+- 기존 해시 보존 검사의 필요한 UI 연결 예외는 정확한 전후 파일 목록으로 기록한다. 과거 보존 기록과 Concept 엔진 해시는 그대로 유지한다.
+- 단계별 검사·커밋 및 Draft PR까지만 진행한다. 이 작업의 main 병합·공개 배포는 승인되지 않았다.
+
 ## 현재 ALE 3D 정밀 검토 (2026-12-04)
 
 - 사용자 지시문에 따라 PR #18 `9182642`에서 별도 `codex/ale-3d-precision-dec04` 브랜치로 진행한다. 아래 Materials Learning 작업의 ALE 제외 규칙은 완료된 이전 작업의 범위이다.

@@ -1,0 +1,2221 @@
+{
+  "base": "6e9890c4af6f520b6209205b4f6380ed30bc47bb",
+  "purpose": "Regression values from existing conceptual implementations; not measurements or calibration data",
+  "modern": [
+    {
+      "name": "si-default",
+      "recipe": {
+        "cycles": 2
+      },
+      "power": {},
+      "expected": {
+        "metrics": {
+          "supported": true,
+          "modifiedCount": 16,
+          "sputteredCount": 0,
+          "modifiedRemoval": 1,
+          "unmodifiedSputter": 0,
+          "epc": 1,
+          "coverage": 0,
+          "coveragePeak": 1,
+          "residualLayer": 0,
+          "gasResidual": 0.0003293204389514608,
+          "depth": 2,
+          "regime": "ALE window 후보 · 개질/퍼지/노출 조건 확인",
+          "electronHeating": 1,
+          "ionFlux": 1,
+          "collisionIndex": 1,
+          "meanFreePathRelative": 1,
+          "ionEnergyRelative": 1.0909090909090908,
+          "angularSpread": 0.11000000000000001
+        },
+        "history": [
+          {
+            "cycle": 1,
+            "epc": 1,
+            "depth": 1,
+            "modified": 1,
+            "sputter": 0,
+            "residual": 0
+          },
+          {
+            "cycle": 2,
+            "epc": 1,
+            "depth": 2,
+            "modified": 1,
+            "sputter": 0,
+            "residual": 0
+          }
+        ],
+        "elapsed": 24,
+        "cycle": 2,
+        "eventStates": [
+          [
+            "C2-S01-arrival",
+            "applied"
+          ],
+          [
+            "C2-S02-arrival",
+            "applied"
+          ],
+          [
+            "C2-S03-arrival",
+            "applied"
+          ],
+          [
+            "C2-S04-arrival",
+            "applied"
+          ],
+          [
+            "C2-S05-arrival",
+            "applied"
+          ],
+          [
+            "C2-S06-arrival",
+            "applied"
+          ],
+          [
+            "C2-S07-arrival",
+            "applied"
+          ],
+          [
+            "C2-S08-arrival",
+            "applied"
+          ],
+          [
+            "C2-S09-arrival",
+            "applied"
+          ],
+          [
+            "C2-S10-arrival",
+            "applied"
+          ],
+          [
+            "C2-S11-arrival",
+            "applied"
+          ],
+          [
+            "C2-S12-arrival",
+            "applied"
+          ],
+          [
+            "C2-S01-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S13-arrival",
+            "applied"
+          ],
+          [
+            "C2-S02-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S14-arrival",
+            "applied"
+          ],
+          [
+            "C2-S03-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S15-arrival",
+            "applied"
+          ],
+          [
+            "C2-S04-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S16-arrival",
+            "applied"
+          ],
+          [
+            "C2-S05-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S06-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S07-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S08-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S09-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S10-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S11-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S12-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S13-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S14-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S15-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S16-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S01-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S02-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S03-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S04-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S05-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S06-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S07-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S08-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S09-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S10-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S01-activation",
+            "applied"
+          ],
+          [
+            "C2-S11-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S02-activation",
+            "applied"
+          ],
+          [
+            "C2-S12-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S03-activation",
+            "applied"
+          ],
+          [
+            "C2-S13-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S04-activation",
+            "applied"
+          ],
+          [
+            "C2-S14-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S05-activation",
+            "applied"
+          ],
+          [
+            "C2-S15-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S06-activation",
+            "applied"
+          ],
+          [
+            "C2-S16-ion-arrival",
+            "applied"
+          ],
+          [
+            "C2-S07-activation",
+            "applied"
+          ],
+          [
+            "C2-S08-activation",
+            "applied"
+          ],
+          [
+            "C2-S09-activation",
+            "applied"
+          ],
+          [
+            "C2-S10-activation",
+            "applied"
+          ],
+          [
+            "C2-S01-removal",
+            "applied"
+          ],
+          [
+            "C2-S11-activation",
+            "applied"
+          ],
+          [
+            "C2-S02-removal",
+            "applied"
+          ],
+          [
+            "C2-S12-activation",
+            "applied"
+          ],
+          [
+            "C2-S03-removal",
+            "applied"
+          ],
+          [
+            "C2-S13-activation",
+            "applied"
+          ],
+          [
+            "C2-S04-removal",
+            "applied"
+          ],
+          [
+            "C2-S14-activation",
+            "applied"
+          ],
+          [
+            "C2-S05-removal",
+            "applied"
+          ],
+          [
+            "C2-S15-activation",
+            "applied"
+          ],
+          [
+            "C2-S06-removal",
+            "applied"
+          ],
+          [
+            "C2-S16-activation",
+            "applied"
+          ],
+          [
+            "C2-S07-removal",
+            "applied"
+          ],
+          [
+            "C2-S08-removal",
+            "applied"
+          ],
+          [
+            "C2-S09-removal",
+            "applied"
+          ],
+          [
+            "C2-S10-removal",
+            "applied"
+          ],
+          [
+            "C2-S11-removal",
+            "applied"
+          ],
+          [
+            "C2-S12-removal",
+            "applied"
+          ],
+          [
+            "C2-S13-removal",
+            "applied"
+          ],
+          [
+            "C2-S14-removal",
+            "applied"
+          ],
+          [
+            "C2-S15-removal",
+            "applied"
+          ],
+          [
+            "C2-S16-removal",
+            "applied"
+          ],
+          [
+            "C2-S01-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S02-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S03-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S04-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S05-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S06-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S07-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S08-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S09-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S10-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S11-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S12-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S13-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S14-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S15-exhaust",
+            "applied"
+          ],
+          [
+            "C2-S16-exhaust",
+            "applied"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "oxide-memory",
+      "recipe": {
+        "material": "SiO2",
+        "gas": "C4F8",
+        "adsorption": 8,
+        "cycles": 3
+      },
+      "power": {},
+      "expected": {
+        "metrics": {
+          "supported": true,
+          "modifiedCount": 2,
+          "sputteredCount": 0,
+          "modifiedRemoval": 0.125,
+          "unmodifiedSputter": 0,
+          "epc": 0.125,
+          "coverage": 0.875,
+          "coveragePeak": 1,
+          "residualLayer": 3,
+          "gasResidual": 0.0003353501304664782,
+          "depth": 0.5625,
+          "regime": "Incomplete removal",
+          "electronHeating": 1,
+          "ionFlux": 1,
+          "collisionIndex": 1,
+          "meanFreePathRelative": 1,
+          "ionEnergyRelative": 1.0909090909090908,
+          "angularSpread": 0.11000000000000001
+        },
+        "history": [
+          {
+            "cycle": 1,
+            "epc": 0.25,
+            "depth": 0.25,
+            "modified": 0.25,
+            "sputter": 0,
+            "residual": 1
+          },
+          {
+            "cycle": 2,
+            "epc": 0.1875,
+            "depth": 0.4375,
+            "modified": 0.1875,
+            "sputter": 0,
+            "residual": 2
+          },
+          {
+            "cycle": 3,
+            "epc": 0.125,
+            "depth": 0.5625,
+            "modified": 0.125,
+            "sputter": 0,
+            "residual": 3
+          }
+        ],
+        "elapsed": 48,
+        "cycle": 3,
+        "eventStates": [
+          [
+            "C3-S01-arrival",
+            "applied"
+          ],
+          [
+            "C3-S02-arrival",
+            "applied"
+          ],
+          [
+            "C3-S03-arrival",
+            "applied"
+          ],
+          [
+            "C3-S04-arrival",
+            "applied"
+          ],
+          [
+            "C3-S05-arrival",
+            "applied"
+          ],
+          [
+            "C3-S06-arrival",
+            "applied"
+          ],
+          [
+            "C3-S07-arrival",
+            "applied"
+          ],
+          [
+            "C3-S08-arrival",
+            "applied"
+          ],
+          [
+            "C3-S09-arrival",
+            "applied"
+          ],
+          [
+            "C3-S10-arrival",
+            "applied"
+          ],
+          [
+            "C3-S11-arrival",
+            "applied"
+          ],
+          [
+            "C3-S12-arrival",
+            "applied"
+          ],
+          [
+            "C3-S01-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S13-arrival",
+            "applied"
+          ],
+          [
+            "C3-S02-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S14-arrival",
+            "applied"
+          ],
+          [
+            "C3-S03-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S15-arrival",
+            "applied"
+          ],
+          [
+            "C3-S04-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S16-arrival",
+            "applied"
+          ],
+          [
+            "C3-S05-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S06-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S07-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S08-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S09-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S10-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S11-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S12-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S13-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S14-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S15-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S16-adsorption",
+            "applied"
+          ],
+          [
+            "C3-S01-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S02-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S03-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S04-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S05-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S06-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S07-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S08-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S09-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S10-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S01-activation",
+            "applied"
+          ],
+          [
+            "C3-S11-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S02-activation",
+            "applied"
+          ],
+          [
+            "C3-S12-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S03-activation",
+            "skipped"
+          ],
+          [
+            "C3-S13-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S04-activation",
+            "skipped"
+          ],
+          [
+            "C3-S14-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S05-activation",
+            "skipped"
+          ],
+          [
+            "C3-S15-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S06-activation",
+            "skipped"
+          ],
+          [
+            "C3-S16-ion-arrival",
+            "applied"
+          ],
+          [
+            "C3-S07-activation",
+            "skipped"
+          ],
+          [
+            "C3-S08-activation",
+            "skipped"
+          ],
+          [
+            "C3-S09-activation",
+            "skipped"
+          ],
+          [
+            "C3-S10-activation",
+            "skipped"
+          ],
+          [
+            "C3-S01-removal",
+            "applied"
+          ],
+          [
+            "C3-S11-activation",
+            "skipped"
+          ],
+          [
+            "C3-S02-removal",
+            "applied"
+          ],
+          [
+            "C3-S12-activation",
+            "skipped"
+          ],
+          [
+            "C3-S03-removal",
+            "skipped"
+          ],
+          [
+            "C3-S13-activation",
+            "skipped"
+          ],
+          [
+            "C3-S04-removal",
+            "skipped"
+          ],
+          [
+            "C3-S14-activation",
+            "skipped"
+          ],
+          [
+            "C3-S05-removal",
+            "skipped"
+          ],
+          [
+            "C3-S15-activation",
+            "skipped"
+          ],
+          [
+            "C3-S06-removal",
+            "skipped"
+          ],
+          [
+            "C3-S16-activation",
+            "skipped"
+          ],
+          [
+            "C3-S07-removal",
+            "skipped"
+          ],
+          [
+            "C3-S08-removal",
+            "skipped"
+          ],
+          [
+            "C3-S09-removal",
+            "skipped"
+          ],
+          [
+            "C3-S10-removal",
+            "skipped"
+          ],
+          [
+            "C3-S11-removal",
+            "skipped"
+          ],
+          [
+            "C3-S12-removal",
+            "skipped"
+          ],
+          [
+            "C3-S13-removal",
+            "skipped"
+          ],
+          [
+            "C3-S14-removal",
+            "skipped"
+          ],
+          [
+            "C3-S15-removal",
+            "skipped"
+          ],
+          [
+            "C3-S16-removal",
+            "skipped"
+          ],
+          [
+            "C3-S01-exhaust",
+            "applied"
+          ],
+          [
+            "C3-S02-exhaust",
+            "applied"
+          ],
+          [
+            "C3-S03-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S04-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S05-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S06-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S07-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S08-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S09-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S10-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S11-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S12-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S13-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S14-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S15-exhaust",
+            "skipped"
+          ],
+          [
+            "C3-S16-exhaust",
+            "skipped"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "plasma-off",
+      "recipe": {
+        "cycles": 2
+      },
+      "power": {
+        "plasmaOn": false
+      },
+      "expected": {
+        "metrics": {
+          "supported": true,
+          "modifiedCount": 0,
+          "sputteredCount": 0,
+          "modifiedRemoval": 0,
+          "unmodifiedSputter": 0,
+          "epc": 0,
+          "coverage": 0,
+          "coveragePeak": 0,
+          "residualLayer": 0,
+          "gasResidual": 0.0003293204389514608,
+          "depth": 0,
+          "regime": "Incomplete removal",
+          "electronHeating": 0,
+          "ionFlux": 0,
+          "collisionIndex": 1,
+          "meanFreePathRelative": 1,
+          "ionEnergyRelative": 0,
+          "angularSpread": 0.11000000000000001
+        },
+        "history": [
+          {
+            "cycle": 1,
+            "epc": 0,
+            "depth": 0,
+            "modified": 0,
+            "sputter": 0,
+            "residual": 0
+          },
+          {
+            "cycle": 2,
+            "epc": 0,
+            "depth": 0,
+            "modified": 0,
+            "sputter": 0,
+            "residual": 0
+          }
+        ],
+        "elapsed": 24,
+        "cycle": 2,
+        "eventStates": [
+          [
+            "C2-S01-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S02-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S03-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S04-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S05-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S06-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S07-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S08-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S09-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S10-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S11-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S12-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S01-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S13-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S02-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S14-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S03-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S15-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S04-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S16-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S05-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S06-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S07-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S08-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S09-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S10-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S11-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S12-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S13-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S14-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S15-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S16-adsorption",
+            "skipped"
+          ],
+          [
+            "C2-S01-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S02-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S03-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S04-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S05-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S06-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S07-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S08-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S09-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S10-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S01-activation",
+            "skipped"
+          ],
+          [
+            "C2-S11-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S02-activation",
+            "skipped"
+          ],
+          [
+            "C2-S12-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S03-activation",
+            "skipped"
+          ],
+          [
+            "C2-S13-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S04-activation",
+            "skipped"
+          ],
+          [
+            "C2-S14-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S05-activation",
+            "skipped"
+          ],
+          [
+            "C2-S15-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S06-activation",
+            "skipped"
+          ],
+          [
+            "C2-S16-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S07-activation",
+            "skipped"
+          ],
+          [
+            "C2-S08-activation",
+            "skipped"
+          ],
+          [
+            "C2-S09-activation",
+            "skipped"
+          ],
+          [
+            "C2-S10-activation",
+            "skipped"
+          ],
+          [
+            "C2-S01-removal",
+            "skipped"
+          ],
+          [
+            "C2-S11-activation",
+            "skipped"
+          ],
+          [
+            "C2-S02-removal",
+            "skipped"
+          ],
+          [
+            "C2-S12-activation",
+            "skipped"
+          ],
+          [
+            "C2-S03-removal",
+            "skipped"
+          ],
+          [
+            "C2-S13-activation",
+            "skipped"
+          ],
+          [
+            "C2-S04-removal",
+            "skipped"
+          ],
+          [
+            "C2-S14-activation",
+            "skipped"
+          ],
+          [
+            "C2-S05-removal",
+            "skipped"
+          ],
+          [
+            "C2-S15-activation",
+            "skipped"
+          ],
+          [
+            "C2-S06-removal",
+            "skipped"
+          ],
+          [
+            "C2-S16-activation",
+            "skipped"
+          ],
+          [
+            "C2-S07-removal",
+            "skipped"
+          ],
+          [
+            "C2-S08-removal",
+            "skipped"
+          ],
+          [
+            "C2-S09-removal",
+            "skipped"
+          ],
+          [
+            "C2-S10-removal",
+            "skipped"
+          ],
+          [
+            "C2-S11-removal",
+            "skipped"
+          ],
+          [
+            "C2-S12-removal",
+            "skipped"
+          ],
+          [
+            "C2-S13-removal",
+            "skipped"
+          ],
+          [
+            "C2-S14-removal",
+            "skipped"
+          ],
+          [
+            "C2-S15-removal",
+            "skipped"
+          ],
+          [
+            "C2-S16-removal",
+            "skipped"
+          ],
+          [
+            "C2-S01-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S02-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S03-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S04-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S05-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S06-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S07-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S08-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S09-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S10-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S11-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S12-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S13-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S14-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S15-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S16-exhaust",
+            "skipped"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "bias-off",
+      "recipe": {
+        "cycles": 2
+      },
+      "power": {
+        "biasOn": false
+      },
+      "expected": {
+        "metrics": {
+          "supported": true,
+          "modifiedCount": 0,
+          "sputteredCount": 0,
+          "modifiedRemoval": 0,
+          "unmodifiedSputter": 0,
+          "epc": 0,
+          "coverage": 1,
+          "coveragePeak": 1,
+          "residualLayer": 0,
+          "gasResidual": 0.0003293204389514608,
+          "depth": 0,
+          "regime": "Incomplete removal",
+          "electronHeating": 1,
+          "ionFlux": 1,
+          "collisionIndex": 1,
+          "meanFreePathRelative": 1,
+          "ionEnergyRelative": 0,
+          "angularSpread": 0.11000000000000001
+        },
+        "history": [
+          {
+            "cycle": 1,
+            "epc": 0,
+            "depth": 0,
+            "modified": 0,
+            "sputter": 0,
+            "residual": 0
+          },
+          {
+            "cycle": 2,
+            "epc": 0,
+            "depth": 0,
+            "modified": 0,
+            "sputter": 0,
+            "residual": 0
+          }
+        ],
+        "elapsed": 24,
+        "cycle": 2,
+        "eventStates": [
+          [
+            "C2-S01-arrival",
+            "applied"
+          ],
+          [
+            "C2-S02-arrival",
+            "applied"
+          ],
+          [
+            "C2-S03-arrival",
+            "applied"
+          ],
+          [
+            "C2-S04-arrival",
+            "applied"
+          ],
+          [
+            "C2-S05-arrival",
+            "applied"
+          ],
+          [
+            "C2-S06-arrival",
+            "applied"
+          ],
+          [
+            "C2-S07-arrival",
+            "applied"
+          ],
+          [
+            "C2-S08-arrival",
+            "applied"
+          ],
+          [
+            "C2-S09-arrival",
+            "applied"
+          ],
+          [
+            "C2-S10-arrival",
+            "applied"
+          ],
+          [
+            "C2-S11-arrival",
+            "applied"
+          ],
+          [
+            "C2-S12-arrival",
+            "applied"
+          ],
+          [
+            "C2-S01-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S13-arrival",
+            "applied"
+          ],
+          [
+            "C2-S02-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S14-arrival",
+            "applied"
+          ],
+          [
+            "C2-S03-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S15-arrival",
+            "applied"
+          ],
+          [
+            "C2-S04-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S16-arrival",
+            "applied"
+          ],
+          [
+            "C2-S05-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S06-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S07-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S08-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S09-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S10-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S11-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S12-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S13-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S14-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S15-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S16-adsorption",
+            "applied"
+          ],
+          [
+            "C2-S01-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S02-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S03-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S04-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S05-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S06-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S07-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S08-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S09-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S10-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S01-activation",
+            "skipped"
+          ],
+          [
+            "C2-S11-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S02-activation",
+            "skipped"
+          ],
+          [
+            "C2-S12-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S03-activation",
+            "skipped"
+          ],
+          [
+            "C2-S13-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S04-activation",
+            "skipped"
+          ],
+          [
+            "C2-S14-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S05-activation",
+            "skipped"
+          ],
+          [
+            "C2-S15-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S06-activation",
+            "skipped"
+          ],
+          [
+            "C2-S16-ion-arrival",
+            "skipped"
+          ],
+          [
+            "C2-S07-activation",
+            "skipped"
+          ],
+          [
+            "C2-S08-activation",
+            "skipped"
+          ],
+          [
+            "C2-S09-activation",
+            "skipped"
+          ],
+          [
+            "C2-S10-activation",
+            "skipped"
+          ],
+          [
+            "C2-S01-removal",
+            "skipped"
+          ],
+          [
+            "C2-S11-activation",
+            "skipped"
+          ],
+          [
+            "C2-S02-removal",
+            "skipped"
+          ],
+          [
+            "C2-S12-activation",
+            "skipped"
+          ],
+          [
+            "C2-S03-removal",
+            "skipped"
+          ],
+          [
+            "C2-S13-activation",
+            "skipped"
+          ],
+          [
+            "C2-S04-removal",
+            "skipped"
+          ],
+          [
+            "C2-S14-activation",
+            "skipped"
+          ],
+          [
+            "C2-S05-removal",
+            "skipped"
+          ],
+          [
+            "C2-S15-activation",
+            "skipped"
+          ],
+          [
+            "C2-S06-removal",
+            "skipped"
+          ],
+          [
+            "C2-S16-activation",
+            "skipped"
+          ],
+          [
+            "C2-S07-removal",
+            "skipped"
+          ],
+          [
+            "C2-S08-removal",
+            "skipped"
+          ],
+          [
+            "C2-S09-removal",
+            "skipped"
+          ],
+          [
+            "C2-S10-removal",
+            "skipped"
+          ],
+          [
+            "C2-S11-removal",
+            "skipped"
+          ],
+          [
+            "C2-S12-removal",
+            "skipped"
+          ],
+          [
+            "C2-S13-removal",
+            "skipped"
+          ],
+          [
+            "C2-S14-removal",
+            "skipped"
+          ],
+          [
+            "C2-S15-removal",
+            "skipped"
+          ],
+          [
+            "C2-S16-removal",
+            "skipped"
+          ],
+          [
+            "C2-S01-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S02-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S03-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S04-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S05-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S06-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S07-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S08-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S09-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S10-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S11-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S12-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S13-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S14-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S15-exhaust",
+            "skipped"
+          ],
+          [
+            "C2-S16-exhaust",
+            "skipped"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unsupported",
+      "recipe": {
+        "material": "SiO2",
+        "gas": "Cl2",
+        "cycles": 2
+      },
+      "power": {},
+      "expected": {
+        "metrics": {
+          "supported": false,
+          "epc": null,
+          "depth": null,
+          "coverage": null,
+          "residualLayer": null
+        },
+        "history": [],
+        "elapsed": 0,
+        "cycle": 1,
+        "eventStates": [
+          [
+            "C1-S01-arrival",
+            "pending"
+          ],
+          [
+            "C1-S02-arrival",
+            "pending"
+          ],
+          [
+            "C1-S03-arrival",
+            "pending"
+          ],
+          [
+            "C1-S04-arrival",
+            "pending"
+          ],
+          [
+            "C1-S05-arrival",
+            "pending"
+          ],
+          [
+            "C1-S06-arrival",
+            "pending"
+          ],
+          [
+            "C1-S07-arrival",
+            "pending"
+          ],
+          [
+            "C1-S08-arrival",
+            "pending"
+          ],
+          [
+            "C1-S09-arrival",
+            "pending"
+          ],
+          [
+            "C1-S10-arrival",
+            "pending"
+          ],
+          [
+            "C1-S11-arrival",
+            "pending"
+          ],
+          [
+            "C1-S12-arrival",
+            "pending"
+          ],
+          [
+            "C1-S01-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S13-arrival",
+            "pending"
+          ],
+          [
+            "C1-S02-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S14-arrival",
+            "pending"
+          ],
+          [
+            "C1-S03-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S15-arrival",
+            "pending"
+          ],
+          [
+            "C1-S04-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S16-arrival",
+            "pending"
+          ],
+          [
+            "C1-S05-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S06-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S07-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S08-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S09-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S10-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S11-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S12-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S13-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S14-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S15-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S16-adsorption",
+            "pending"
+          ],
+          [
+            "C1-S01-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S02-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S03-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S04-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S05-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S06-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S07-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S08-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S09-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S10-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S01-activation",
+            "pending"
+          ],
+          [
+            "C1-S11-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S02-activation",
+            "pending"
+          ],
+          [
+            "C1-S12-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S03-activation",
+            "pending"
+          ],
+          [
+            "C1-S13-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S04-activation",
+            "pending"
+          ],
+          [
+            "C1-S14-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S05-activation",
+            "pending"
+          ],
+          [
+            "C1-S15-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S06-activation",
+            "pending"
+          ],
+          [
+            "C1-S16-ion-arrival",
+            "pending"
+          ],
+          [
+            "C1-S07-activation",
+            "pending"
+          ],
+          [
+            "C1-S08-activation",
+            "pending"
+          ],
+          [
+            "C1-S09-activation",
+            "pending"
+          ],
+          [
+            "C1-S10-activation",
+            "pending"
+          ],
+          [
+            "C1-S01-removal",
+            "pending"
+          ],
+          [
+            "C1-S11-activation",
+            "pending"
+          ],
+          [
+            "C1-S02-removal",
+            "pending"
+          ],
+          [
+            "C1-S12-activation",
+            "pending"
+          ],
+          [
+            "C1-S03-removal",
+            "pending"
+          ],
+          [
+            "C1-S13-activation",
+            "pending"
+          ],
+          [
+            "C1-S04-removal",
+            "pending"
+          ],
+          [
+            "C1-S14-activation",
+            "pending"
+          ],
+          [
+            "C1-S05-removal",
+            "pending"
+          ],
+          [
+            "C1-S15-activation",
+            "pending"
+          ],
+          [
+            "C1-S06-removal",
+            "pending"
+          ],
+          [
+            "C1-S16-activation",
+            "pending"
+          ],
+          [
+            "C1-S07-removal",
+            "pending"
+          ],
+          [
+            "C1-S08-removal",
+            "pending"
+          ],
+          [
+            "C1-S09-removal",
+            "pending"
+          ],
+          [
+            "C1-S10-removal",
+            "pending"
+          ],
+          [
+            "C1-S11-removal",
+            "pending"
+          ],
+          [
+            "C1-S12-removal",
+            "pending"
+          ],
+          [
+            "C1-S13-removal",
+            "pending"
+          ],
+          [
+            "C1-S14-removal",
+            "pending"
+          ],
+          [
+            "C1-S15-removal",
+            "pending"
+          ],
+          [
+            "C1-S16-removal",
+            "pending"
+          ],
+          [
+            "C1-S01-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S02-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S03-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S04-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S05-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S06-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S07-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S08-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S09-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S10-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S11-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S12-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S13-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S14-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S15-exhaust",
+            "pending"
+          ],
+          [
+            "C1-S16-exhaust",
+            "pending"
+          ]
+        ]
+      }
+    }
+  ],
+  "legacy": {
+    "coverage": [
+      0,
+      19.353157799677106,
+      65.37863379758821,
+      87.14129048049128,
+      96.7968206894993
+    ],
+    "history": [
+      {
+        "cycle": 1,
+        "coveragePct": 65.625,
+        "exposureTimeS": 5,
+        "sourcePowerW": 300,
+        "ionEnergyEv": 50,
+        "modifiedAtoms": 42,
+        "removedAtoms": 2,
+        "totalRemovedAtoms": 2,
+        "epcA": 0.0424296875,
+        "cumulativeDepthA": 0.0424296875,
+        "surfaceAtoms": 64,
+        "modelType": "conceptual-placeholder"
+      },
+      {
+        "cycle": 2,
+        "coveragePct": 65.625,
+        "exposureTimeS": 5,
+        "sourcePowerW": 300,
+        "ionEnergyEv": 50,
+        "modifiedAtoms": 42,
+        "removedAtoms": 2,
+        "totalRemovedAtoms": 4,
+        "epcA": 0.0424296875,
+        "cumulativeDepthA": 0.084859375,
+        "surfaceAtoms": 64,
+        "modelType": "conceptual-placeholder"
+      },
+      {
+        "cycle": 3,
+        "coveragePct": 65.625,
+        "exposureTimeS": 5,
+        "sourcePowerW": 300,
+        "ionEnergyEv": 50,
+        "modifiedAtoms": 42,
+        "removedAtoms": 2,
+        "totalRemovedAtoms": 6,
+        "epcA": 0.0424296875,
+        "cumulativeDepthA": 0.1272890625,
+        "surfaceAtoms": 64,
+        "modelType": "conceptual-placeholder"
+      }
+    ]
+  }
+}
