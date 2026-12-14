@@ -27,7 +27,12 @@ on:
       - 'assets/ale-v092-chamber.png'
       - 'scripts/build-fab-static.mjs'
       - 'src/fab3d/**'
+      - 'data/references.json'
+      - 'data/benchmarks/**'
+      - 'docs/ale-research-phase1/**'
       - 'tests/fab3d/**'
+      - 'tests/approved-research-foundation.cjs'
+      - 'tests/fixtures/ale-concept-baseline.json'
       - 'tests/pages/**'
       - 'docs/fab3d/**'
       - 'package*.json'
@@ -73,6 +78,7 @@ jobs:
             preview/unified-icp/
             preview/equipment-layout/
             preview/ale-reactions/
+            preview/ale-research-phase1/
             test-results/
           retention-days: 14
       - uses: actions/upload-artifact@v4

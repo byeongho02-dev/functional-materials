@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {createHash}=require('node:crypto');
+const research=require('./approved-research-foundation.cjs');
 const root=path.resolve(__dirname,'..');
 const D=require('../learning-shared/application-stories.js');
 const K=require('../learning-scenes/crystals.js');
@@ -69,7 +70,7 @@ test('historical ALE preservation allows only explicitly reviewed 3D display cha
     for(const file of displayOnly)assert.equal(cleanup.before[file],review?.sha256[file]??baseline.sha256[file],file+' reviewed starting bytes');
   }
   for(const [file,hash]of Object.entries(baseline.sha256)){
-    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),cleanup?.sha256[file]??review?.sha256[file]??hash,file);
+    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),research.expectedHash(file,cleanup?.sha256[file]??review?.sha256[file]??hash),file);
   }
   for(const file of ['ale.html','ale-v092-fab.html','ale-v092-fab-preview.html']){
     const html=fs.readFileSync(path.join(root,file),'utf8');assert.doesNotMatch(html,/applications\.css|application-stories\.js|learning-shared\/applications/);
