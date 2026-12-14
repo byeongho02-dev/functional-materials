@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-literature-candidates",
+  "runtimeConnected": false,
+  "dataKinds": [
+    "Article-reported value",
+    "Graph-extracted value",
+    "Arithmetic-derived value",
+    "Actual raw experimental data"
+  ],
+  "datasetFiles": [
+    "jung2023.benchmark.json",
+    "koo2025.benchmark.json",
+    "kang2025.benchmark.json",
+    "vella2025.benchmark.json"
+  ],
+  "note": "Source evidence and review candidates only. The existing runtime reference DB and Research UI remain unchanged. No parameter fitting/prediction or independent validation is enabled."
+}
