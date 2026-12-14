@@ -1,0 +1,105 @@
+{
+  "phase": "ALE Research Phase 2-A",
+  "reviewDate": "2026-12-14",
+  "base": "93b8bbf3993cbaf2321ebd8ef7cc2466370fa6d1",
+  "branch": "codex/ale-research-phase2a-data-dec14",
+  "scope": "Offline literature evidence, reproducible digitization, readiness and identifiability review; no physics solver, fitting or runtime/UI changes",
+  "evidenceCounts": {
+    "articleReportedClaims": 18,
+    "graphExtractedClaims": 17,
+    "arithmeticDerivedClaims": 1,
+    "rawExperimentalDatasets": 0,
+    "independentSamples": "not established",
+    "activeCalibrationDatasets": 0,
+    "activeValidationDatasets": 0
+  },
+  "sourceLevels": {
+    "jung2023": "Full-text verified",
+    "koo2025": "Full-text verified",
+    "kang2025": "Full-text verified",
+    "vella2025": "Abstract verified; official supplement metadata only"
+  },
+  "directExecution": [
+    {
+      "command": "npm run test:fab:model (baseline before additions)",
+      "result": "passed",
+      "tests": 74
+    },
+    {
+      "command": "node --test tests/fab3d/benchmark-data.test.mjs",
+      "result": "passed",
+      "tests": 13
+    },
+    {
+      "command": "npm run test:fab:model (final)",
+      "result": "passed",
+      "tests": 87,
+      "includesNewDataTests": 13
+    },
+    {
+      "command": "node tests/sim-model.test.js",
+      "result": "passed"
+    },
+    {
+      "command": "node --test tests/pages/*.test.cjs",
+      "result": "passed",
+      "tests": 3
+    },
+    {
+      "command": "node data/benchmarks/validate.cjs",
+      "result": "passed",
+      "datasets": 4,
+      "records": 36,
+      "errors": 0
+    },
+    {
+      "command": "Python jsonschema.Draft202012Validator(schema).iter_errors(dataset)",
+      "result": "passed",
+      "datasetFiles": 4,
+      "errors": 0,
+      "dependencyAdded": false
+    },
+    {
+      "command": "python scripts/benchmarks/reproduce-jung-digitization.py <reviewed public PDF outside git>",
+      "result": "passed",
+      "series": 4,
+      "points": 17,
+      "pdfAndImageSHA256Verified": true
+    },
+    {
+      "command": "npm run build:fab:static; git diff --exit-code -- ale-v092-fab.html",
+      "result": "passed; generated file byte-identical",
+      "bytes": 808252,
+      "sha256": "4438daaea18a1e8b6e9020fa064e88e0b7295b35c895f477e00aa7d98a1e939c"
+    },
+    {
+      "command": "Phase 2-A baseline SHA-256 preservation test",
+      "result": "passed",
+      "existingPaths": 330,
+      "allowedExistingChanges": [
+        "data/benchmarks/README.md"
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "ciOnly": {
+    "status": "not run yet; will be updated after Draft PR checks",
+    "fullBrowserAndLearningRegression": "not claimed as a local execution"
+  },
+  "notExecutedDirectly": [
+    "Full local browser/learning regression (all UI/runtime/education bytes unchanged; CI will run existing suites)"
+  ],
+  "limitations": [
+    "No main Vella ROM text/equations/coefficients obtained",
+    "No raw experiments, measurement uncertainty definitions, calibrated radical/ion flux or fluence, direct coverage or residual FC thickness obtained",
+    "No physical-model calibration or independent predictive validation performed",
+    "Koo article reuse permission unresolved; Kang numeric facts only, no plot digitization",
+    "All candidate calibration/validation eligibility false; all assignments null"
+  ],
+  "mainMerged": false,
+  "deployed": false,
+  "interpretation": "Passing tests verify evidence structure, extraction reproducibility and byte preservation, not quantitative physical prediction accuracy."
+}
