@@ -16,8 +16,8 @@
       "referenceId": "jung2023",
       "material": "PolySi (SOI)",
       "gasChemistry": [
-        "Cl2",
-        "Ar"
+        "Ar",
+        "Cl2 (adsorption participation unspecified for this sweep)"
       ],
       "location": {
         "figure": "3",
@@ -275,8 +275,8 @@
       "referenceId": "jung2023",
       "material": "PolySi (SOI)",
       "gasChemistry": [
-        "Cl2",
-        "Ar"
+        "Ar",
+        "Cl2 (adsorption participation unspecified for this sweep)"
       ],
       "location": {
         "figure": "3",
@@ -352,8 +352,8 @@
       "referenceId": "jung2023",
       "material": "PolySi (SOI)",
       "gasChemistry": [
-        "Cl2",
-        "Ar"
+        "Ar",
+        "Cl2 (adsorption participation unspecified for this sweep)"
       ],
       "location": {
         "figure": "3",
@@ -429,8 +429,8 @@
       "referenceId": "jung2023",
       "material": "PolySi (SOI)",
       "gasChemistry": [
-        "Cl2",
-        "Ar"
+        "Ar",
+        "Cl2 (adsorption participation unspecified for this sweep)"
       ],
       "location": {
         "figure": "3",
@@ -506,8 +506,8 @@
       "referenceId": "jung2023",
       "material": "PolySi (SOI)",
       "gasChemistry": [
-        "Cl2",
-        "Ar"
+        "Ar",
+        "Cl2 (adsorption participation unspecified for this sweep)"
       ],
       "location": {
         "figure": "3",
@@ -1590,7 +1590,9 @@
       "location": {
         "figure": "4",
         "table": null,
-        "page": 6
+        "page": 5,
+        "figurePage": 6,
+        "section": "Results paragraph reporting Figure 4"
       },
       "recipeId": "jung2023-fig4-cyclic-30s",
       "independentVariable": {

@@ -24,6 +24,12 @@ test('each scientific record retains the requested fields, source locations and 
     assert.ok(r.location.figure && r.location.page); assert.equal(r.calibrationEligibility.eligible, false);
     assert.equal(r.validationEligibility.eligible, false); assert.ok(r.calibrationEligibility.reasonCodes.length);
   }
+  const input = clone();
+  const reported = records(input).find(r => r.id === 'jung2023-fig4-reported-epc');
+  assert.equal(reported.location.page, 5); assert.equal(reported.location.figurePage, 6);
+  const iedf = input.datasets.find(d => d.referenceId === 'koo2025').recipes.find(r => r.id === 'koo2025-fig4a-iedf');
+  assert.equal(iedf.unknownConditions.iedfAcquisitionTimeS, null);
+  assert.ok(!iedf.conditions.some(c => c.quantity === 'activation_time'));
 });
 test('a Figure 5 point cannot silently inherit Figure 6 recipe conditions', () => {
   const input = clone(), d = input.datasets.find(d => d.referenceId === 'jung2023');

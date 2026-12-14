@@ -63,6 +63,7 @@ Fig.6의 두 축은 독립적인 측정 목표로 세지 않는다. EPC가 depth
 - Fig.5 본문 p.110: duty 30%에서 12.56/41.68/60 MHz의 EPC 0.7/0.9/약 1.0 Å/cycle. 초록/결론은 60 MHz·30%를 1.1로 요약한다. 두 주장을 같은 conflict group으로 보관하고 선택·평균·독립 표본화를 하지 않는다.
 - 100%(CW)/60%의 1.1 Å/cycle 요약은 aggregate 한 건이다. RF 3개×duty 2개라는 이유로 독립 측정 6건으로 늘리지 않았다.
 - 두께 전후 차이를 cycle 수로 나눈 평균 EPC이며 실제 각 cycle EPC trace는 아니다. RFEA numeric bins/정규화·응답 보정/절대 ion flux/fluence와 pulse repetition frequency는 없다. RF carrier MHz를 pulse Hz로 사용하거나 flux∝duty로 단정하지 않는다.
+- ALE activation의 20 s를 IEDF 측정의 acquisition time으로 복사하지 않았다. 동일 Figure 4의 조건 맥락과 별도로 diagnostic trace의 실제 수집 시간은 미확보다.
 
 ### Kang: 핵심 SiO₂/FC 데이터와 한계
 

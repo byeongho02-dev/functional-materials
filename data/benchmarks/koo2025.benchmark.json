@@ -155,14 +155,6 @@
           "sourceLocation": "p.108 Fig.4(b) text"
         },
         {
-          "quantity": "activation_time",
-          "value": 20,
-          "unit": "s",
-          "stage": "activation",
-          "channel": null,
-          "sourceLocation": "p.108 Fig.4(b) text"
-        },
-        {
           "quantity": "bias_voltage",
           "value": 7,
           "unit": "V",
@@ -181,10 +173,12 @@
         "biasPowerW": null,
         "meanIonEnergyEv": null,
         "numericalIEDF": null,
-        "pulseRepetitionFrequencyHz": null
+        "pulseRepetitionFrequencyHz": null,
+        "iedfAcquisitionTimeS": null
       },
       "notes": [
-        "RFEA distribution peak is not mean ion energy or an absolute ion flux. No numerical IEDF bins/response calibration are available. Settings are associated with Fig.4 discussion, not raw run pairing."
+        "RFEA distribution peak is not mean ion energy or an absolute ion flux. No numerical IEDF bins/response calibration are available. Settings are associated with Fig.4 discussion, not raw run pairing.",
+        "The 20 s activation duration describes the ALE protocol, not a separately documented RFEA acquisition duration; it is not assigned to this diagnostic trace."
       ]
     },
     {
