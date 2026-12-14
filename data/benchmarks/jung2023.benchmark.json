@@ -1,0 +1,1900 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-literature-candidates",
+  "referenceId": "jung2023",
+  "doi": "10.3390/ma16103611",
+  "title": "Atomic Layer Etching Using a Novel Radical Generation Module",
+  "authors": [
+    "Junho Jung",
+    "Kyongnam Kim"
+  ],
+  "runtimeConnected": false,
+  "predictionEnabled": false,
+  "recipes": [
+    {
+      "id": "jung2023-fig3-sputter",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "3",
+        "table": null,
+        "page": 5
+      },
+      "processVariant": "sputtering-control",
+      "conditions": [
+        {
+          "quantity": "cycle_count",
+          "value": 30,
+          "unit": "cycle",
+          "stage": "sputtering-control",
+          "channel": null,
+          "sourceLocation": "p.5 Fig.3 text"
+        }
+      ],
+      "unknownConditions": {
+        "radicalFlux": null,
+        "ionFlux": null,
+        "ionFluence": null,
+        "initialSurfaceCoverage": null,
+        "measurementUncertaintyDefinition": null,
+        "gasFlowSccm": null,
+        "biasPowerW": null,
+        "meanIonEnergyEv": null,
+        "numericalIEDF": null,
+        "pulseRepetitionFrequencyHz": null
+      },
+      "notes": [
+        "The paper frames this as sputtering to select a desorption bias. Adsorption presence and complete settings for this sweep are not independently specified; no Fig.4 recipe is silently substituted. Do not label this full-cycle EPC or yield versus ion energy."
+      ]
+    },
+    {
+      "id": "jung2023-fig4-cyclic-30s",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4",
+        "table": null,
+        "page": 6
+      },
+      "processVariant": "full-cycle",
+      "conditions": [
+        {
+          "quantity": "source_power",
+          "value": 30,
+          "unit": "W",
+          "stage": "adsorption",
+          "channel": "radical module",
+          "sourceLocation": "Fig.4 annotation; p.5 text"
+        },
+        {
+          "quantity": "pressure",
+          "value": 0.4,
+          "unit": "Pa",
+          "stage": "adsorption",
+          "channel": null,
+          "sourceLocation": "p.5 Results, Fig.4 text"
+        },
+        {
+          "quantity": "pressure",
+          "value": 3,
+          "unit": "mTorr",
+          "stage": "adsorption",
+          "channel": null,
+          "sourceLocation": "Fig.4 annotation"
+        },
+        {
+          "quantity": "adsorption_time",
+          "value": 30,
+          "unit": "s",
+          "stage": "adsorption",
+          "channel": null,
+          "sourceLocation": "Fig.4 annotation; p.5 text"
+        },
+        {
+          "quantity": "source_power",
+          "value": 200,
+          "unit": "W",
+          "stage": "activation",
+          "channel": "main",
+          "sourceLocation": "Fig.4 annotation; p.5 text"
+        },
+        {
+          "quantity": "bias_voltage",
+          "value": 7,
+          "unit": "V",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "Fig.4 annotation; p.5 text"
+        },
+        {
+          "quantity": "pressure",
+          "value": 0.66,
+          "unit": "Pa",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.5 text"
+        },
+        {
+          "quantity": "pressure",
+          "value": 5,
+          "unit": "mTorr",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "Fig.4 annotation"
+        },
+        {
+          "quantity": "activation_time",
+          "value": 20,
+          "unit": "s",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "Fig.4 annotation"
+        }
+      ],
+      "unknownConditions": {
+        "radicalFlux": null,
+        "ionFlux": null,
+        "ionFluence": null,
+        "initialSurfaceCoverage": null,
+        "measurementUncertaintyDefinition": null,
+        "gasFlowSccm": null,
+        "biasPowerW": null,
+        "meanIonEnergyEv": null,
+        "numericalIEDF": null,
+        "pulseRepetitionFrequencyHz": null
+      },
+      "notes": [
+        "Approximate Pa/mTorr reporting is retained as printed, not used to infer flow. Fig.4 sequential cycle regions/half-step histories are not assumed independent raw experiments."
+      ]
+    },
+    {
+      "id": "jung2023-fig5-time-sweep",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 6
+      },
+      "processVariant": "full-cycle",
+      "conditions": [],
+      "unknownConditions": {
+        "radicalFlux": null,
+        "ionFlux": null,
+        "ionFluence": null,
+        "initialSurfaceCoverage": null,
+        "measurementUncertaintyDefinition": null,
+        "gasFlowSccm": null,
+        "biasPowerW": null,
+        "meanIonEnergyEv": null,
+        "numericalIEDF": null,
+        "pulseRepetitionFrequencyHz": null
+      },
+      "notes": [
+        "Adsorption-time sweep in Results. Complete pressure/power/activation-time recipe is not repeated in Fig.5 text/caption. Do not silently copy all Fig.4 or Fig.6 settings.",
+        "Methods describes the grounded mesh radical module and SOI sample; it does not provide absolute radical flux/coverage for these points."
+      ]
+    },
+    {
+      "id": "jung2023-fig6-cycle-sweep",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "processVariant": "full-cycle",
+      "conditions": [
+        {
+          "quantity": "source_power",
+          "value": 30,
+          "unit": "W",
+          "stage": "adsorption",
+          "channel": "radical module",
+          "sourceLocation": "p.7 Fig.6 text"
+        },
+        {
+          "quantity": "pressure",
+          "value": 4,
+          "unit": "Pa",
+          "stage": "adsorption",
+          "channel": null,
+          "sourceLocation": "p.7 Fig.6 text"
+        },
+        {
+          "quantity": "adsorption_time",
+          "value": 5,
+          "unit": "s",
+          "stage": "adsorption",
+          "channel": null,
+          "sourceLocation": "p.7 Fig.6 text"
+        },
+        {
+          "quantity": "source_power",
+          "value": 200,
+          "unit": "W",
+          "stage": "activation",
+          "channel": "main",
+          "sourceLocation": "p.7 Fig.6 text"
+        },
+        {
+          "quantity": "bias_voltage",
+          "value": 7,
+          "unit": "V",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.7 Fig.6 text"
+        },
+        {
+          "quantity": "pressure",
+          "value": 0.66,
+          "unit": "Pa",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.7 Fig.6 text"
+        }
+      ],
+      "unknownConditions": {
+        "radicalFlux": null,
+        "ionFlux": null,
+        "ionFluence": null,
+        "initialSurfaceCoverage": null,
+        "measurementUncertaintyDefinition": null,
+        "gasFlowSccm": null,
+        "biasPowerW": null,
+        "meanIonEnergyEv": null,
+        "numericalIEDF": null,
+        "pulseRepetitionFrequencyHz": null
+      },
+      "notes": [
+        "Cl2 is printed as 4 Pa here versus 0.4 Pa in Fig.4 text. No correction or recipe merge without author clarification.",
+        "Activation/purge times are not restated in Fig.6 text. EPC/depth are correlated; EPC appears consistent with depth/N and is not an instantaneous cycle trace."
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "jung2023-fig3-sputter-p1",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "3",
+        "table": null,
+        "page": 5
+      },
+      "recipeId": "jung2023-fig3-sputter",
+      "independentVariable": {
+        "quantity": "bias_voltage",
+        "value": 14.0,
+        "unit": "V",
+        "approximate": true
+      },
+      "quantity": "sputtering_per_cycle",
+      "measuredValue": null,
+      "extractedValue": 0.026,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig3-v14.0",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig3-sputter",
+        "pixel": [
+          673,
+          867
+        ],
+        "axisUnit": "nm/cycle",
+        "roundingDecimals": 3
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig3-sputter-p2",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "3",
+        "table": null,
+        "page": 5
+      },
+      "recipeId": "jung2023-fig3-sputter",
+      "independentVariable": {
+        "quantity": "bias_voltage",
+        "value": 19.0,
+        "unit": "V",
+        "approximate": true
+      },
+      "quantity": "sputtering_per_cycle",
+      "measuredValue": null,
+      "extractedValue": 0.057,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig3-v19.0",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig3-sputter",
+        "pixel": [
+          775,
+          741
+        ],
+        "axisUnit": "nm/cycle",
+        "roundingDecimals": 3
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig3-sputter-p3",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "3",
+        "table": null,
+        "page": 5
+      },
+      "recipeId": "jung2023-fig3-sputter",
+      "independentVariable": {
+        "quantity": "bias_voltage",
+        "value": 21.0,
+        "unit": "V",
+        "approximate": true
+      },
+      "quantity": "sputtering_per_cycle",
+      "measuredValue": null,
+      "extractedValue": 0.074,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig3-v21.0",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig3-sputter",
+        "pixel": [
+          815,
+          672
+        ],
+        "axisUnit": "nm/cycle",
+        "roundingDecimals": 3
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig3-sputter-p4",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "3",
+        "table": null,
+        "page": 5
+      },
+      "recipeId": "jung2023-fig3-sputter",
+      "independentVariable": {
+        "quantity": "bias_voltage",
+        "value": 25.0,
+        "unit": "V",
+        "approximate": true
+      },
+      "quantity": "sputtering_per_cycle",
+      "measuredValue": null,
+      "extractedValue": 0.119,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig3-v25.0",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig3-sputter",
+        "pixel": [
+          896,
+          488
+        ],
+        "axisUnit": "nm/cycle",
+        "roundingDecimals": 3
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig5-time-p1",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 6
+      },
+      "recipeId": "jung2023-fig5-time-sweep",
+      "independentVariable": {
+        "quantity": "adsorption_time",
+        "value": 3.0,
+        "unit": "s",
+        "approximate": true
+      },
+      "quantity": "epc",
+      "measuredValue": null,
+      "extractedValue": 0.103,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig5-t3",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig5-time",
+        "pixel": [
+          243,
+          356
+        ],
+        "axisUnit": "nm/cycle",
+        "roundingDecimals": 3
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig5-time-p2",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 6
+      },
+      "recipeId": "jung2023-fig5-time-sweep",
+      "independentVariable": {
+        "quantity": "adsorption_time",
+        "value": 5.0,
+        "unit": "s",
+        "approximate": true
+      },
+      "quantity": "epc",
+      "measuredValue": null,
+      "extractedValue": 0.124,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig5-t5",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig5-time",
+        "pixel": [
+          283,
+          288
+        ],
+        "axisUnit": "nm/cycle",
+        "roundingDecimals": 3
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig5-time-p3",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 6
+      },
+      "recipeId": "jung2023-fig5-time-sweep",
+      "independentVariable": {
+        "quantity": "adsorption_time",
+        "value": 10.0,
+        "unit": "s",
+        "approximate": true
+      },
+      "quantity": "epc",
+      "measuredValue": null,
+      "extractedValue": 0.123,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig5-t10",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig5-time",
+        "pixel": [
+          383,
+          290
+        ],
+        "axisUnit": "nm/cycle",
+        "roundingDecimals": 3
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig5-time-p4",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 6
+      },
+      "recipeId": "jung2023-fig5-time-sweep",
+      "independentVariable": {
+        "quantity": "adsorption_time",
+        "value": 20.0,
+        "unit": "s",
+        "approximate": true
+      },
+      "quantity": "epc",
+      "measuredValue": null,
+      "extractedValue": 0.119,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig5-t20",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig5-time",
+        "pixel": [
+          583,
+          305
+        ],
+        "axisUnit": "nm/cycle",
+        "roundingDecimals": 3
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig5-time-p5",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 6
+      },
+      "recipeId": "jung2023-fig5-time-sweep",
+      "independentVariable": {
+        "quantity": "adsorption_time",
+        "value": 30.0,
+        "unit": "s",
+        "approximate": true
+      },
+      "quantity": "epc",
+      "measuredValue": null,
+      "extractedValue": 0.113,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig5-t30",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig5-time",
+        "pixel": [
+          783,
+          324
+        ],
+        "axisUnit": "nm/cycle",
+        "roundingDecimals": 3
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig6-depth-p1",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "recipeId": "jung2023-fig6-cycle-sweep",
+      "independentVariable": {
+        "quantity": "cycle_count",
+        "value": 10.0,
+        "unit": "cycle",
+        "approximate": true
+      },
+      "quantity": "cumulative_etch_depth",
+      "measuredValue": null,
+      "extractedValue": 1.08,
+      "derivedValue": null,
+      "unit": "nm",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig6-cycle10",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig6-depth",
+        "pixel": [
+          208,
+          329
+        ],
+        "axisUnit": "nm",
+        "roundingDecimals": 2
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig6-depth-p2",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "recipeId": "jung2023-fig6-cycle-sweep",
+      "independentVariable": {
+        "quantity": "cycle_count",
+        "value": 20.0,
+        "unit": "cycle",
+        "approximate": true
+      },
+      "quantity": "cumulative_etch_depth",
+      "measuredValue": null,
+      "extractedValue": 2.27,
+      "derivedValue": null,
+      "unit": "nm",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig6-cycle20",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig6-depth",
+        "pixel": [
+          309,
+          234
+        ],
+        "axisUnit": "nm",
+        "roundingDecimals": 2
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig6-depth-p3",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "recipeId": "jung2023-fig6-cycle-sweep",
+      "independentVariable": {
+        "quantity": "cycle_count",
+        "value": 30.0,
+        "unit": "cycle",
+        "approximate": true
+      },
+      "quantity": "cumulative_etch_depth",
+      "measuredValue": null,
+      "extractedValue": 3.42,
+      "derivedValue": null,
+      "unit": "nm",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig6-cycle30",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig6-depth",
+        "pixel": [
+          410,
+          142
+        ],
+        "axisUnit": "nm",
+        "roundingDecimals": 2
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig6-depth-p4",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "recipeId": "jung2023-fig6-cycle-sweep",
+      "independentVariable": {
+        "quantity": "cycle_count",
+        "value": 40.0,
+        "unit": "cycle",
+        "approximate": true
+      },
+      "quantity": "cumulative_etch_depth",
+      "measuredValue": null,
+      "extractedValue": 4.54,
+      "derivedValue": null,
+      "unit": "nm",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig6-cycle40",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig6-depth",
+        "pixel": [
+          511,
+          53
+        ],
+        "axisUnit": "nm",
+        "roundingDecimals": 2
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig6-epc-p1",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "recipeId": "jung2023-fig6-cycle-sweep",
+      "independentVariable": {
+        "quantity": "cycle_count",
+        "value": 10.0,
+        "unit": "cycle",
+        "approximate": true
+      },
+      "quantity": "epc",
+      "measuredValue": null,
+      "extractedValue": 1.08,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig6-cycle10",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig6-epc",
+        "pixel": [
+          208,
+          218
+        ],
+        "axisUnit": "Å/cycle",
+        "roundingDecimals": 2
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig6-epc-p2",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "recipeId": "jung2023-fig6-cycle-sweep",
+      "independentVariable": {
+        "quantity": "cycle_count",
+        "value": 20.0,
+        "unit": "cycle",
+        "approximate": true
+      },
+      "quantity": "epc",
+      "measuredValue": null,
+      "extractedValue": 1.18,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig6-cycle20",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig6-epc",
+        "pixel": [
+          309,
+          196
+        ],
+        "axisUnit": "Å/cycle",
+        "roundingDecimals": 2
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig6-epc-p3",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "recipeId": "jung2023-fig6-cycle-sweep",
+      "independentVariable": {
+        "quantity": "cycle_count",
+        "value": 30.0,
+        "unit": "cycle",
+        "approximate": true
+      },
+      "quantity": "epc",
+      "measuredValue": null,
+      "extractedValue": 1.16,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig6-cycle30",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig6-epc",
+        "pixel": [
+          410,
+          200
+        ],
+        "axisUnit": "Å/cycle",
+        "roundingDecimals": 2
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig6-epc-p4",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "recipeId": "jung2023-fig6-cycle-sweep",
+      "independentVariable": {
+        "quantity": "cycle_count",
+        "value": 40.0,
+        "unit": "cycle",
+        "approximate": true
+      },
+      "quantity": "epc",
+      "measuredValue": null,
+      "extractedValue": 1.13,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual marker centers + labelled linear-axis coordinate conversion; no fitted curve",
+      "dataProvenance": {
+        "kind": "Graph-extracted value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig6-cycle40",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [],
+        "coordinatesFile": "extraction/jung2023-markers.json",
+        "seriesId": "jung2023-fig6-epc",
+        "pixel": [
+          511,
+          207
+        ],
+        "axisUnit": "Å/cycle",
+        "roundingDecimals": 2
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Graph-derived approximation, not raw data. Visible error bars have no confirmed statistical definition; measurement uncertainty remains null."
+      ]
+    },
+    {
+      "id": "jung2023-fig4-reported-epc",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4",
+        "table": null,
+        "page": 6
+      },
+      "recipeId": "jung2023-fig4-cyclic-30s",
+      "independentVariable": {
+        "quantity": "adsorption_time",
+        "value": 30,
+        "unit": "s"
+      },
+      "quantity": "epc",
+      "measuredValue": 0.11,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig4-reported-epc",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Approximate cyclic EPC in p.5 Results; not applied as an exact value to every Fig.5 point."
+      ]
+    },
+    {
+      "id": "jung2023-fig5-reported-t3",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 6
+      },
+      "recipeId": "jung2023-fig5-time-sweep",
+      "independentVariable": {
+        "quantity": "adsorption_time",
+        "value": 3,
+        "unit": "s"
+      },
+      "quantity": "epc",
+      "measuredValue": 0.1,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig5-t3",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Approximate p.6 text. Same underlying point as digitized t=3 s; do not count both as independent samples."
+      ]
+    },
+    {
+      "id": "jung2023-fig6-reported-nominal-epc",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "recipeId": "jung2023-fig6-cycle-sweep",
+      "independentVariable": {
+        "quantity": "cycle_count",
+        "value": null,
+        "values": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "unit": "cycle"
+      },
+      "quantity": "nominal_epc_summary",
+      "measuredValue": 0.11,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "nm/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig6-summary",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Approximate Results summary across tested cycle counts, not four independent exact measurements."
+      ]
+    },
+    {
+      "id": "jung2023-fig6-arithmetic-depth40",
+      "referenceId": "jung2023",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "recipeId": "jung2023-fig6-cycle-sweep",
+      "independentVariable": {
+        "quantity": "cycle_count",
+        "value": 40,
+        "unit": "cycle"
+      },
+      "quantity": "nominal_cumulative_depth",
+      "measuredValue": null,
+      "extractedValue": null,
+      "derivedValue": 4.4,
+      "unit": "nm",
+      "measurementUncertainty": null,
+      "extractionMethod": "arithmetic using explicitly linked parent; not a new measurement",
+      "dataProvenance": {
+        "kind": "Arithmetic-derived value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.3390/ma16103611",
+        "sourceURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10222077/fullTextXML",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "jung2023-fig6-summary",
+        "splitGroupId": "jung2023",
+        "parentRecordIds": [
+          "jung2023-fig6-reported-nominal-epc"
+        ],
+        "expression": "parent.measuredValue * independentVariable.value"
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "DERIVED_NOT_MEASURED"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "DERIVED_NOT_INDEPENDENT"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "permitted-with-attribution",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "scope": "Article and extracted figure data with attribution; only numeric coordinates/results and own summaries committed.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "0.11 nm/cycle × 40 cycles = 4.4 nm is arithmetic using a rounded nominal EPC. It is not the measured Figure 6 depth and not an independent validation point."
+      ]
+    }
+  ],
+  "qualitativeObservations": [
+    {
+      "location": {
+        "figure": "3",
+        "table": null,
+        "page": 5
+      },
+      "observation": "Near-zero/clipped low-bias markers are not registered as exact zero values; 7 V is a bias-voltage condition, not 7 eV."
+    },
+    {
+      "location": {
+        "figure": "4",
+        "table": null,
+        "page": 6
+      },
+      "observation": "Adsorption-only and desorption-only regions contain small plotted signals. No exact zero or synergy is inferred without raw histories and detection limits."
+    },
+    {
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 6
+      },
+      "observation": "Plotted 5–30 s values are roughly 0.124 to 0.113 nm/cycle; the plateau does not identify physical coverage or k_ads without removal/coverage assumptions."
+    },
+    {
+      "location": {
+        "figure": "6",
+        "table": null,
+        "page": 7
+      },
+      "observation": "Left axis is depth in nm; blue right axis is EPC in Å/cycle. Correlated depth and EPC are not independent calibration/validation targets."
+    }
+  ],
+  "missingData": [
+    "Raw thickness measurements, repeat IDs, uncertainty/error-bar definition, initial coverage, Cl flux, ion flux/fluence/energy distribution",
+    "Fig.4 versus Fig.6 pressure discrepancy; complete Fig.5 recipe and Fig.6 purge/activation times",
+    "Time-resolved coverage or sub-3 s adsorption points and matched removal-only/adsorption-only controls"
+  ],
+  "rawExperimentalDatasets": 0
+}

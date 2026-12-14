@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-literature-candidates",
+  "referenceId": "vella2025",
+  "doi": "10.1021/acs.jpcb.5c01378",
+  "title": "Si–Cl2–Ar+ Atomic Layer Etching Window: A Fundamental Study Using Molecular Dynamics Simulations and a Reduced Order Model",
+  "authors": [
+    "Joseph R. Vella",
+    "David B. Graves"
+  ],
+  "runtimeConnected": false,
+  "predictionEnabled": false,
+  "recipes": [],
+  "records": [],
+  "qualitativeObservations": [
+    {
+      "location": {
+        "figure": null,
+        "table": null,
+        "page": null,
+        "section": "Abstract; official Figshare supplement metadata"
+      },
+      "observation": "Abstract reports normal-incidence MD/ROM window about 15–20 eV and ion-fluence dependence. This is a simulation summary, not an experimental benchmark, transferable threshold or set of ROM coefficients."
+    }
+  ],
+  "missingData": [
+    "Main paper full ROM equations, adsorption law, energy-dependent yields and fitted parameters with units",
+    "Numerical ion-fluence/energy grids, MD outputs, applicability bounds and coefficient provenance",
+    "Main manuscript lawful access; the three official supplements are movie metadata, not an equation document"
+  ],
+  "rawExperimentalDatasets": 0
+}

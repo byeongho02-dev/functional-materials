@@ -1,0 +1,1099 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-literature-candidates",
+  "referenceId": "koo2025",
+  "doi": "10.5695/JSSE.2025.58.2.104",
+  "title": "A Study on the Application of Atomic Layer Etching Using Radical Selective Adsorption and Ion Energy Control",
+  "authors": [
+    "Min Koo",
+    "Kyong-Nam Kim"
+  ],
+  "runtimeConnected": false,
+  "predictionEnabled": false,
+  "recipes": [
+    {
+      "id": "koo2025-fig4b-rf-sweep",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4b",
+        "table": null,
+        "page": 108
+      },
+      "processVariant": "full-cycle",
+      "conditions": [
+        {
+          "quantity": "source_power",
+          "value": 30,
+          "unit": "W",
+          "stage": "adsorption",
+          "channel": "radical module",
+          "sourceLocation": "p.108 preceding ALE recipe"
+        },
+        {
+          "quantity": "pressure",
+          "value": 3,
+          "unit": "mTorr",
+          "stage": "adsorption",
+          "channel": null,
+          "sourceLocation": "p.108 preceding ALE recipe"
+        },
+        {
+          "quantity": "adsorption_time",
+          "value": 30,
+          "unit": "s",
+          "stage": "adsorption",
+          "channel": null,
+          "sourceLocation": "p.108 preceding ALE recipe"
+        },
+        {
+          "quantity": "source_power",
+          "value": 200,
+          "unit": "W",
+          "stage": "activation",
+          "channel": "main",
+          "sourceLocation": "p.108 Fig.4(b) text"
+        },
+        {
+          "quantity": "pressure",
+          "value": 5,
+          "unit": "mTorr",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.108 Fig.4(b) text"
+        },
+        {
+          "quantity": "activation_time",
+          "value": 20,
+          "unit": "s",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.108 Fig.4(b) text"
+        },
+        {
+          "quantity": "bias_voltage",
+          "value": 7,
+          "unit": "V",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.110 Fig.4 discussion"
+        },
+        {
+          "quantity": "cycle_count",
+          "value": 50,
+          "unit": "cycle",
+          "stage": "full-cycle",
+          "channel": null,
+          "sourceLocation": "p.108 Fig.4(b) text"
+        },
+        {
+          "quantity": "purge_time",
+          "value": 30,
+          "unit": "s",
+          "stage": "purge-1",
+          "channel": null,
+          "sourceLocation": "p.108 preceding ALE protocol; Fig.5 refers to preceding ALE conditions"
+        },
+        {
+          "quantity": "purge_time",
+          "value": 5,
+          "unit": "s",
+          "stage": "purge-2",
+          "channel": null,
+          "sourceLocation": "p.108 preceding ALE protocol; Fig.5 refers to preceding ALE conditions"
+        }
+      ],
+      "unknownConditions": {
+        "radicalFlux": null,
+        "ionFlux": null,
+        "ionFluence": null,
+        "initialSurfaceCoverage": null,
+        "measurementUncertaintyDefinition": null,
+        "gasFlowSccm": null,
+        "biasPowerW": null,
+        "meanIonEnergyEv": null,
+        "numericalIEDF": null,
+        "pulseRepetitionFrequencyHz": null
+      },
+      "notes": [
+        "Adsorption settings are explicitly stated in the preceding p.108 ALE protocol, rather than a new measurement of radical flux. Source RF is 13.56 MHz (Methods); bias frequency is swept separately."
+      ]
+    },
+    {
+      "id": "koo2025-fig4a-iedf",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4a",
+        "table": null,
+        "page": 110
+      },
+      "processVariant": "diagnostic",
+      "conditions": [
+        {
+          "quantity": "source_power",
+          "value": 200,
+          "unit": "W",
+          "stage": "activation",
+          "channel": "main",
+          "sourceLocation": "p.108 Fig.4(b) text"
+        },
+        {
+          "quantity": "pressure",
+          "value": 5,
+          "unit": "mTorr",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.108 Fig.4(b) text"
+        },
+        {
+          "quantity": "activation_time",
+          "value": 20,
+          "unit": "s",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.108 Fig.4(b) text"
+        },
+        {
+          "quantity": "bias_voltage",
+          "value": 7,
+          "unit": "V",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.110 Fig.4 discussion"
+        }
+      ],
+      "unknownConditions": {
+        "radicalFlux": null,
+        "ionFlux": null,
+        "ionFluence": null,
+        "initialSurfaceCoverage": null,
+        "measurementUncertaintyDefinition": null,
+        "gasFlowSccm": null,
+        "biasPowerW": null,
+        "meanIonEnergyEv": null,
+        "numericalIEDF": null,
+        "pulseRepetitionFrequencyHz": null
+      },
+      "notes": [
+        "RFEA distribution peak is not mean ion energy or an absolute ion flux. No numerical IEDF bins/response calibration are available. Settings are associated with Fig.4 discussion, not raw run pairing."
+      ]
+    },
+    {
+      "id": "koo2025-fig5-duty-sweep",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 110
+      },
+      "processVariant": "full-cycle",
+      "conditions": [
+        {
+          "quantity": "source_power",
+          "value": 30,
+          "unit": "W",
+          "stage": "adsorption",
+          "channel": "radical module",
+          "sourceLocation": "p.108 preceding ALE recipe"
+        },
+        {
+          "quantity": "pressure",
+          "value": 3,
+          "unit": "mTorr",
+          "stage": "adsorption",
+          "channel": null,
+          "sourceLocation": "p.108 preceding ALE recipe"
+        },
+        {
+          "quantity": "adsorption_time",
+          "value": 30,
+          "unit": "s",
+          "stage": "adsorption",
+          "channel": null,
+          "sourceLocation": "p.108 preceding ALE recipe"
+        },
+        {
+          "quantity": "source_power",
+          "value": 200,
+          "unit": "W",
+          "stage": "activation",
+          "channel": "main",
+          "sourceLocation": "p.108 Fig.4(b) text"
+        },
+        {
+          "quantity": "pressure",
+          "value": 5,
+          "unit": "mTorr",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.108 Fig.4(b) text"
+        },
+        {
+          "quantity": "activation_time",
+          "value": 20,
+          "unit": "s",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.108 Fig.4(b) text"
+        },
+        {
+          "quantity": "bias_voltage",
+          "value": 7,
+          "unit": "V",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "p.110 Fig.4 discussion"
+        },
+        {
+          "quantity": "cycle_count",
+          "value": 50,
+          "unit": "cycle",
+          "stage": "full-cycle",
+          "channel": null,
+          "sourceLocation": "p.108 Fig.4(b) text"
+        },
+        {
+          "quantity": "purge_time",
+          "value": 30,
+          "unit": "s",
+          "stage": "purge-1",
+          "channel": null,
+          "sourceLocation": "p.108 preceding ALE protocol; Fig.5 refers to preceding ALE conditions"
+        },
+        {
+          "quantity": "purge_time",
+          "value": 5,
+          "unit": "s",
+          "stage": "purge-2",
+          "channel": null,
+          "sourceLocation": "p.108 preceding ALE protocol; Fig.5 refers to preceding ALE conditions"
+        }
+      ],
+      "unknownConditions": {
+        "radicalFlux": null,
+        "ionFlux": null,
+        "ionFluence": null,
+        "initialSurfaceCoverage": null,
+        "measurementUncertaintyDefinition": null,
+        "gasFlowSccm": null,
+        "biasPowerW": null,
+        "meanIonEnergyEv": null,
+        "numericalIEDF": null,
+        "pulseRepetitionFrequencyHz": null
+      },
+      "notes": [
+        "p.110 explicitly refers to the preceding ALE conditions for the pulse comparison. Pulse repetition frequency and absolute ion fluence are not reported here; RF carrier frequency is not pulse frequency."
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "koo2025-fig4b-epc-12.56",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4b",
+        "table": null,
+        "page": 110
+      },
+      "recipeId": "koo2025-fig4b-rf-sweep",
+      "independentVariable": {
+        "quantity": "bias_rf_frequency",
+        "value": 12.56,
+        "unit": "MHz"
+      },
+      "quantity": "epc",
+      "measuredValue": 1.1,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5695/JSSE.2025.58.2.104",
+        "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "koo2025-fig4b-epc-12.56",
+        "splitGroupId": "koo2025",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "unconfirmed-for-model-use",
+        "license": null,
+        "licenseURL": null,
+        "scope": "Article license not confirmed. Bibliographic facts, reported numeric facts and own summaries only; no PDF/figures copied. Website footer is not treated as an article license.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "p.110 Results, with Fig.4(b) on p.108. Reported approximate mean EPC over 50 cycles."
+      ]
+    },
+    {
+      "id": "koo2025-fig4a-peak-12.56",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4a",
+        "table": null,
+        "page": 110
+      },
+      "recipeId": "koo2025-fig4a-iedf",
+      "independentVariable": {
+        "quantity": "bias_rf_frequency",
+        "value": 12.56,
+        "unit": "MHz"
+      },
+      "quantity": "ion_energy_peak",
+      "measuredValue": 20,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "eV",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5695/JSSE.2025.58.2.104",
+        "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "koo2025-fig4a-peak-12.56",
+        "splitGroupId": "koo2025",
+        "parentRecordIds": [],
+        "energyBasis": "RFEA distribution peak"
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "unconfirmed-for-model-use",
+        "license": null,
+        "licenseURL": null,
+        "scope": "Article license not confirmed. Bibliographic facts, reported numeric facts and own summaries only; no PDF/figures copied. Website footer is not treated as an article license.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Approximate RFEA peak near 20 eV reported for all three frequencies. Not a 7 V→20 eV conversion, universal sputter threshold or mean-energy input."
+      ]
+    },
+    {
+      "id": "koo2025-fig4b-epc-41.68",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4b",
+        "table": null,
+        "page": 110
+      },
+      "recipeId": "koo2025-fig4b-rf-sweep",
+      "independentVariable": {
+        "quantity": "bias_rf_frequency",
+        "value": 41.68,
+        "unit": "MHz"
+      },
+      "quantity": "epc",
+      "measuredValue": 1.1,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5695/JSSE.2025.58.2.104",
+        "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "koo2025-fig4b-epc-41.68",
+        "splitGroupId": "koo2025",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "unconfirmed-for-model-use",
+        "license": null,
+        "licenseURL": null,
+        "scope": "Article license not confirmed. Bibliographic facts, reported numeric facts and own summaries only; no PDF/figures copied. Website footer is not treated as an article license.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "p.110 Results, with Fig.4(b) on p.108. Reported approximate mean EPC over 50 cycles."
+      ]
+    },
+    {
+      "id": "koo2025-fig4a-peak-41.68",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4a",
+        "table": null,
+        "page": 110
+      },
+      "recipeId": "koo2025-fig4a-iedf",
+      "independentVariable": {
+        "quantity": "bias_rf_frequency",
+        "value": 41.68,
+        "unit": "MHz"
+      },
+      "quantity": "ion_energy_peak",
+      "measuredValue": 20,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "eV",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5695/JSSE.2025.58.2.104",
+        "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "koo2025-fig4a-peak-41.68",
+        "splitGroupId": "koo2025",
+        "parentRecordIds": [],
+        "energyBasis": "RFEA distribution peak"
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "unconfirmed-for-model-use",
+        "license": null,
+        "licenseURL": null,
+        "scope": "Article license not confirmed. Bibliographic facts, reported numeric facts and own summaries only; no PDF/figures copied. Website footer is not treated as an article license.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Approximate RFEA peak near 20 eV reported for all three frequencies. Not a 7 V→20 eV conversion, universal sputter threshold or mean-energy input."
+      ]
+    },
+    {
+      "id": "koo2025-fig4b-epc-60",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4b",
+        "table": null,
+        "page": 110
+      },
+      "recipeId": "koo2025-fig4b-rf-sweep",
+      "independentVariable": {
+        "quantity": "bias_rf_frequency",
+        "value": 60,
+        "unit": "MHz"
+      },
+      "quantity": "epc",
+      "measuredValue": 1.1,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5695/JSSE.2025.58.2.104",
+        "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "koo2025-fig4b-epc-60",
+        "splitGroupId": "koo2025",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "unconfirmed-for-model-use",
+        "license": null,
+        "licenseURL": null,
+        "scope": "Article license not confirmed. Bibliographic facts, reported numeric facts and own summaries only; no PDF/figures copied. Website footer is not treated as an article license.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "p.110 Results, with Fig.4(b) on p.108. Reported approximate mean EPC over 50 cycles."
+      ]
+    },
+    {
+      "id": "koo2025-fig4a-peak-60",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4a",
+        "table": null,
+        "page": 110
+      },
+      "recipeId": "koo2025-fig4a-iedf",
+      "independentVariable": {
+        "quantity": "bias_rf_frequency",
+        "value": 60,
+        "unit": "MHz"
+      },
+      "quantity": "ion_energy_peak",
+      "measuredValue": 20,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "eV",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5695/JSSE.2025.58.2.104",
+        "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "koo2025-fig4a-peak-60",
+        "splitGroupId": "koo2025",
+        "parentRecordIds": [],
+        "energyBasis": "RFEA distribution peak"
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "unconfirmed-for-model-use",
+        "license": null,
+        "licenseURL": null,
+        "scope": "Article license not confirmed. Bibliographic facts, reported numeric facts and own summaries only; no PDF/figures copied. Website footer is not treated as an article license.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Approximate RFEA peak near 20 eV reported for all three frequencies. Not a 7 V→20 eV conversion, universal sputter threshold or mean-energy input."
+      ]
+    },
+    {
+      "id": "koo2025-fig5-duty30-12.56",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 110
+      },
+      "recipeId": "koo2025-fig5-duty-sweep",
+      "independentVariable": {
+        "quantity": "duty_ratio",
+        "value": 30,
+        "unit": "%",
+        "biasRfFrequencyMHz": 12.56
+      },
+      "quantity": "epc",
+      "measuredValue": 0.7,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5695/JSSE.2025.58.2.104",
+        "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "koo2025-fig5-duty30-12.56",
+        "splitGroupId": "koo2025",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "unconfirmed-for-model-use",
+        "license": null,
+        "licenseURL": null,
+        "scope": "Article license not confirmed. Bibliographic facts, reported numeric facts and own summaries only; no PDF/figures copied. Website footer is not treated as an article license.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "p.110 Results body; average EPC, not a per-cycle time series."
+      ]
+    },
+    {
+      "id": "koo2025-fig5-duty30-41.68",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 110
+      },
+      "recipeId": "koo2025-fig5-duty-sweep",
+      "independentVariable": {
+        "quantity": "duty_ratio",
+        "value": 30,
+        "unit": "%",
+        "biasRfFrequencyMHz": 41.68
+      },
+      "quantity": "epc",
+      "measuredValue": 0.9,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5695/JSSE.2025.58.2.104",
+        "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "koo2025-fig5-duty30-41.68",
+        "splitGroupId": "koo2025",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "unconfirmed-for-model-use",
+        "license": null,
+        "licenseURL": null,
+        "scope": "Article license not confirmed. Bibliographic facts, reported numeric facts and own summaries only; no PDF/figures copied. Website footer is not treated as an article license.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "p.110 Results body; average EPC, not a per-cycle time series."
+      ]
+    },
+    {
+      "id": "koo2025-fig5-duty30-60",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 110
+      },
+      "recipeId": "koo2025-fig5-duty-sweep",
+      "independentVariable": {
+        "quantity": "duty_ratio",
+        "value": 30,
+        "unit": "%",
+        "biasRfFrequencyMHz": 60
+      },
+      "quantity": "epc",
+      "measuredValue": 1.0,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5695/JSSE.2025.58.2.104",
+        "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "koo2025-60mhz-duty30",
+        "splitGroupId": "koo2025",
+        "parentRecordIds": [],
+        "conflictGroupId": "koo2025-60mhz-duty30"
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY",
+          "UNRESOLVED_REPORTED_VALUE_DIFFERENCE"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "unconfirmed-for-model-use",
+        "license": null,
+        "licenseURL": null,
+        "scope": "Article license not confirmed. Bibliographic facts, reported numeric facts and own summaries only; no PDF/figures copied. Website footer is not treated as an article license.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "p.110 Results body; average EPC, not a per-cycle time series."
+      ]
+    },
+    {
+      "id": "koo2025-fig5-duty30-60-summary",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 104,
+        "section": "Abstract; compare Conclusion p.110"
+      },
+      "recipeId": "koo2025-fig5-duty-sweep",
+      "independentVariable": {
+        "quantity": "duty_ratio",
+        "value": 30,
+        "unit": "%",
+        "biasRfFrequencyMHz": 60
+      },
+      "quantity": "epc",
+      "measuredValue": 1.1,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5695/JSSE.2025.58.2.104",
+        "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "koo2025-60mhz-duty30",
+        "splitGroupId": "koo2025",
+        "parentRecordIds": [],
+        "conflictGroupId": "koo2025-60mhz-duty30"
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY",
+          "UNRESOLVED_REPORTED_VALUE_DIFFERENCE"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "unconfirmed-for-model-use",
+        "license": null,
+        "licenseURL": null,
+        "scope": "Article license not confirmed. Bibliographic facts, reported numeric facts and own summaries only; no PDF/figures copied. Website footer is not treated as an article license.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Abstract/Conclusion reports 1.1 while Results p.110 reports about 1.0 for the same setting. This alternative claim is not an independent sample."
+      ]
+    },
+    {
+      "id": "koo2025-fig5-cw-duty60-summary",
+      "referenceId": "koo2025",
+      "material": "PolySi (SOI)",
+      "gasChemistry": [
+        "Cl2",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 104,
+        "section": "Abstract; compare p.110"
+      },
+      "recipeId": "koo2025-fig5-duty-sweep",
+      "independentVariable": {
+        "quantity": "duty_ratio",
+        "value": null,
+        "values": [
+          100,
+          60
+        ],
+        "unit": "%",
+        "biasRfFrequenciesMHz": [
+          12.56,
+          41.68,
+          60
+        ]
+      },
+      "quantity": "epc",
+      "measuredValue": 1.1,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5695/JSSE.2025.58.2.104",
+        "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "koo2025-fig5-cw-duty60-summary",
+        "splitGroupId": "koo2025",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "unconfirmed-for-model-use",
+        "license": null,
+        "licenseURL": null,
+        "scope": "Article license not confirmed. Bibliographic facts, reported numeric facts and own summaries only; no PDF/figures copied. Website footer is not treated as an article license.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Joint Abstract/Conclusion summary. Not expanded into six independently measured records."
+      ]
+    }
+  ],
+  "qualitativeObservations": [
+    {
+      "location": {
+        "figure": "4a",
+        "table": null,
+        "page": 110
+      },
+      "observation": "The text reports roughly twice the ion population at 60 MHz relative to 12.56 MHz. This is not an absolute calibrated flux or a universal duty-to-fluence relationship."
+    },
+    {
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 110
+      },
+      "observation": "60 MHz/30% differs between body (~1.0) and Abstract/Conclusion (1.1 Å/cycle). Do not average, choose one silently, or count them in different dataset splits."
+    }
+  ],
+  "missingData": [
+    "Raw RFEA IEDF bins, energy resolution/response, absolute ion flux and timed fluence",
+    "Pulse repetition frequency/waveform and run-level uncertainty/raw thickness/repeats",
+    "Author resolution of 60 MHz/30% reporting difference; complete raw run pairing and article data reuse permission"
+  ],
+  "rawExperimentalDatasets": 0
+}

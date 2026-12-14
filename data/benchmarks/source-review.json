@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-14",
+  "reviews": [
+    {
+      "referenceId": "jung2023",
+      "checkedAt": "2026-12-14",
+      "level": "Full-text verified",
+      "sourceURL": "https://mdpi-res.com/d_attachment/materials/materials-16-03611/article_deploy/materials-16-03611.pdf",
+      "sourceSHA256": "093716e9dc77079aa2a313c7c141dcfeecac29276b08b6028dbfda60d652b2c0",
+      "scope": "Methods, relevant Results, figures/axes and captions reviewed; no raw experimental files obtained. Original PDF/images retained outside repository.",
+      "rawDataAvailable": false
+    },
+    {
+      "referenceId": "koo2025",
+      "checkedAt": "2026-12-14",
+      "level": "Full-text verified",
+      "sourceURL": "https://koreascience.or.kr/article/JAKO202514261207664.pdf",
+      "sourceSHA256": "0450cfb195ddf0d0408a5159447cef15be6c6af6b23d43732cd9386d46e0acc9",
+      "scope": "Methods, relevant Results, figures/axes and captions reviewed; no raw experimental files obtained. Original PDF/images retained outside repository.",
+      "rawDataAvailable": false
+    },
+    {
+      "referenceId": "kang2025",
+      "checkedAt": "2026-12-14",
+      "level": "Full-text verified",
+      "sourceURL": "https://pdf.medrang.co.kr/ASCT/2025/034/ASCT034-03-115.pdf",
+      "sourceSHA256": "407c7f26f04a9ea452ca5890edf016c0dcd8b9078999716d7a8eb0b4fa181ac4",
+      "scope": "Methods, relevant Results, figures/axes and captions reviewed; no raw experimental files obtained. Original PDF/images retained outside repository.",
+      "rawDataAvailable": false
+    },
+    {
+      "referenceId": "vella2025",
+      "checkedAt": "2026-12-14",
+      "level": "Abstract verified",
+      "scope": "Abstract and official supplement metadata verified. Full main ROM equations, coefficients, yield functions and fluence grids unavailable. Movie contents not downloaded or analysed.",
+      "sourceURL": "https://doi.org/10.1021/acs.jpcb.5c01378",
+      "mainFullTextAccess": {
+        "status": "unavailable",
+        "publisherHTTP": 403,
+        "openAlex": "closed; no full-text repository listed in this metadata snapshot",
+        "semanticScholar": "CLOSED; openAccessPdf URL empty",
+        "osti": "503 service unavailable on both attempts; does not establish absence of a manuscript"
+      },
+      "supplements": [
+        {
+          "doi": "10.1021/acs.jpcb.5c01378.s001",
+          "resourceDOI": "10.1021/acs.jpcb.5c01378",
+          "metadataURL": "https://api.figshare.com/v2/articles/29218097",
+          "metadataSHA256": "0a7981296a22bb78c93ec30b1abf6f5fbc5295b6b2a86113b9ddfd537e8fbccd",
+          "files": [
+            {
+              "name": "jp5c01378_si_001.mov",
+              "bytes": 54273804,
+              "downloadURL": "https://ndownloader.figshare.com/files/55061081"
+            }
+          ],
+          "license": {
+            "value": 10,
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          },
+          "contentReviewed": false,
+          "note": "License is for this supplement, not automatically for main paper."
+        },
+        {
+          "doi": "10.1021/acs.jpcb.5c01378.s002",
+          "resourceDOI": "10.1021/acs.jpcb.5c01378",
+          "metadataURL": "https://api.figshare.com/v2/articles/29218100",
+          "metadataSHA256": "773949a2652198e56ec0af0b60298b649b4c6600111863b3be0d17d073521396",
+          "files": [
+            {
+              "name": "jp5c01378_si_002.mov",
+              "bytes": 54291147,
+              "downloadURL": "https://ndownloader.figshare.com/files/55061084"
+            }
+          ],
+          "license": {
+            "value": 10,
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          },
+          "contentReviewed": false,
+          "note": "License is for this supplement, not automatically for main paper."
+        },
+        {
+          "doi": "10.1021/acs.jpcb.5c01378.s003",
+          "resourceDOI": "10.1021/acs.jpcb.5c01378",
+          "metadataURL": "https://api.figshare.com/v2/articles/29218103",
+          "metadataSHA256": "64d0727e41b4b9a51cd5dbf0951a081b0944fe1e306317b618cd5b6072959b88",
+          "files": [
+            {
+              "name": "jp5c01378_si_003.mov",
+              "bytes": 49577263,
+              "downloadURL": "https://ndownloader.figshare.com/files/55061087"
+            }
+          ],
+          "license": {
+            "value": 10,
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          },
+          "contentReviewed": false,
+          "note": "License is for this supplement, not automatically for main paper."
+        }
+      ],
+      "attempts": [
+        {
+          "file": "vella-osti.json",
+          "requested": "https://www.osti.gov/api/v1/records?search=10.1021%2Facs.jpcb.5c01378",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "file": "vella-openalex.json",
+          "requested": "https://api.openalex.org/works/https://doi.org/10.1021/acs.jpcb.5c01378",
+          "finalURL": "https://api.openalex.org/works/https://doi.org/10.1021/acs.jpcb.5c01378",
+          "status": 200,
+          "mime": "application/json",
+          "bytes": 16740,
+          "sha256": "9274a3248d09125ec1d2ca8eeec5a992ce3b7dbb49aae9c02911785cf35f8bcd"
+        },
+        {
+          "file": "vella-acs.html",
+          "requested": "https://pubs.acs.org/doi/full/10.1021/acs.jpcb.5c01378",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "file": "vella-osti-retry.json",
+          "requested": "https://www.osti.gov/api/v1/records?search=5c01378",
+          "error": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "file": "vella-semantic.json",
+          "requested": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1021/acs.jpcb.5c01378?fields=title,openAccessPdf,url",
+          "status": 200,
+          "finalURL": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1021/acs.jpcb.5c01378?fields=title,openAccessPdf,url",
+          "bytes": 348,
+          "mime": "application/json",
+          "sha256": "ec6f4e818340c68efd152800ad83778c40e75baa8ca4ef40bc365fc1abbe6ec1"
+        },
+        {
+          "file": "vella-si.html",
+          "requested": "https://acs.figshare.com/doi/suppl/10.1021/acs.jpcb.5c01378",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "file": "vella-figshare.json",
+          "requested": "https://api.figshare.com/v2/articles?resource_doi=10.1021%2Facs.jpcb.5c01378",
+          "status": 200,
+          "finalURL": "https://api.figshare.com/v2/articles?resource_doi=10.1021%2Facs.jpcb.5c01378",
+          "bytes": 4026,
+          "mime": "application/json",
+          "sha256": "ac88818812a448e337feb17d48e9947ab7de7f159e4aa5347ad2da88c47009ce"
+        }
+      ],
+      "rawDataAvailable": false
+    }
+  ],
+  "originalFullTextsOrImagesRedistributed": false
+}
