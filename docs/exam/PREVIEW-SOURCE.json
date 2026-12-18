@@ -1,0 +1,24 @@
+{
+  "runtime_commit": "d4974cb18b75dba485d88510a4fd1a0d7b17f19d",
+  "site_source_commit": "207361739843aac19c6714093d9b33ceb065a384",
+  "audience": "owner-only",
+  "url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/index.html#learning",
+  "sha256": {
+    "index.html": "a7d869f06ea2570263087e14d724ba7b138442636c8b362a7683044eb4514c66",
+    "exam/index.html": "1426ba92aa1948cef4c3923945969bfba8962f4bdd00df1b763bfcc93dedd27d",
+    "exam/app.js": "2f64b7b81e116236dfe812595b2352f17c8c64443ab9ac80ff9967cde4f4c3cc",
+    "exam/guard.js": "50e0b22fd17f1ad6c63a89e01d515d38e11a940fb58268146ccc492cfe33e327",
+    "exam/styles.css": "4953731b82de157ceee6b8e931c0a0436ef7982a71e4b4819ce2fcaca8a84d4a",
+    "exam/entry.css": "7ec846d3b032cb3b994f50fe160abf33354a136704b3538fe3f0c7b2f961a413",
+    "assets/materials-lab.css": "969533adbe3cdb04e64544914addce11988cf455ab58026f2d511dd66694f3f7",
+    "assets/learning-common.css": "d1d89b4d6f61a0f1e1986f54ffb1e89e149c7c5d07b930c74f363afe8e08af4c",
+    "assets/materials-favicon.svg": "5c3a0a1a36a3d569e88e25375e7143f854be707304325c9285de5c1d65acd9dc",
+    "assets/ale-v092-chamber.png": "e6ecf617f796218a81e3bbfa8f4d0c74029df1d9192aee2e3ccea3831db373e3",
+    "assets/materials-learning.svg": "f3bd930421a322ed648c4742357cd4672d87369b19549dbbc9b8ea791954d3bf",
+    "server/exam/domain.mjs": "a023f4a5f5f6c2c8ba3761c9ec07a85736e7f13db1709d6831d0b6966285ffaf",
+    "server/exam/service.mjs": "fffa951b1d367bdd546fcd59f6579fa42bfd1c340b7cf489375a9e8ab93cc226"
+  },
+  "deployment_id": "appgdep_6b25062af9ac81918d4f75943156a6d6",
+  "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_ad62d75ba3c8819185369e2e3a1d25eb",
+  "deployment_status": "succeeded"
+}
