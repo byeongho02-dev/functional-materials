@@ -1,5 +1,14 @@
 node_modules/
+/node_modules
 dist-fab/
 test-results/
 playwright-report/
 work/
+
+# Private exam runtime state must live outside the web root.
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+!.env.example
