@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const student={id:'student-test',password:'StudentTest!2026'},professor={id:'professor-test',password:'TeacherTest!2026'};
-async function login(page,user){await page.goto('/exam/');await page.getByLabel('아이디',{exact:true}).fill(user.id);await page.getByLabel('비밀번호',{exact:true}).fill(user.password);await page.getByRole('button',{name:'로그인',exact:true}).click();}
+async function login(page,user){await page.goto('/exam/');await page.locator('#passwordLoginDetails summary').click();await page.getByLabel('아이디',{exact:true}).fill(user.id);await page.getByLabel('비밀번호',{exact:true}).fill(user.password);await page.getByRole('button',{name:'로그인',exact:true}).click();}
 async function api(page,path,method='GET',body){return page.evaluate(async({path,method,body})=>{const r=await fetch('/api/exam'+path,{method,headers:{'X-Exam-Client':'1','Content-Type':'application/json'},...(method!=='GET'?{body:JSON.stringify(body??{})}:{})});return {status:r.status,body:await r.json()};},{path,method,body});}
 async function grant(browser){const c=await browser.newContext();const p=await c.newPage();await login(p,professor);await expect(p.locator('#adminView')).toBeVisible();const data=(await api(p,'/admin/overview')).body;await api(p,`/admin/students/${data.students[0].id}/retake`,'POST');await c.close();}
 async function closeCurrent(browser){const c=await browser.newContext();const p=await c.newPage();await login(p,student);await expect(p.locator('#overviewView')).toBeVisible();const data=(await api(p,'/overview')).body;if(data.current)await api(p,`/attempts/${data.current}/submit`,'POST');await c.close();}
@@ -13,7 +13,7 @@ test('home keeps exactly six themes and opens the exam entrance at upper left',a
   await link.click();await expect(page.locator('#loginView')).toBeVisible();await noOverflow(page);
 });
 test('login handles wrong password, toggle, keyboard and real student session',async({page})=>{
-  await page.goto('/exam/');await page.getByLabel('아이디',{exact:true}).fill(student.id);await page.getByLabel('비밀번호',{exact:true}).fill('wrong');
+  await page.goto('/exam/');await page.locator('#passwordLoginDetails summary').click();await page.getByLabel('아이디',{exact:true}).fill(student.id);await page.getByLabel('비밀번호',{exact:true}).fill('wrong');
   await page.getByRole('button',{name:'비밀번호 표시'}).click();await expect(page.locator('#loginPassword')).toHaveAttribute('type','text');
   await page.getByRole('button',{name:'로그인',exact:true}).click();await expect(page.locator('#loginError')).toContainText('확인');
   await page.locator('#loginPassword').fill(student.password);await page.locator('#loginPassword').press('Enter');await expect(page.locator('#overviewView')).toBeVisible();await expect(page.locator('#themeList span')).toHaveCount(6);
@@ -77,4 +77,22 @@ for(const width of [360,390,768,1440])test(`login, overview, questions and resul
   const option=await page.locator('#optionList .option').first().boundingBox();expect(option.height).toBeGreaterThanOrEqual(44);
   await page.locator('#optionList input').first().check();await expect(page.locator('#saveStatus')).toHaveText('저장됨');
   await page.locator('#submitButton').click();await expect(page.locator('#examDialog')).toBeVisible();await expect(page.locator('#dialogMessage')).toContainText('14문항');await page.locator('#dialogConfirm').click();await expect(page.locator('#resultView')).toBeVisible();await noOverflow(page);expect(errors).toEqual([]);
+});
+for(const width of [360,1440])test(`student-number entry is primary and the marked badge is absent at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await page.goto('/exam/');await expect(page.locator('#loginView')).toBeVisible();
+  await expect(page.getByLabel('학번',{exact:true})).toBeVisible();await expect(page.getByLabel('이름',{exact:true})).toBeVisible();
+  await expect(page.locator('.exam-facts>span')).toHaveCount(2);await expect(page.locator('.exam-facts')).not.toContainText('지선다');
+  await expect(page.locator('#loginId')).not.toBeVisible();await noOverflow(page);
+});
+test('student-number entry, same-browser recovery and results work without a password',async({page})=>{
+  await page.goto('/exam/');await page.getByLabel('학번',{exact:true}).fill('TEST-ROSTER');await page.getByLabel('이름',{exact:true}).fill('틀린 이름');await page.getByRole('button',{name:'시험 입장',exact:true}).click();await expect(page.locator('#entryError')).toBeVisible();
+  await page.getByLabel('이름',{exact:true}).fill('홍길동');await page.getByLabel('이름',{exact:true}).press('Enter');await expect(page.locator('#overviewView')).toBeVisible();await expect(page.locator('#sessionNote')).toBeVisible();
+  await page.locator('#startButton').click();await expect(page.locator('#optionList input')).toHaveCount(4);await page.locator('#optionList input').first().check();await expect(page.locator('#saveStatus')).toHaveText('저장됨');
+  await page.reload();await expect(page.locator('#overviewView')).toBeVisible();await page.locator('#startButton').click();await expect(page.locator('#answerCount')).toHaveText('1 / 15문항 선택 완료');
+  await page.locator('#submitButton').click();await page.locator('#dialogConfirm').click();await expect(page.locator('#resultView')).toBeVisible();await expect(page.locator('#scoreSummary')).toContainText('14');
+});
+test('same name and number in a new browser cannot reveal previous grades; teacher remains password-protected',async({page,browser})=>{
+  await page.goto('/exam/');await page.getByLabel('학번',{exact:true}).fill('TEST-ROSTER');await page.getByLabel('이름',{exact:true}).fill('홍길동');await page.getByRole('button',{name:'시험 입장',exact:true}).click();await expect(page.locator('#overviewView')).toBeVisible();
+  expect((await api(page,'/overview')).body.results).toEqual([]);await expect(page.locator('#startButton')).toBeDisabled();expect((await api(page,'/admin/overview')).status).toBe(403);
+  const ctx=await browser.newContext(),prof=await ctx.newPage();try{await login(prof,professor);await expect(prof.locator('#adminView')).toBeVisible();await prof.locator('#studentSearch').fill('홍길동');await expect(prof.locator('.admin-record')).toHaveCount(1);await prof.locator('.admin-record').click();await expect(prof.locator('#resultHeading')).toContainText('홍길동');}finally{await ctx.close();}
 });

@@ -1,0 +1,19 @@
+{
+  "unit": {
+    "passed": 31,
+    "failed": 0
+  },
+  "browser": {
+    "passed": 15,
+    "failed": 0
+  },
+  "actual_bank_widths": [
+    1440,
+    390,
+    360
+  ],
+  "page_errors": [],
+  "roster_is_identity_proof": false,
+  "professor_password_required": true,
+  "prior_grade_access_without_original_session": false
+}

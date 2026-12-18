@@ -71,6 +71,7 @@ const guard = new DepartureGuard({
 
 async function session() {
   state.session = await api('/session'); state.user = state.session.user;
+  $('entryForm').querySelector('button[type=submit]').disabled = !state.session.rosterEnabled;
   $('reviewBanner').hidden = !state.session.review;
   $('themeList').innerHTML = state.session.themes.map(([, name]) => `<span>${esc(name)}</span>`).join('');
   if (!state.user) { show('login'); return; }
@@ -81,12 +82,13 @@ async function overview() {
   const data = await api('/overview');
   state.overview = data;
   $('studentProfile').textContent = `${state.user.name}${state.user.studentCode ? ` · ${state.user.studentCode}` : ''}`;
-  $('attemptAvailability').textContent = data.current ? '진행 중인 시험이 있습니다. 저장된 답안으로 이어갑니다.' : data.remaining > 0 ? `남은 응시 기회 ${data.remaining}회` : '응시 기회를 사용했습니다. 재응시는 교수님이 허용할 수 있습니다.';
+  $('sessionNote').hidden = state.user.entryMethod !== 'roster';
+  $('attemptAvailability').textContent = data.blocked ? '다른 브라우저에 진행 중인 시험이 있습니다. 처음 응시한 브라우저를 사용하거나 교수님께 문의해 주세요.' : data.current ? '진행 중인 시험이 있습니다. 저장된 답안으로 이어갑니다.' : data.remaining > 0 ? `남은 응시 기회 ${data.remaining}회` : '응시 기회를 사용했습니다. 재응시는 교수님이 허용할 수 있습니다.';
   $('startButton').textContent = data.current ? '진행 중인 시험 이어하기' : '시험 시작';
-  $('startButton').disabled = !data.ready || (!data.current && data.remaining < 1);
+  $('startButton').disabled = data.blocked || !data.ready || (!data.current && data.remaining < 1);
   $('departureRuleText').textContent = `탭 전환·창 이동 등으로 시험 화면을 벗어나면 경고합니다. ${state.session.policy.departureLimit}회 누적 시 저장된 답안으로 자동 제출하고 종료합니다.${state.session.review ? ' 현재 검토용 기준이며 정식 운영 전 조정할 수 있습니다.' : ''}`;
   $('pastResults').hidden = !data.results.length;
-  $('pastResultList').innerHTML = data.results.map(r => `<button class="result-link" data-result="${esc(r.id)}"><span>${esc(date(r.closedAt))}${r.status === 'terminated' ? ' · 이탈 기준에 의해 종료' : ''}</span><strong>${r.score}점 · 결과 보기</strong></button>`).join('');
+  $('pastResultList').innerHTML = data.results.map(r => `<button class="result-link" data-result="${esc(r.id)}"><span>${esc(date(r.closedAt))}${r.status === 'terminated' ? r.reason === 'departure_limit' ? ' · 이탈 기준에 의해 종료' : ' · 교수님 처리로 종료' : ''}</span><strong>${r.score}점 · 결과 보기</strong></button>`).join('');
   show('overview');
 }
 async function openAttempt() {
@@ -166,8 +168,8 @@ function renderResult(result, professor = false) {
   if (state.attempt?.id === result.id) state.attempt.status = result.status;
   $('resultHeading').textContent = professor ? `${result.student.name} · 시험 결과` : '시험 결과';
   $('resultContext').textContent = `${date(result.closedAt)} 제출 · 통합 ${result.total}문항 · 문항 버전 ${result.version}`;
-  $('terminationNotice').hidden = result.reason !== 'departure_limit';
-  $('terminationNotice').textContent = `화면 이탈 ${result.departureCount}회로 시험이 자동 종료됐습니다. 종료 전 서버에 저장된 답안을 채점했습니다.`;
+  $('terminationNotice').hidden = result.status !== 'terminated';
+  $('terminationNotice').textContent = result.reason === 'departure_limit' ? `화면 이탈 ${result.departureCount}회로 시험이 자동 종료됐습니다. 종료 전 서버에 저장된 답안을 채점했습니다.` : '교수님이 재응시를 허용하여 이전 시험이 종료됐습니다. 종료 전 서버에 저장된 답안을 채점했습니다.';
   $('scoreSummary').innerHTML = [['점수', result.score, '/ 100'], ['정답', result.correct, `/ ${result.total}`], ['오답', result.incorrect, '문항'], ['미응답', result.unanswered, '문항']].map(([label, value, unit]) => `<div class="score-item"><span>${label}</span><strong>${value}</strong><small>${unit}</small></div>`).join('');
   $('themeResults').innerHTML = result.themes.map(t => `<div class="theme-result"><h3>${esc(t.name)}</h3><p>${t.correct} / ${t.total}<small>${Math.round(t.correct / t.total * 100)}%</small></p></div>`).join('');
   $('departureDetails').hidden = !professor;
@@ -192,7 +194,7 @@ async function openAdmin() {
 function paintAdmin() {
   const query = $('studentSearch').value.trim().toLowerCase();
   const rows = state.admin.attempts.filter(a => `${a.name} ${a.studentCode}`.toLowerCase().includes(query));
-  $('adminAttempts').innerHTML = rows.length ? rows.map(a => `<button class="admin-record" data-admin-result="${esc(a.id)}" ${a.status === 'active' ? 'disabled' : ''}><span><strong>${esc(a.name)}</strong><small>${esc(a.studentCode)}</small></span><span>${esc(date(a.startedAt))}<small>${a.status === 'active' ? '진행 중' : a.status === 'terminated' ? '이탈 기준 종료' : '제출 완료'}</small></span><span>${a.status === 'active' ? '채점 전' : `${a.score}점 · ${a.correct}/15`}<small>화면 이탈 ${a.departureCount}회</small></span><span>${a.status === 'active' ? '응시 중' : '상세 보기'}</span></button>`).join('') : '<p class="panel muted">표시할 응시 기록이 없습니다.</p>';
+  $('adminAttempts').innerHTML = rows.length ? rows.map(a => `<button class="admin-record" data-admin-result="${esc(a.id)}" ${a.status === 'active' ? 'disabled' : ''}><span><strong>${esc(a.name)}</strong><small>${esc(a.studentCode)}</small></span><span>${esc(date(a.startedAt))}<small>${a.status === 'active' ? '진행 중' : a.status === 'terminated' ? a.reason === 'departure_limit' ? '이탈 기준 종료' : '교수님 처리로 종료' : '제출 완료'}</small></span><span>${a.status === 'active' ? '채점 전' : `${a.score}점 · ${a.correct}/15`}<small>화면 이탈 ${a.departureCount}회</small></span><span>${a.status === 'active' ? '응시 중' : '상세 보기'}</span></button>`).join('') : '<p class="panel muted">표시할 응시 기록이 없습니다.</p>';
 }
 async function run(action) {
   if (state.inFlight) return;
@@ -203,6 +205,12 @@ async function run(action) {
     if (err.status === 401) { state.user = null; show('login'); }
   } finally { state.inFlight = false; }
 }
+$('entryForm').addEventListener('submit', event => { event.preventDefault(); run(async () => {
+  $('entryError').hidden = true; const button = $('entryForm').querySelector('button[type=submit]'); button.disabled = true;
+  try { await api('/enter', { method: 'POST', body: { studentCode: $('studentCode').value.trim(), name: $('studentName').value.trim() } }); await session(); }
+  catch (err) { $('entryError').textContent = err.message; $('entryError').hidden = false; }
+  finally { button.disabled = false; }
+}); });
 $('loginForm').addEventListener('submit', event => { event.preventDefault(); run(async () => {
   $('loginError').hidden = true; const button = $('loginForm').querySelector('button[type=submit]'); button.disabled = true;
   try { await api('/login', { method: 'POST', body: { loginId: $('loginId').value.trim(), password: $('loginPassword').value } }); $('loginPassword').value = ''; await session(); }
@@ -241,7 +249,7 @@ $('studentSearch').addEventListener('input', paintAdmin);
 $('adminAttempts').addEventListener('click', event => { const id = event.target.closest('[data-admin-result]')?.dataset.adminResult; if (id) run(() => openResult(id, true)); });
 $('retakeForm').addEventListener('submit', event => { event.preventDefault(); run(async () => {
   const selected = $('retakeStudent').selectedOptions[0];
-  if (!selected || !await dialog('새 응시 기회를 추가할까요?', `${selected.textContent} 학생의 기존 결과를 보존하고 새 응시 1회를 허용합니다.`, '1회 허용', '취소')) return;
+  if (!selected || !await dialog('새 응시 기회를 추가할까요?', `${selected.textContent} 학생의 진행 중인 시험은 저장된 답안으로 종료하고, 기록을 보존한 채 새 응시 1회를 허용합니다.`, '1회 허용', '취소')) return;
   await api(`/admin/students/${selected.value}/retake`, { method: 'POST', body: {} }); await openAdmin(); notice('새 응시 1회를 허용했습니다.');
 }); });
 document.querySelectorAll('[data-leave]').forEach(link => link.addEventListener('click', event => {

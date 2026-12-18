@@ -28,7 +28,7 @@ export function createExamServer(db, options = {}) {
         for await (const chunk of req) { length += chunk.length; if (length > 150000) { res.writeHead(413); res.end(); return; } chunks.push(chunk); }
         const method = req.method || 'GET';
         const request = new Request(url, { method, headers: req.headers, ...(!['GET','HEAD'].includes(method) ? { body: Buffer.concat(chunks) } : {}) });
-        const response = await handleExam(request, { db, review: options.review ?? true, secureCookies: options.secureCookies ?? false, departureLimit: options.departureLimit ?? 3, setupToken: options.setupToken });
+        const response = await handleExam(request, { db, review: options.review ?? true, secureCookies: options.secureCookies ?? false, departureLimit: options.departureLimit ?? 3, setupToken: options.setupToken, rosterClassId: options.rosterClassId ?? 'review' });
         res.writeHead(response.status, Object.fromEntries(response.headers)); res.end(Buffer.from(await response.arrayBuffer())); return;
       }
       if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }
@@ -47,7 +47,7 @@ export function createExamServer(db, options = {}) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const db = openDatabase(privateDatabasePath());
   const port = Number(process.env.PORT || 3000), host = process.env.HOST || '0.0.0.0';
-  const server = createExamServer(db, { review: process.env.EXAM_MODE !== 'production', secureCookies: process.env.EXAM_SECURE_COOKIES === '1', setupToken: process.env.EXAM_SETUP_TOKEN });
+  const server = createExamServer(db, { review: process.env.EXAM_MODE !== 'production', secureCookies: process.env.EXAM_SECURE_COOKIES === '1', setupToken: process.env.EXAM_SETUP_TOKEN, rosterClassId: process.env.EXAM_ROSTER_CLASS_ID || 'review' });
   server.listen(port, host, () => console.log(`Materials Learning exam server ready on ${host}:${port}`));
   const shutdown = () => server.close(() => { db.close(); process.exit(0); });
   process.on('SIGTERM', shutdown); process.on('SIGINT', shutdown);
