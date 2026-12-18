@@ -55,6 +55,14 @@ test('offline answer failure is visible and retry stores the latest selection',a
   const data=(await api(page,'/overview')).body;const row=(await api(page,`/attempts/${data.current}`)).body;expect(Object.keys(row.answers)).toHaveLength(1);expect(row.departureCount).toBe(0);
   await api(page,`/attempts/${row.id}/submit`,'POST');
 });
+test('a stale answer revision offers explicit recovery without overwriting another window',async({page,browser})=>{
+  await grant(browser);await login(page,student);await page.locator('#startButton').click();await expect(page.locator('#attemptView')).toBeVisible();
+  const info=(await api(page,'/overview')).body;const row=(await api(page,`/attempts/${info.current}`)).body;
+  const q=row.questions[0];await api(page,`/attempts/${row.id}/answers`,'PUT',{answers:{[q.id]:q.options[2].id},revision:row.revision});
+  await page.locator('#optionList input').first().check();await expect(page.locator('#reloadAnswers')).toBeVisible();
+  await page.locator('#reloadAnswers').click();await page.locator('#dialogConfirm').click();await expect(page.locator('#optionList input').nth(2)).toBeChecked();await expect(page.locator('#saveStatus')).toHaveText('저장됨');
+  await api(page,`/attempts/${row.id}/submit`,'POST');
+});
 for(const width of [360,390,768,1440])test(`login, overview, questions and result fit ${width}px without overlap`,async({page,browser})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await grant(browser);await page.setViewportSize({width,height:1000});
   await page.goto('/exam/');await expect(page.locator('#loginView')).toBeVisible();await noOverflow(page);await login(page,student);await expect(page.locator('#overviewView')).toBeVisible();await noOverflow(page);

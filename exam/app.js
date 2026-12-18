@@ -90,6 +90,7 @@ async function overview() {
 async function openAttempt() {
   const row = await api('/attempts', { method: 'POST', body: {} });
   state.attempt = row; state.index = 0; state.editVersion = 0; state.savedVersion = 0; state.saveQueue = Promise.resolve(); warnedCount = row.departureCount;
+  $('reloadAnswers').hidden = true;
   guard.setAttempt(row.id); show('attempt'); paintQuestion(); updateCounts(); saveStatus('저장됨'); scrollTop();
 }
 function paintQuestion(focus = false) {
@@ -124,6 +125,7 @@ async function saveLatest() {
     saveStatus(state.editVersion === version ? '저장됨' : '답안 저장 중…');
   } catch (err) {
     saveStatus('아직 저장되지 않은 답안이 있습니다', true);
+    $('reloadAnswers').hidden = err.code !== 'REVISION';
     notice(err.message);
     if (err.code === 'CLOSED') await openResult(id);
     throw err;
@@ -215,6 +217,14 @@ $('questionNav').addEventListener('click', event => { const index = event.target
 $('answerForm').addEventListener('submit', event => event.preventDefault());
 $('answerForm').addEventListener('change', event => { if (event.target.name !== 'answer' || state.attempt.status !== 'active') return; state.attempt.answers[state.attempt.questions[state.index].id] = event.target.value; state.editVersion++; updateCounts(); queueSave(); });
 $('retrySave').addEventListener('click', () => { guard.pump(); queueSave(); });
+$('reloadAnswers').addEventListener('click', () => run(async () => {
+  if (!await dialog('저장된 답안을 불러올까요?', '현재 화면의 저장되지 않은 변경을 버리고 서버에 저장된 최신 답안을 표시합니다.', '불러오기', '취소')) return;
+  await state.saveQueue.catch(() => {});
+  const row = await api(`/attempts/${state.attempt.id}`);
+  if (row.status !== 'active') { await openResult(row.id); return; }
+  state.attempt = row; state.editVersion = 0; state.savedVersion = 0;
+  $('reloadAnswers').hidden = true; saveStatus('저장됨'); notice('저장된 최신 답안을 불러왔습니다.'); paintQuestion();
+}));
 $('submitButton').addEventListener('click', () => run(submit));
 $('pastResultList').addEventListener('click', event => { const id = event.target.closest('[data-result]')?.dataset.result; if (id) run(() => openResult(id)); });
 $('wrongOnly').addEventListener('click', () => { state.wrongOnly = true; paintReview(); });

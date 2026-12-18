@@ -128,3 +128,16 @@ test('public static allowlist excludes code, DBs, secrets and traversal', () => 
   for(const path of ['/server/exam/service.mjs','/.git/config','/docs/exam/private.json','/exam/.env','/exam/../../server/exam/admin.mjs','/work/exam.sqlite','/package.json'])assert.equal(publicPath(path),false,path);
   for(const path of ['/exam/index.html','/exam/app.js','/index.html','/learning-lecture1.html','/assets/materials-lab.css'])assert.equal(publicPath(path),true,path);
 });
+test('private bootstrap validates all users before writing and becomes unavailable after initialization', async()=>{
+  const fresh=openDatabase(':memory:');
+  const invoke=async users=>{
+    const r=await handleExam(new Request('https://exam.test/api/exam/setup',{method:'POST',headers:{Origin:'https://exam.test','X-Exam-Client':'1','X-Exam-Setup':'test-bootstrap-secret'},body:JSON.stringify({users,bank:testBank})}),{db:fresh,setupToken:'test-bootstrap-secret'});
+    return {status:r.status,body:await r.json()};
+  };
+  try{
+    assert.equal((await invoke([testUsers[2],{...testUsers[0],password:'short'}])).status,400);
+    assert.equal((await fresh.prepare('SELECT COUNT(*) AS n FROM exam_users').first()).n,0);
+    assert.equal((await invoke([testUsers[2],testUsers[0]])).status,201);
+    assert.equal((await invoke([testUsers[2],testUsers[0]])).body.code,'INITIALIZED');
+  }finally{fresh.close();}
+});

@@ -67,10 +67,11 @@ export async function handleExam(request, env) {
       const exists = await db.prepare('SELECT COUNT(*) AS n FROM exam_users').first();
       if (exists.n) fail(409, 'INITIALIZED', '이미 초기화된 시험 서버입니다.');
       const input = await body();
-      validateBank(input.bank);
+      try { validateBank(input.bank); } catch (err) { fail(400, 'SETUP', err.message); }
       if (!Array.isArray(input.users) || input.users.length < 1 || input.users.length > 10 || !input.users.some(u => u.role === 'professor')) fail(400, 'SETUP', '초기 계정 구성을 확인하세요.');
       const prepared = [];
-      for (const values of input.users) prepared.push(await prepareUser(db, values));
+      try { for (const values of input.users) prepared.push(await prepareUser(db, values)); }
+      catch (err) { fail(400, 'SETUP', err.message); }
       await db.batch([
         ...prepared.map(p => p.statement),
         db.prepare('UPDATE exam_banks SET active=0 WHERE active=1'),
