@@ -29,7 +29,12 @@ test('all 15 questions, option keyboard selection, navigation, autosave and relo
   await page.reload();await expect(page.locator('#overviewView')).toBeVisible();await page.locator('#startButton').click();await expect(page.locator('#answerCount')).toContainText('15 / 15');
   await page.locator('#submitButton').click();await expect(page.locator('#examDialog')).toBeVisible();await page.locator('#dialogCancel').click();await expect(page.locator('#attemptView')).toBeVisible();
   await page.locator('#submitButton').click();await expect(page.locator('#examDialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('#examDialog')).not.toBeVisible();await expect(page.locator('#attemptView')).toBeVisible();
-  await page.locator('#submitButton').click();await page.locator('#dialogConfirm').click();await expect(page.locator('#resultView')).toBeVisible();await expect(page.locator('#themeResults .theme-result')).toHaveCount(6);
+  let releaseSubmit,hitSubmit;
+  const reached=new Promise(resolve=>{hitSubmit=resolve;});
+  await page.route('**/api/exam/attempts/*/submit',async route=>{hitSubmit();await new Promise(resolve=>{releaseSubmit=resolve;});await route.continue();});
+  await page.locator('#submitButton').click();await page.locator('#dialogConfirm').click();await reached;
+  try { await expect(page.locator('#optionList input').first()).toBeDisabled(); } finally { releaseSubmit(); }
+  await expect(page.locator('#resultView')).toBeVisible();await expect(page.locator('#themeResults .theme-result')).toHaveCount(6);
   await page.locator('#allAnswers').click();await expect(page.locator('.review-question')).toHaveCount(15);await expect(page.locator('.review-question .feedback').first()).toBeVisible();await expect(page.locator('#answerReview a')).toHaveCount(0);await noOverflow(page);
 });
 test('professor can view results, departure records and allow a retake',async({page})=>{
@@ -53,7 +58,7 @@ test('registered visibility and blur listeners deduplicate episodes and terminat
 test('offline answer failure is visible and retry stores the latest selection',async({page,browser,context})=>{
   await grant(browser);await login(page,student);await page.locator('#startButton').click();await expect(page.locator('#attemptView')).toBeVisible();
   await context.setOffline(true);await page.locator('#optionList input').first().check();await expect(page.locator('#retrySave')).toBeVisible();await expect(page.locator('#saveStatus')).toContainText('아직');
-  await context.setOffline(false);await page.locator('#retrySave').click();await expect(page.locator('#saveStatus')).toHaveText('저장됨');
+  await context.setOffline(false);await page.locator('#retrySave').click();await expect(page.locator('#saveStatus')).toHaveText('저장됨');await expect(page.locator('#globalNotice')).toBeHidden();
   const data=(await api(page,'/overview')).body;const row=(await api(page,`/attempts/${data.current}`)).body;expect(Object.keys(row.answers)).toHaveLength(1);expect(row.departureCount).toBe(0);
   await api(page,`/attempts/${row.id}/submit`,'POST');
 });

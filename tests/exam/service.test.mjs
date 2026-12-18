@@ -122,7 +122,7 @@ test('login errors do not enumerate accounts and repeated failures are limited',
 });
 test('bank schema rejects duplicate questions, missing themes and ambiguous answer IDs', () => {
   assert.equal(validateBank(testBank),testBank);
-  for(const mutate of [b=>b.questions.pop(),b=>b.questions[0].id=b.questions[1].id,b=>b.questions.forEach(q=>q.theme='mof'),b=>b.questions[0].correctId='unknown']){const b=structuredClone(testBank);mutate(b);assert.throws(()=>validateBank(b));}
+  for(const mutate of [b=>b.questions.pop(),b=>b.questions[0].id=b.questions[1].id,b=>b.questions.forEach(q=>q.theme='mof'),b=>b.questions[0].correctId='unknown',b=>b.questions[0].id=1,b=>b.questions[0].id='__proto__',b=>{b.questions[0].options[0].id=1;b.questions[0].correctId=1;},b=>b.questions[0].sources=[null]]){const b=structuredClone(testBank);mutate(b);assert.throws(()=>validateBank(b));}
 });
 test('public static allowlist excludes code, DBs, secrets and traversal', () => {
   for(const path of ['/server/exam/service.mjs','/.git/config','/docs/exam/private.json','/exam/.env','/exam/../../server/exam/admin.mjs','/work/exam.sqlite','/package.json'])assert.equal(publicPath(path),false,path);

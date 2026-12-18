@@ -3,7 +3,7 @@ import { DepartureGuard } from './guard.js';
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
 const API = document.querySelector('meta[name=exam-api-base]').content.replace(/\/$/, '');
-const state = { user: null, session: null, view: 'loading', attempt: null, index: 0, result: null, wrongOnly: true, saveQueue: Promise.resolve(), editVersion: 0, savedVersion: 0, admin: null, inFlight: false };
+const state = { user: null, session: null, view: 'loading', attempt: null, index: 0, result: null, wrongOnly: true, saveQueue: Promise.resolve(), editVersion: 0, savedVersion: 0, saveError: false, admin: null, inFlight: false };
 const date = value => new Intl.DateTimeFormat('ko-KR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
 const themeName = id => state.session?.themes.find(([key]) => key === id)?.[1] ?? id;
 
@@ -92,7 +92,7 @@ async function overview() {
 async function openAttempt() {
   const row = await api('/attempts', { method: 'POST', body: {} });
   state.attempt = row; state.index = 0; state.editVersion = 0; state.savedVersion = 0; state.saveQueue = Promise.resolve(); warnedCount = row.departureCount;
-  $('reloadAnswers').hidden = true;
+  $('reloadAnswers').hidden = true; state.saveError = false;
   guard.setAttempt(row.id); show('attempt'); paintQuestion(); updateCounts(); saveStatus('저장됨'); scrollTop();
 }
 function paintQuestion(focus = false) {
@@ -124,9 +124,11 @@ async function saveLatest() {
   try {
     const data = await api(`/attempts/${id}/answers`, { method: 'PUT', body: { answers: snapshot, revision: state.attempt.revision } });
     state.attempt.revision = data.revision; state.savedVersion = version;
+    if (state.saveError) { state.saveError = false; notice(''); }
     saveStatus(state.editVersion === version ? '저장됨' : '답안 저장 중…');
   } catch (err) {
     saveStatus('아직 저장되지 않은 답안이 있습니다', true);
+    state.saveError = true;
     $('reloadAnswers').hidden = err.code !== 'REVISION';
     notice(err.message);
     if (err.code === 'CLOSED') await openResult(id);
@@ -143,6 +145,8 @@ async function submit() {
   const confirmed = await dialog('답안을 최종 제출할까요?', `${unanswered ? `미응답 ${unanswered}문항이 있습니다. ` : '모든 문항을 선택했습니다. '}제출한 뒤에는 답안을 수정할 수 없고 점수와 해설이 공개됩니다.`, '최종 제출');
   if (!confirmed || state.view !== 'attempt') return false;
   $('submitButton').disabled = true;
+  $('submitButton').textContent = '제출 중…';
+  $('answerForm').querySelector('fieldset').disabled = true;
   try {
     await state.saveQueue.catch(() => {});
     await saveLatest();
@@ -150,7 +154,7 @@ async function submit() {
     const result = await api(`/attempts/${row.id}/submit`, { method: 'POST', body: {} });
     row.status = result.status; renderResult(result); return true;
   } catch (err) { notice(err.message); return false; }
-  finally { $('submitButton').disabled = false; }
+  finally { $('submitButton').disabled = false; $('submitButton').textContent = '답안 제출'; $('answerForm').querySelector('fieldset').disabled = false; }
 }
 async function openResult(id, professor = false) {
   guard.setActive(false);
@@ -224,7 +228,7 @@ $('reloadAnswers').addEventListener('click', () => run(async () => {
   await state.saveQueue.catch(() => {});
   const row = await api(`/attempts/${state.attempt.id}`);
   if (row.status !== 'active') { await openResult(row.id); return; }
-  state.attempt = row; state.editVersion = 0; state.savedVersion = 0;
+  state.attempt = row; state.editVersion = 0; state.savedVersion = 0; state.saveError = false;
   $('reloadAnswers').hidden = true; saveStatus('저장됨'); notice('저장된 최신 답안을 불러왔습니다.'); paintQuestion();
 }));
 $('submitButton').addEventListener('click', () => run(submit));
