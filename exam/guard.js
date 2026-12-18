@@ -31,8 +31,10 @@ export class DepartureGuard {
     this.records.push(this.current); this.persist(); this.pump(keepalive);
   }
   resume() {
-    clearTimeout(this.timer);
     if (this.doc.hidden) return;
+    // A visible background window has not returned to the exam yet.
+    if (!this.doc.hasFocus()) { this.pump(); return; }
+    clearTimeout(this.timer);
     if (this.current) { this.current.returned = true; this.current = null; this.persist(); }
     this.pump();
     if (this.active) this.onResume?.();

@@ -33,6 +33,7 @@ async function dialog(title, message, confirm = '확인', cancel = '계속 풀�
   if (node.open) node.close('cancel');
   $('dialogTitle').textContent = title; $('dialogMessage').textContent = message;
   $('dialogConfirm').textContent = confirm; $('dialogCancel').textContent = cancel; $('dialogCancel').hidden = !cancel;
+  node.returnValue = 'cancel';
   node.showModal();
   return new Promise(resolve => node.addEventListener('close', () => resolve(node.returnValue === 'confirm'), { once: true }));
 }
@@ -40,7 +41,8 @@ async function dialog(title, message, confirm = '확인', cancel = '계속 풀�
 let warnedCount = 0;
 const acceptGuardState = async row => {
   if (!state.attempt || state.attempt.id !== row.id) return;
-  state.attempt.departureCount = row.departureCount;
+  if (state.attempt.status !== 'active' && row.status === 'active') return;
+  state.attempt.departureCount = Math.max(state.attempt.departureCount, row.departureCount);
   state.attempt.status = row.status;
   updateCounts();
   if (row.status !== 'active' && state.view === 'attempt') {

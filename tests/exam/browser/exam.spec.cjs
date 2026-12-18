@@ -28,6 +28,7 @@ test('all 15 questions, option keyboard selection, navigation, autosave and relo
   const data=(await api(page,'/overview')).body;const row=(await api(page,`/attempts/${data.current}`)).body;expect(Object.keys(row.answers)).toHaveLength(15);expect(JSON.stringify(row)).not.toMatch(/correctId|explanation|feedback/);
   await page.reload();await expect(page.locator('#overviewView')).toBeVisible();await page.locator('#startButton').click();await expect(page.locator('#answerCount')).toContainText('15 / 15');
   await page.locator('#submitButton').click();await expect(page.locator('#examDialog')).toBeVisible();await page.locator('#dialogCancel').click();await expect(page.locator('#attemptView')).toBeVisible();
+  await page.locator('#submitButton').click();await expect(page.locator('#examDialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('#examDialog')).not.toBeVisible();await expect(page.locator('#attemptView')).toBeVisible();
   await page.locator('#submitButton').click();await page.locator('#dialogConfirm').click();await expect(page.locator('#resultView')).toBeVisible();await expect(page.locator('#themeResults .theme-result')).toHaveCount(6);
   await page.locator('#allAnswers').click();await expect(page.locator('.review-question')).toHaveCount(15);await expect(page.locator('.review-question .feedback').first()).toBeVisible();await expect(page.locator('#answerReview a')).toHaveCount(0);await noOverflow(page);
 });
@@ -43,7 +44,8 @@ test('registered visibility and blur listeners deduplicate episodes and terminat
     await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('blur'));});
     await expect(page.locator('#departureCounter')).toContainText(`${i} / 3`);
     await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:false});document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('focus'));});
-    if(i<3){await expect(page.locator('#examDialog')).toBeVisible();await page.locator('#dialogConfirm').click();}
+    if(i<3){await expect(page.locator('#examDialog')).toBeVisible();await page.locator('#dialogConfirm').click();
+      await page.locator('#submitButton').click();await expect(page.locator('#examDialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('#examDialog')).not.toBeVisible();await expect(page.locator('#attemptView')).toBeVisible();}
   }
   await expect(page.locator('#resultView')).toBeVisible();await expect(page.locator('#terminationNotice')).toContainText('자동 종료');await expect(page.locator('#scoreSummary')).toContainText('14');
   await page.reload();await expect(page.locator('#overviewView')).toBeVisible();await expect(page.locator('#startButton')).toBeDisabled();

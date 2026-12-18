@@ -32,3 +32,9 @@ test('network retry retains the same ID and persists across page instances',asyn
   assert.equal(s.calls.filter(c=>c[0]==='leave').length,2);assert.equal(s.calls[0][1],s.calls[1][1]);
   const records=JSON.parse(s.map.get('materials-exam-departures'));assert.equal(records.length,0);
 });
+test('becoming visible without window focus does not split one away episode into two',async()=>{
+  const {target,doc,calls}=setup();doc.focused=false;doc.hidden=true;doc.dispatchEvent(new Event('visibilitychange'));await pause(10);
+  doc.hidden=false;doc.dispatchEvent(new Event('visibilitychange'));await pause(10);assert.equal(calls.length,1);
+  target.dispatchEvent(new Event('blur'));await pause(25);assert.equal(calls.length,1);
+  doc.focused=true;target.dispatchEvent(new Event('focus'));await pause(10);assert.equal(calls.length,2);assert.equal(calls[0][1],calls[1][1]);
+});
