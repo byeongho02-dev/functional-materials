@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import exam from '../approved-exam.cjs';
 const root = new URL('../../', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('docs/fab3d/precision-review/PRESERVATION.json', root)));
 const reading = JSON.parse(readFileSync(new URL('docs/materials-ux-dec04/LEARNING-CHANGES.json', root)));
@@ -9,7 +10,7 @@ test('all six learning themes match PR18 or the explicitly reviewed reading revi
   assert.equal(manifest.base, '918264212e8e196409dba2322be53754fc96dd43');
   assert.ok(Object.keys(manifest.learning).length > 50);
   for (const [file, expected] of Object.entries(manifest.learning)) {
-    assert.equal(createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex'), reading.files[file]?.after || expected, file);
+    assert.equal(createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex'), exam.expectedHash(file, reading.files[file]?.after || expected), file);
   }
 });
 test('reading revisions cannot override a model, source image, original theory or ALE lock', () => {
