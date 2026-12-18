@@ -1,5 +1,7 @@
 # 시험 기능 구현·검토 결과
 
+> 이 문서는 최초 아이디·비밀번호 버전의 검증 기록이다. 학번·이름 입장과 표시 정리의 최신 결과는 [ROSTER-LOGIN.md](ROSTER-LOGIN.md)를 따른다.
+
 [본인 전용 미리보기](https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/index.html#learning) · [GitHub Draft PR #25](https://github.com/byeongho02-dev/functional-materials/pull/25)
 
 최신 main `93b8bbf3993cbaf2321ebd8ef7cc2466370fa6d1`에서 `codex/materials-exam-review`를 분리했다. **main 병합과 GitHub Pages 공개 배포는 하지 않았다.** 이전 검토 사이트의 본인 전용 접근 범위는 유지했다.
