@@ -39,6 +39,8 @@ npx playwright test --config playwright.exam.mobile.config.cjs
 
 CI에도 공식 Chromium/WebKit 설치와 모바일 검사를 추가했다. 프로젝트 검사에는 skip을 넣지 않았다.
 
+구현 커밋 `625147d`의 GitHub `Validate exam module`·`Validate static site` 검사도 통과했다. 이 CI는 표준 의존성 설치를 사용하며 아래 로컬 환경의 호스트 진단 생략 설정을 사용하지 않는다.
+
 ## 검증 범위와 한계
 
 실제 Chromium과 Linux WebKit 엔진의 모바일 에뮬레이션이며 물리적인 iPhone/Android 기기에서 실행한 것은 아니다. 실제 iOS/Android 키보드, 노치·주소 표시줄·운영체제 중단/복귀는 실기기 확인이 남아 있다. `viewport-fit=cover`, 안전 영역, 16px 입력 설정은 이를 고려한 구현이지 기기 실측 결과가 아니다.
