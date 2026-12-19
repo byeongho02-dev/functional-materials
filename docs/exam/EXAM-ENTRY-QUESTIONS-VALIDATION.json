@@ -1,0 +1,99 @@
+{
+  "runtime_commit": "402f25539369b4312970b7534b2152999cce58a5",
+  "site_source_commit": "8710dad94b8a6a45221fdcb0c874a68748a393c3",
+  "bank_version": "concept-preview-2",
+  "tests": {
+    "unit": {
+      "passed": 39,
+      "failed": 0
+    },
+    "browser": {
+      "passed": 22,
+      "failed": 0
+    },
+    "actual_bank_browser": {
+      "question_count": 15,
+      "question_layouts": 45,
+      "total_layouts": 54,
+      "widths": [
+        360,
+        390,
+        1440
+      ],
+      "page_errors": [],
+      "submitted": true,
+      "results_and_explanations": true,
+      "professor_review": true
+    },
+    "compiled_worker": {
+      "compiledWorker": true,
+      "privateDataMigration": true,
+      "activeBank": "concept-preview-2",
+      "questionCount": 15,
+      "themeCounts": [
+        {
+          "id": "fundamentals",
+          "count": 3
+        },
+        {
+          "id": "biomaterials",
+          "count": 2
+        },
+        {
+          "id": "sma",
+          "count": 2
+        },
+        {
+          "id": "hydrogen",
+          "count": 3
+        },
+        {
+          "id": "nano",
+          "count": 3
+        },
+        {
+          "id": "mof",
+          "count": 2
+        }
+      ],
+      "beginner": 10,
+      "intermediate": 5,
+      "gradeCase": {
+        "correct": 12,
+        "incorrect": 1,
+        "unanswered": 2,
+        "score": 80
+      },
+      "priorBankSnapshotPreserved": true,
+      "studentCannotReadKey": true,
+      "professorReview": true
+    }
+  },
+  "private_publication": {
+    "deployment_id": "appgdep_6b266d2a9d0c81918a5bd9b47f16f5a8",
+    "status": "succeeded",
+    "audience": "owner-only",
+    "live_bank_rows": [
+      {
+        "version": "concept-preview-1",
+        "active": 0
+      },
+      {
+        "version": "concept-preview-2",
+        "active": 1
+      }
+    ],
+    "live_activation_verified": true
+  },
+  "preservation": {
+    "baseline_files": 424,
+    "learning_changed": false,
+    "ale_changed": false,
+    "applied_0000_0001_sql_changed": false,
+    "new_private_data_migration": "0002_concept_preview_2"
+  },
+  "full_hosted_authenticated_ui_automatically_verified": false,
+  "hosted_ui_limitation": "Previously observed gateway browser_signature_banned (1010); not bypassed. Live bank activation was verified using the native database tool.",
+  "main_merged": false,
+  "github_pages_deployed": false
+}

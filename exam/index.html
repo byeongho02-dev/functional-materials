@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="기능성재료 6개 테마의 원리를 확인하는 개념 중심 시험">
+  <meta name="exam-api-base" content="/api/exam">
+  <title>개념 이해 시험 · Materials Learning</title>
+  <link rel="icon" href="../assets/materials-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/materials-lab.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="materials-lab-page exam-page">
+  <a class="skip-link" href="#examMain">본문으로 이동</a>
+  <header class="learning-header">
+    <a href="../index.html#learning" class="brand" data-leave><span class="ml-brand-mark" aria-hidden="true">M<span>·</span></span><span>Materials <b>Learning</b></span></a>
+    <nav class="header-links" aria-label="시험 메뉴">
+      <a href="../index.html#learning" data-leave>학습 테마</a>
+      <button id="manageButton" hidden>시험 관리</button>
+      <span id="accountName" hidden></span>
+      <button id="logoutButton" hidden>로그아웃</button>
+    </nav>
+  </header>
+  <main id="examMain" tabindex="-1">
+    <div id="reviewBanner" class="review-banner" hidden>검토용 시험 · 예시 계정으로 체험하며 정식 성적에 반영하지 않습니다.</div>
+    <p id="globalNotice" class="notice" role="status" aria-live="polite" hidden></p>
+    <section id="loadingView" class="loading"><p>시험 화면을 준비하고 있습니다.</p></section>
+    <section id="loginView" class="login-layout" hidden>
+      <div class="login-story">
+        <p class="eyebrow">MATERIALS LEARNING / EXAM</p>
+        <h1>배운 원리를<br><em>이해했는지 확인해요.</em></h1>
+        <p class="lead">이름을 외우는 것에서 한 걸음 더.<br>구조가 성질로 이어지는 이유를 생각해 보세요.</p>
+        <div class="exam-facts"><span><strong>6</strong>개 테마</span><span><strong>15</strong>문항</span></div>
+        <p class="muted">초급~중급 · 이론과 개념 중심</p>
+        <p class="login-result-note">제출한 뒤 점수와 오답 해설을 확인할 수 있습니다.</p>
+      </div>
+      <div class="panel login-panel">
+        <div class="entry-links"><a id="studentEntryLink" href="?view=student">학생 시험</a><a id="professorEntryLink" href="?view=professor">교수님 검토</a></div>
+        <p class="eyebrow">PARTICIPANT</p><h2 id="entryHeading">시험 입장</h2>
+        <p id="entryLead" class="muted">등록된 학번과 이름을 입력해 주세요.</p>
+        <p id="entryPath" class="entry-path">응시 정보 입력 → 시험 안내 → 15문항 풀이 → 결과 확인</p>
+        <button id="demoEntry" class="secondary full" type="button" hidden>예시 학생으로 시험 체험</button>
+        <form id="entryForm" class="entry-form">
+          <label for="studentCode">학번</label>
+          <input id="studentCode" name="student-code" autocomplete="off" required maxlength="80" autocapitalize="none" spellcheck="false">
+          <label for="studentName">이름</label>
+          <input id="studentName" name="student-name" autocomplete="name" required maxlength="80">
+          <p id="entryError" class="field-error" role="alert" hidden></p>
+          <button type="submit" class="primary full">시험 입장</button>
+        </form>
+        <p id="entryHelp" class="form-help">학번·이름 확인은 비밀번호를 이용한 본인 인증과 다릅니다. 결과는 응시한 브라우저에서 확인할 수 있습니다.</p>
+        <details id="passwordLoginDetails" class="password-login-details">
+          <summary>교수님 검토 · 관리자 로그인</summary>
+          <form id="loginForm">
+        <p class="form-help">관리자 또는 검토용으로 발급받은 계정만 사용합니다.</p>
+        <label for="loginId">아이디</label>
+        <input id="loginId" name="username" autocomplete="username" required maxlength="80" autocapitalize="none" spellcheck="false">
+        <label for="loginPassword">비밀번호</label>
+        <div class="password-input"><input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="128"><button id="showPassword" type="button" aria-pressed="false" aria-label="비밀번호 표시">보기</button></div>
+        <p id="loginError" class="field-error" role="alert" hidden></p>
+        <button type="submit" class="primary full">로그인</button>
+          </form>
+        </details>
+      </div>
+    </section>
+    <section id="passwordView" class="narrow" hidden>
+      <p class="eyebrow">ACCOUNT / PASSWORD</p><h1>초기 비밀번호 변경</h1>
+      <form id="passwordForm" class="panel">
+        <p>첫 로그인입니다. 본인이 사용할 새 비밀번호를 설정해 주세요.</p>
+        <label for="currentPassword">현재 비밀번호</label><input id="currentPassword" type="password" autocomplete="current-password" required maxlength="128">
+        <label for="newPassword">새 비밀번호 · 12자 이상</label><input id="newPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+        <label for="confirmPassword">새 비밀번호 확인</label><input id="confirmPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+        <p id="passwordError" class="field-error" role="alert" hidden></p><button type="submit" class="primary">변경하고 계속</button>
+      </form>
+    </section>
+    <section id="overviewView" hidden>
+      <div class="page-heading"><p class="eyebrow">CONCEPT CHECK / 6 THEMES</p><h1>기능성재료 개념 이해 시험</h1><p class="lead">원자와 결합에서 기공과 흡착까지, 배운 원리를 연결해 봅니다.</p></div>
+      <div class="overview-layout">
+        <div class="panel"><h2>이렇게 진행됩니다</h2><ul class="rule-list">
+          <li><strong>통합 15문항 · 4지선다</strong><span>각 문항에서 가장 적절한 답 하나를 선택합니다.</span></li>
+          <li><strong>초급~중급 개념 중심</strong><span>복잡한 계산보다 구조·과정·원인과 결과를 묻습니다.</span></li>
+          <li><strong>제출 전 답 수정 가능</strong><span>문항 번호로 이동하며 미응답을 확인할 수 있습니다. 시간 제한은 없습니다.</span></li>
+          <li><strong>제출 후 점수와 해설</strong><span>선택한 답과 정답, 틀린 이유를 결과 화면에서 확인합니다.</span></li>
+        </ul><h3>출제 범위</h3><div id="themeList" class="theme-tags"></div></div>
+        <div class="overview-side">
+          <div class="panel"><h2>시험 입장 준비</h2><p id="studentProfile"></p><p id="examReadyNote" class="exam-ready" role="status"></p><p id="attemptAvailability" class="muted"></p><button id="startButton" class="primary full" aria-describedby="examReadyNote attemptAvailability">시험 시작</button><button id="restartReview" class="secondary full review-restart" hidden>현재 검토 시험을 처음부터 다시 시작</button><p id="sessionNote" class="form-help" hidden>이 브라우저의 응시 세션에서만 답안과 결과를 열 수 있습니다. 브라우저를 바꾸거나 쿠키를 지우면 교수님께 문의해 주세요.</p></div>
+          <div class="panel departure-rule"><h2>시험 중 화면 이동</h2><p id="departureRuleText"></p><p class="muted">알림 등에 의한 일시적인 포커스 손실은 구분합니다. 다른 프로그램·기기 사용을 완전히 차단하는 기능은 아닙니다.</p></div>
+        </div>
+      </div>
+      <section id="pastResults" class="past-results" hidden><h2>내 응시 결과</h2><div id="pastResultList"></div></section>
+    </section>
+    <section id="attemptView" hidden>
+      <div class="attempt-heading"><div><p class="eyebrow">MATERIALS LEARNING / EXAM</p><h1>개념 이해 시험</h1></div><div class="live-state"><span id="saveStatus" role="status" aria-live="polite">저장됨</span><button id="retrySave" hidden>저장 다시 시도</button><button id="reloadAnswers" hidden>저장된 답안 불러오기</button><span id="departureCounter"></span></div></div>
+      <div class="exam-layout">
+        <section class="panel question-panel" aria-labelledby="questionText">
+          <div class="question-meta"><span id="questionPosition"></span><span id="questionTheme"></span><span id="questionLevel"></span></div>
+          <form id="answerForm"><fieldset><legend id="questionText" tabindex="-1"></legend><div id="optionList" class="option-list"></div></fieldset></form>
+          <div class="question-controls"><button id="previousButton">이전 문항</button><span id="questionPage"></span><button id="nextButton">다음 문항</button></div>
+        </section>
+        <aside class="exam-sidebar"><div class="panel"><h2>문항 현황</h2><p id="answerCount"></p><div class="answer-progress"><div id="answerProgressFill"></div></div><nav id="questionNav" aria-label="문항 바로가기"></nav><p class="nav-legend"><span>선택 완료</span><span>미응답</span></p><button id="submitButton" class="primary full">답안 제출</button><p class="form-help">최종 제출 후에는 답을 바꿀 수 없습니다.</p></div><p class="sidebar-tip">다른 창이나 탭으로 이동하면 이탈로 기록될 수 있습니다.</p></aside>
+      </div>
+    </section>
+    <section id="resultView" hidden>
+      <div class="page-heading"><p class="eyebrow">EXAM / RESULT</p><h1 id="resultHeading" tabindex="-1">시험 결과</h1><p id="resultContext" class="muted"></p></div>
+      <div id="terminationNotice" class="notice warning" hidden></div>
+      <div id="scoreSummary" class="score-summary"></div>
+      <h2>단원별 결과</h2><div id="themeResults" class="theme-results"></div><p class="form-help">이번 15문항에서 확인한 결과입니다. 단원별 문항 수가 적으므로 이해 수준 전체를 단정하지 않습니다.</p>
+      <div id="departureDetails" hidden></div>
+      <div class="result-toolbar"><h2>답안과 해설</h2><div class="button-group"><button id="wrongOnly" aria-pressed="true">오답·미응답</button><button id="allAnswers" aria-pressed="false">전체 문항</button></div></div>
+      <div id="answerReview"></div><button id="resultBack" class="secondary">시험 안내로</button>
+    </section>
+    <section id="adminView" hidden>
+      <div class="page-heading admin-heading"><div><p class="eyebrow">PROFESSOR / EXAM MANAGEMENT</p><h1>시험 관리</h1><p class="muted">담당 수업의 응시 결과와 화면 이탈 기록을 확인합니다.</p></div><div class="button-group"><button id="openQuestionReview" class="primary">15문항 검토</button><button id="refreshAdmin">새로고침</button></div></div>
+      <div id="adminStats" class="admin-stats"></div>
+      <div class="result-toolbar"><h2>학생별 응시 기록</h2><label class="search-label">학생 검색<input id="studentSearch" type="search" placeholder="이름 또는 학번" autocomplete="off"></label></div>
+      <div id="adminAttempts" class="admin-attempts"></div>
+      <details class="retake-panel"><summary>재응시 허용</summary><p class="muted">진행 중인 시험이 있다면 저장된 답안으로 종료하고, 기록을 보존한 채 새 응시 기회를 1회 추가합니다.</p><form id="retakeForm"><label for="retakeStudent">학생</label><select id="retakeStudent" required></select><button type="submit">새 응시 1회 허용</button></form></details>
+    </section>
+    <section id="questionReviewView" hidden>
+      <div class="page-heading"><p class="eyebrow">PROFESSOR / QUESTION REVIEW</p><h1>시험 문항 검토</h1><p id="questionReviewContext" class="muted"></p></div>
+      <div class="result-toolbar"><p class="muted">문항은행 순서입니다. 실제 응시에서는 문항·보기 순서가 섞입니다.</p><div class="button-group"><button id="toggleQuestionAnswers" aria-pressed="false">정답·해설 보기</button><button id="questionReviewBack">시험 관리로</button></div></div>
+      <div id="questionReviewList"></div>
+    </section>
+    <noscript><p class="notice">시험을 보려면 JavaScript가 필요합니다. 학습 테마는 상단 링크에서 열 수 있습니다.</p></noscript>
+  </main>
+  <dialog id="examDialog" aria-labelledby="dialogTitle"><form method="dialog"><h2 id="dialogTitle"></h2><p id="dialogMessage"></p><div class="dialog-actions"><button id="dialogCancel" value="cancel">계속 풀기</button><button id="dialogConfirm" value="confirm" class="primary">확인</button></div></form></dialog>
+  <footer>Materials Learning · 구조를 보고, 원리를 이해하는 학습</footer>
+</body>
+</html>

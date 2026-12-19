@@ -1,0 +1,45 @@
+{
+  "runtime_commit": "d4974cb18b75dba485d88510a4fd1a0d7b17f19d",
+  "exam_unit": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0
+  },
+  "exam_browser": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "existing_fab_models": {
+    "total": 74,
+    "passed": 74,
+    "failed": 0
+  },
+  "existing_pages": {
+    "total": 69,
+    "passed": 69,
+    "failed": 0
+  },
+  "preservation": {
+    "baseline_files": 424,
+    "exact_revisions": 5
+  },
+  "actual_question_layouts": {
+    "questions": 15,
+    "widths": [
+      1440,
+      768,
+      390,
+      360
+    ],
+    "cases": 60,
+    "page_errors": []
+  },
+  "grading_example": {
+    "description": "예시 계정의 검증 답안이며 실제 학생 성적이 아님",
+    "correct": 11,
+    "incorrect": 4,
+    "total": 15,
+    "score": 73.3
+  }
+}

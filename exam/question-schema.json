@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "비공개 기능성재료 시험 문제은행",
+  "type": "object",
+  "required": ["version", "questions"],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "questions": {
+      "type": "array", "minItems": 15, "maxItems": 15,
+      "items": {
+        "type": "object",
+        "required": ["id", "theme", "level", "concept", "prompt", "options", "correctId", "feedback", "explanation", "sources"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "theme": { "enum": ["fundamentals", "biomaterials", "sma", "hydrogen", "nano", "mof"] },
+          "level": { "enum": ["beginner", "intermediate"] },
+          "concept": { "type": "string", "minLength": 1 },
+          "prompt": { "type": "string", "minLength": 1 },
+          "options": { "type": "array", "minItems": 4, "maxItems": 4, "items": {
+            "type": "object", "required": ["id", "text"],
+            "properties": { "id": { "type": "string", "minLength": 1 }, "text": { "type": "string", "minLength": 1 } }
+          } },
+          "correctId": { "type": "string", "description": "보기 ID 하나와 일치. 서버만 보관한다." },
+          "feedback": { "type": "object", "minProperties": 4, "description": "각 보기 ID를 키로 하는 설명. 서버만 보관한다.", "additionalProperties": { "type": "string", "minLength": 1 } },
+          "explanation": { "type": "string", "minLength": 1 },
+          "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "$comment": "6개 테마 포함, 문항/보기 ID 중복 금지와 정답/피드백 ID 대응은 서버 validateBank에서도 검사한다. 실제 문제/정답 데이터가 아니다."
+}

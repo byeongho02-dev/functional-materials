@@ -1,0 +1,3 @@
+.materials-lab-home #learning .exam-entry{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 0 0}
+.materials-lab-home #learning .exam-launch{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 20px;border:1px solid var(--ml-accent);border-radius:8px;background:#71dfe50b;color:var(--ml-accent);font-size:16px;font-weight:600}
+.materials-lab-home #learning .exam-entry span{font-size:14px;color:var(--ml-muted)}

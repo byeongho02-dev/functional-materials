@@ -1,0 +1,30 @@
+{
+  "base": "93b8bbf3993cbaf2321ebd8ef7cc2466370fa6d1",
+  "files": {
+    ".gitignore": {
+      "before": "34b61335bcf29bd9b2cfb289f5af4eca3c5ea4957e4f2037fed0d6f5014d2054",
+      "after": "351a6fc753bdf47eec6cc73bb0895db84888b172f63469c7ee11ab1ed4c3df97",
+      "reason": "비공개 DB/환경 변수 및 로컬 의존성 링크 제외"
+    },
+    "index.html": {
+      "before": "ec9f52ca5605ae2ac5ecbeb289411985046aa581db27be0682e373af60180692",
+      "after": "a7d869f06ea2570263087e14d724ba7b138442636c8b362a7683044eb4514c66",
+      "reason": "6개 테마 위 시험 입구와 독립 CSS 링크만 추가"
+    },
+    "package.json": {
+      "before": "21f9f5b58675ad31ce79ebedf84ea063748d8b0008f257b88b061cc5d5dc99f6",
+      "after": "c26882a85930e70a7b57d4750227ce45a8b7bb6cb8d091e12d12e693afe3735d",
+      "reason": "시험 서버·검사 명령만 추가"
+    },
+    "tests/approved-research-foundation.cjs": {
+      "before": "a8172aa0d8ec3f35985afdcaf9794b70441cea51730267e4485ae4f79e15d7a1",
+      "after": "4470a28803df40937f420a67ec1e6b0958b951626d9257dfbd83b76d87ee9789",
+      "reason": "과거 예외를 유지하며 이번 명시적 통합 해시를 마지막에 연결"
+    },
+    "tests/fab3d/preservation.test.mjs": {
+      "before": "4bc1757d46b35c118763c60b9b10ecbbfd8bea5ea67b18fa8c1461630cb4ef3b",
+      "after": "01036bc4d4394bbea2e32b1ea07e50ecd603281548ea940bcb75a777d44973b3",
+      "reason": "학습 원문·모델 검사를 유지하며 홈페이지 시험 입구 해시만 명시적으로 허용"
+    }
+  }
+}
