@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="exam-document">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="description" content="기능성재료 6개 테마의 원리를 확인하는 개념 중심 시험">
   <meta name="exam-api-base" content="/api/exam">
   <title>개념 이해 시험 · Materials Learning</title>
@@ -43,9 +43,9 @@
         <button id="demoEntry" class="secondary full" type="button" hidden>예시 학생으로 시험 체험</button>
         <form id="entryForm" class="entry-form">
           <label for="studentCode">학번</label>
-          <input id="studentCode" name="student-code" autocomplete="off" required maxlength="80" autocapitalize="none" spellcheck="false">
+          <input id="studentCode" name="student-code" autocomplete="off" required maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
           <label for="studentName">이름</label>
-          <input id="studentName" name="student-name" autocomplete="name" required maxlength="80">
+          <input id="studentName" name="student-name" autocomplete="name" required maxlength="80" autocorrect="off" spellcheck="false" enterkeyhint="go">
           <p id="entryError" class="field-error" role="alert" hidden></p>
           <button type="submit" class="primary full">시험 입장</button>
         </form>
@@ -55,9 +55,9 @@
           <form id="loginForm">
         <p class="form-help">관리자 또는 검토용으로 발급받은 계정만 사용합니다.</p>
         <label for="loginId">아이디</label>
-        <input id="loginId" name="username" autocomplete="username" required maxlength="80" autocapitalize="none" spellcheck="false">
+        <input id="loginId" name="username" autocomplete="username" required maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
         <label for="loginPassword">비밀번호</label>
-        <div class="password-input"><input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="128"><button id="showPassword" type="button" aria-pressed="false" aria-label="비밀번호 표시">보기</button></div>
+        <div class="password-input"><input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="128" enterkeyhint="go"><button id="showPassword" type="button" aria-pressed="false" aria-label="비밀번호 표시">보기</button></div>
         <p id="loginError" class="field-error" role="alert" hidden></p>
         <button type="submit" class="primary full">로그인</button>
           </form>
@@ -84,7 +84,7 @@
           <li><strong>제출 후 점수와 해설</strong><span>선택한 답과 정답, 틀린 이유를 결과 화면에서 확인합니다.</span></li>
         </ul><h3>출제 범위</h3><div id="themeList" class="theme-tags"></div></div>
         <div class="overview-side">
-          <div class="panel"><h2>시험 입장 준비</h2><p id="studentProfile"></p><p id="examReadyNote" class="exam-ready" role="status"></p><p id="attemptAvailability" class="muted"></p><button id="startButton" class="primary full" aria-describedby="examReadyNote attemptAvailability">시험 시작</button><button id="restartReview" class="secondary full review-restart" hidden>현재 검토 시험을 처음부터 다시 시작</button><p id="sessionNote" class="form-help" hidden>이 브라우저의 응시 세션에서만 답안과 결과를 열 수 있습니다. 브라우저를 바꾸거나 쿠키를 지우면 교수님께 문의해 주세요.</p></div>
+          <div class="panel"><h2>시험 입장 준비</h2><p id="studentProfile"></p><p id="examReadyNote" class="exam-ready" role="status"></p><p id="attemptAvailability" class="muted"></p><p id="startRuleSummary" class="form-help start-rule"></p><button id="startButton" class="primary full" aria-describedby="examReadyNote attemptAvailability startRuleSummary">시험 시작</button><button id="restartReview" class="secondary full review-restart" hidden>현재 검토 시험을 처음부터 다시 시작</button><p id="sessionNote" class="form-help" hidden>이 브라우저의 응시 세션에서만 답안과 결과를 열 수 있습니다. 브라우저를 바꾸거나 쿠키를 지우면 교수님께 문의해 주세요.</p></div>
           <div class="panel departure-rule"><h2>시험 중 화면 이동</h2><p id="departureRuleText"></p><p class="muted">알림 등에 의한 일시적인 포커스 손실은 구분합니다. 다른 프로그램·기기 사용을 완전히 차단하는 기능은 아닙니다.</p></div>
         </div>
       </div>
@@ -96,9 +96,9 @@
         <section class="panel question-panel" aria-labelledby="questionText">
           <div class="question-meta"><span id="questionPosition"></span><span id="questionTheme"></span><span id="questionLevel"></span></div>
           <form id="answerForm"><fieldset><legend id="questionText" tabindex="-1"></legend><div id="optionList" class="option-list"></div></fieldset></form>
-          <div class="question-controls"><button id="previousButton">이전 문항</button><span id="questionPage"></span><button id="nextButton">다음 문항</button></div>
+          <div class="question-controls"><button id="previousButton">이전 문항</button><span id="questionPage"></span><button id="questionOverviewButton" class="mobile-nav-button" aria-controls="questionNavigator"><span id="mobileQuestionPosition" aria-hidden="true"></span><span>문항·제출</span></button><button id="nextButton">다음 문항</button></div>
         </section>
-        <aside class="exam-sidebar"><div class="panel"><h2>문항 현황</h2><p id="answerCount"></p><div class="answer-progress"><div id="answerProgressFill"></div></div><nav id="questionNav" aria-label="문항 바로가기"></nav><p class="nav-legend"><span>선택 완료</span><span>미응답</span></p><button id="submitButton" class="primary full">답안 제출</button><p class="form-help">최종 제출 후에는 답을 바꿀 수 없습니다.</p></div><p class="sidebar-tip">다른 창이나 탭으로 이동하면 이탈로 기록될 수 있습니다.</p></aside>
+        <aside id="questionNavigator" class="exam-sidebar"><div class="panel"><h2>문항 현황</h2><p id="answerCount"></p><div class="answer-progress"><div id="answerProgressFill"></div></div><nav id="questionNav" aria-label="문항 바로가기"></nav><p class="nav-legend"><span>선택 완료</span><span>미응답</span></p><button id="submitButton" class="primary full">답안 제출</button><p class="form-help">최종 제출 후에는 답을 바꿀 수 없습니다.</p></div><p class="sidebar-tip">다른 창이나 탭으로 이동하면 이탈로 기록될 수 있습니다.</p></aside>
       </div>
     </section>
     <section id="resultView" hidden>

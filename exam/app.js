@@ -19,15 +19,18 @@ async function api(path, { method = 'GET', body, keepalive = false } = {}) {
 }
 function notice(message) { $('globalNotice').textContent = message; $('globalNotice').hidden = !message; }
 function show(view) {
-  state.view = view;
+  state.view = view; document.body.dataset.examView = view;
   for (const name of ['loading','login','password','overview','attempt','result','admin','questionReview']) $(`${name}View`).hidden = name !== view;
+  const input = document.activeElement;
+  if (input?.matches('input:not([type=radio]), select, textarea') && input.closest('[hidden]')) input.blur();
   $('accountName').textContent = state.user?.name ?? '';
+  $('accountName').title = state.user?.name ?? '';
   $('accountName').hidden = !state.user;
   $('logoutButton').hidden = !state.user || view === 'attempt';
   $('manageButton').hidden = state.user?.role !== 'professor' || view === 'admin' || view === 'password';
   guard.setActive(view === 'attempt' && state.attempt?.status === 'active');
 }
-function scrollTop() { window.scrollTo({ top: 0, behavior: 'instant' }); }
+function scrollTop() { window.scrollTo({ top: 0, behavior: 'auto' }); }
 function clearProtectedData() {
   state.attempt = null; state.result = null; state.admin = null; state.questionBank = null;
   for (const id of ['optionList','questionNav','answerReview','scoreSummary','themeResults','departureDetails','adminStats','adminAttempts','retakeStudent','pastResultList','questionReviewList']) $(id).replaceChildren();
@@ -111,10 +114,11 @@ async function overview() {
   $('restartReview').hidden = !data.reviewRestartAvailable || !data.current; $('restartReview').disabled = !data.ready;
   $('startButton').textContent = needsRestart ? '새 검토 시험 시작' : data.current ? '진행 중인 시험 이어하기' : '시험 시작';
   $('startButton').disabled = !data.ready || (!needsRestart && (data.blocked || (!data.current && data.remaining < 1)));
+  $('startRuleSummary').textContent = `시험 중 탭·앱·창을 벗어난 기록이 ${state.session.policy.departureLimit}회 누적되면 저장된 답안으로 자동 종료됩니다.`;
   $('departureRuleText').textContent = `탭 전환·창 이동 등으로 시험 화면을 벗어나면 경고합니다. ${state.session.policy.departureLimit}회 누적 시 저장된 답안으로 자동 제출하고 종료합니다.${state.session.review ? ' 현재 검토용 기준이며 정식 운영 전 조정할 수 있습니다.' : ''}`;
   $('pastResults').hidden = !data.results.length;
   $('pastResultList').innerHTML = data.results.map(r => `<button class="result-link" data-result="${esc(r.id)}"><span>${esc(date(r.closedAt))}${r.status === 'terminated' ? r.reason === 'departure_limit' ? ' · 이탈 기준에 의해 종료' : ' · 교수님 처리로 종료' : ''}</span><strong>${r.score}점 · 결과 보기</strong></button>`).join('');
-  show('overview');
+  show('overview'); scrollTop();
 }
 async function openAttempt() {
   const row = await api('/attempts', { method: 'POST', body: {} });
@@ -136,14 +140,16 @@ function paintQuestion(focus = false) {
   $('previousButton').disabled = state.index === 0;
   $('nextButton').disabled = state.index === attempt.questions.length - 1;
   $('questionPage').textContent = `${state.index + 1} / ${attempt.questions.length}`;
+  $('mobileQuestionPosition').textContent = `${state.index + 1} / ${attempt.questions.length}`;
   updateCounts();
-  if (focus) { $('questionText').focus({ preventScroll: true }); $('attemptView').scrollIntoView({ block: 'start', behavior: 'instant' }); }
+  if (focus) { $('questionText').focus({ preventScroll: true }); $('attemptView').scrollIntoView({ block: 'start', behavior: 'auto' }); }
 }
 function updateCounts() {
   const row = state.attempt;
   if (!row) return;
   const count = Object.keys(row.answers).length;
   $('answerCount').textContent = `${count} / ${row.questions.length}문항 선택 완료`;
+  $('questionOverviewButton').setAttribute('aria-label', `문항 현황과 제출로 이동, 현재 ${state.index + 1} / ${row.questions.length}번, ${count}문항 선택 완료`);
   $('answerProgressFill').style.width = `${count / row.questions.length * 100}%`;
   $('departureCounter').textContent = `화면 이탈 ${row.departureCount} / ${row.departureLimit}회`;
   $('questionNav').innerHTML = row.questions.map((q, i) => `<button data-index="${i}" data-answered="${Boolean(row.answers[q.id])}" ${i === state.index ? 'aria-current="step"' : ''} aria-label="${i + 1}번 문항, ${row.answers[q.id] ? '선택 완료' : '미응답'}">${i + 1}</button>`).join('');
@@ -258,6 +264,10 @@ $('loginForm').addEventListener('submit', event => { event.preventDefault(); run
   catch (err) { $('loginError').textContent = err.message; $('loginError').hidden = false; } finally { button.disabled = false; }
 }); });
 $('showPassword').addEventListener('click', () => { const show = $('loginPassword').type === 'password'; $('loginPassword').type = show ? 'text' : 'password'; $('showPassword').textContent = show ? '숨기기' : '보기'; $('showPassword').setAttribute('aria-pressed', String(show)); $('showPassword').setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 표시'); });
+for (const [from,to] of [['studentCode','studentName'],['loginId','loginPassword']]) $(from).addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+  event.preventDefault(); $(to).focus();
+});
 $('passwordForm').addEventListener('submit', event => { event.preventDefault(); run(async () => {
   $('passwordError').hidden = true;
   if ($('newPassword').value !== $('confirmPassword').value) { $('passwordError').textContent = '새 비밀번호와 확인 입력이 다릅니다.'; $('passwordError').hidden = false; return; }
@@ -273,10 +283,18 @@ $('toggleQuestionAnswers').addEventListener('click', () => { state.showQuestionA
 $('startButton').addEventListener('click', () => run(() => state.overview.reviewRestartAvailable && (state.overview.blocked || (!state.overview.current && state.overview.remaining < 1)) ? restartReview() : openAttempt()));
 $('previousButton').addEventListener('click', () => { state.index--; paintQuestion(true); });
 $('nextButton').addEventListener('click', () => { state.index++; paintQuestion(true); });
+$('questionOverviewButton').addEventListener('click', () => {
+  $('questionNavigator').scrollIntoView({block:'start',behavior:'auto'});
+  $('questionNav').querySelector('[aria-current=step]')?.focus({preventScroll:true});
+});
 $('questionNav').addEventListener('click', event => { const index = event.target.closest('[data-index]')?.dataset.index; if (index !== undefined) { state.index = Number(index); paintQuestion(true); } });
 $('answerForm').addEventListener('submit', event => event.preventDefault());
 $('answerForm').addEventListener('change', event => { if (event.target.name !== 'answer' || state.attempt.status !== 'active') return; state.attempt.answers[state.attempt.questions[state.index].id] = event.target.value; state.editVersion++; updateCounts(); queueSave(); });
 $('retrySave').addEventListener('click', () => { guard.pump(); queueSave(); });
+window.addEventListener('online', () => {
+  // A revision conflict still requires the explicit "load saved answers" decision.
+  if (state.view === 'attempt' && state.attempt?.status === 'active' && state.saveError && $('reloadAnswers').hidden) queueSave();
+});
 $('reloadAnswers').addEventListener('click', () => run(async () => {
   if (!await dialog('저장된 답안을 불러올까요?', '현재 화면의 저장되지 않은 변경을 버리고 서버에 저장된 최신 답안을 표시합니다.', '불러오기', '취소')) return;
   await state.saveQueue.catch(() => {});

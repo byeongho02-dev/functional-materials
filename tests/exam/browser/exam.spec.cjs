@@ -55,10 +55,10 @@ test('registered visibility and blur listeners deduplicate episodes and terminat
   await expect(page.locator('#resultView')).toBeVisible();await expect(page.locator('#terminationNotice')).toContainText('자동 종료');await expect(page.locator('#scoreSummary')).toContainText('14');
   await page.reload();await expect(page.locator('#overviewView')).toBeVisible();await expect(page.locator('#startButton')).toBeEnabled();await expect(page.locator('#startButton')).toHaveText('새 검토 시험 시작');
 });
-test('offline answer failure is visible and retry stores the latest selection',async({page,browser,context})=>{
+test('answer transport failure is visible and manual retry stores the latest selection',async({page,browser})=>{
   await grant(browser);await login(page,student);await page.locator('#startButton').click();await expect(page.locator('#attemptView')).toBeVisible();
-  await context.setOffline(true);await page.locator('#optionList input').first().check();await expect(page.locator('#retrySave')).toBeVisible();await expect(page.locator('#saveStatus')).toContainText('아직');
-  await context.setOffline(false);await page.locator('#retrySave').click();await expect(page.locator('#saveStatus')).toHaveText('저장됨');await expect(page.locator('#globalNotice')).toBeHidden();
+  await page.route('**/api/exam/attempts/*/answers',route=>route.abort('internetdisconnected'));await page.locator('#optionList input').first().check();await expect(page.locator('#retrySave')).toBeVisible();await expect(page.locator('#saveStatus')).toContainText('아직');
+  await page.unroute('**/api/exam/attempts/*/answers');await page.locator('#retrySave').click();await expect(page.locator('#saveStatus')).toHaveText('저장됨');await expect(page.locator('#globalNotice')).toBeHidden();
   const data=(await api(page,'/overview')).body;const row=(await api(page,`/attempts/${data.current}`)).body;expect(Object.keys(row.answers)).toHaveLength(1);expect(row.departureCount).toBe(0);
   await api(page,`/attempts/${row.id}/submit`,'POST');
 });

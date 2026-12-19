@@ -38,3 +38,13 @@ test('becoming visible without window focus does not split one away episode into
   target.dispatchEvent(new Event('blur'));await pause(25);assert.equal(calls.length,1);
   doc.focused=true;target.dispatchEvent(new Event('focus'));await pause(10);assert.equal(calls.length,2);assert.equal(calls[0][1],calls[1][1]);
 });
+test('pageshow restores one pagehide episode without adding a second departure',async()=>{
+  let resumes=0;const {target,calls}=setup({onResume:()=>resumes++});
+  target.dispatchEvent(new Event('pagehide'));await pause(10);
+  target.dispatchEvent(new Event('pageshow'));target.dispatchEvent(new Event('focus'));await pause(10);
+  assert.deepEqual(calls.map(call=>call[0]),['leave','return']);assert.equal(calls[0][1],calls[1][1]);assert.ok(resumes>=1);
+});
+test('viewport, orientation and touch events do not count as departures',async()=>{
+  const {target,calls}=setup();for(const type of ['resize','orientationchange','touchstart','touchend','pageshow'])target.dispatchEvent(new Event(type));
+  await pause(30);assert.equal(calls.length,0);
+});

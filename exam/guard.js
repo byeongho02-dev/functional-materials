@@ -11,6 +11,7 @@ export class DepartureGuard {
     this.listen('focus', () => this.resume());
     this.listen('online', () => { this.pump(); this.onResume?.(); });
     this.listen('pagehide', () => this.leave('pagehide', true));
+    this.listen('pageshow', () => this.resume());
     this.doc.addEventListener('visibilitychange', () => this.doc.hidden ? this.leave('hidden') : this.resume());
   }
   listen(type, fn) { this.target.addEventListener(type, fn); }

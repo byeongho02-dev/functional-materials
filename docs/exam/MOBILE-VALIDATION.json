@@ -1,0 +1,74 @@
+{
+  "scope": "exam views only",
+  "bankVersion": "concept-preview-2",
+  "tests": {
+    "unit": {
+      "passed": 41,
+      "failed": 0
+    },
+    "existingBrowser": {
+      "passed": 22,
+      "failed": 0
+    },
+    "mobile": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "projects": [
+        "android-chromium",
+        "iphone-webkit"
+      ],
+      "perProject": 8
+    },
+    "actualBank": [
+      {
+        "engine": "chromium",
+        "questionLayouts": 60,
+        "totalLayouts": 69,
+        "pageErrors": [],
+        "all15AnswersSaved": true,
+        "submitted": true,
+        "resultExplanations": 15,
+        "professorReview": true
+      },
+      {
+        "engine": "webkit",
+        "questionLayouts": 60,
+        "totalLayouts": 69,
+        "pageErrors": [],
+        "all15AnswersSaved": true,
+        "submitted": true,
+        "resultExplanations": 15,
+        "professorReview": true
+      }
+    ]
+  },
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 320,
+      "height": 568
+    },
+    {
+      "width": 844,
+      "height": 390
+    },
+    {
+      "width": 932,
+      "height": 320
+    }
+  ],
+  "actualQuestionLayouts": 120,
+  "actualTotalLayouts": 138,
+  "physicalDeviceTested": false,
+  "localWebKitRuntime": "Official WebKit with workspace-only Debian libraries; host ldconfig diagnostic omitted locally, project checks fully executed; CI uses standard with-deps installation.",
+  "hostedAuthenticatedUIAutomaticallyVerified": false,
+  "learningAndAleChanged": false,
+  "existingMigrationsChanged": false,
+  "questionDataChanged": false,
+  "mainMerged": false,
+  "githubPagesDeployed": false
+}
