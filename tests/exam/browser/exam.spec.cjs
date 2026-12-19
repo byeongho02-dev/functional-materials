@@ -96,3 +96,38 @@ test('same name and number in a new browser cannot reveal previous grades; teach
   expect((await api(page,'/overview')).body.results).toEqual([]);await expect(page.locator('#startButton')).toBeDisabled();expect((await api(page,'/admin/overview')).status).toBe(403);
   const ctx=await browser.newContext(),prof=await ctx.newPage();try{await login(prof,professor);await expect(prof.locator('#adminView')).toBeVisible();await prof.locator('#studentSearch').fill('홍길동');await expect(prof.locator('.admin-record')).toHaveCount(1);await prof.locator('.admin-record').click();await expect(prof.locator('#resultHeading')).toContainText('홍길동');}finally{await ctx.close();}
 });
+
+for(const width of [360,1440])test(`professor direct entrance and 15-question review are accessible at ${width}px and cleared on logout`,async({page})=>{
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.setViewportSize({width,height:1000});await page.goto('/exam/?view=professor');
+  await expect(page.locator('#entryHeading')).toHaveText('교수님 검토 로그인');await expect(page.locator('#entryForm')).toBeHidden();
+  await expect(page.locator('#loginId')).toBeVisible();await page.locator('#loginId').fill(professor.id);await page.locator('#loginPassword').fill(professor.password);await page.locator('#loginPassword').press('Enter');
+  await expect(page.locator('#adminView')).toBeVisible();await page.locator('#openQuestionReview').click();
+  await expect(page.locator('#questionReviewView')).toBeVisible();await expect(page.locator('#questionReviewList .review-question')).toHaveCount(15);
+  await expect(page.locator('#questionReviewList .feedback')).toHaveCount(0);await noOverflow(page);
+  await page.locator('#toggleQuestionAnswers').click();await expect(page.locator('#questionReviewList .feedback')).toHaveCount(15);await expect(page.locator('#questionReviewList .correct')).toHaveCount(15);await noOverflow(page);
+  await page.locator('#toggleQuestionAnswers').click();await expect(page.locator('#questionReviewList .feedback')).toHaveCount(0);
+  await page.locator('#toggleQuestionAnswers').click();await page.locator('#logoutButton').click();
+  await expect(page.locator('#loginView')).toBeVisible();await expect(page.locator('#questionReviewList')).toBeEmpty();
+  expect((await api(page,'/admin/questions')).status).toBe(401);expect(errors).toEqual([]);
+});
+
+for(const width of [360,1440])test(`demo student can complete and restart the review exam at ${width}px`,async({page})=>{
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.setViewportSize({width,height:1000});await page.goto('/exam/?view=student');
+  await expect(page.locator('#demoEntry')).toBeVisible();await page.locator('#demoEntry').click();await expect(page.locator('#overviewView')).toBeVisible();await noOverflow(page);
+  if(await page.locator('#startButton').isDisabled()){await page.locator('#restartReview').click();await page.locator('#dialogConfirm').click();}else await page.locator('#startButton').click();
+  await expect(page.locator('#attemptView')).toBeVisible();await expect(page.locator('#questionNav button')).toHaveCount(15);
+  await page.locator('#optionList input').first().check();await expect(page.locator('#saveStatus')).toHaveText('저장됨');
+  await page.locator('#submitButton').click();await page.locator('#dialogConfirm').click();await expect(page.locator('#resultView')).toBeVisible();
+  await page.locator('#resultBack').click();await expect(page.locator('#restartReview')).toBeVisible();await page.locator('#restartReview').click();await page.locator('#dialogCancel').click();await expect(page.locator('#overviewView')).toBeVisible();
+  await page.locator('#restartReview').click();await page.locator('#dialogConfirm').click();await expect(page.locator('#attemptView')).toBeVisible();await expect(page.locator('#answerCount')).toHaveText('0 / 15문항 선택 완료');await noOverflow(page);
+  const overview=(await api(page,'/overview')).body;await api(page,`/attempts/${overview.current}/submit`,'POST');expect(errors).toEqual([]);
+});
+
+test('review accepts new student details and the professor link opens the correct form even with a student session',async({page})=>{
+  await page.goto('/exam/?view=student');await page.getByLabel('학번',{exact:true}).fill('BROWSER-REVIEW');await page.getByLabel('이름',{exact:true}).fill('직접 체험');await page.getByRole('button',{name:'시험 입장',exact:true}).click();
+  await expect(page.locator('#overviewView')).toBeVisible();expect((await api(page,'/admin/questions')).status).toBe(403);
+  await page.goto('/exam/?view=professor');await expect(page.locator('#loginId')).toBeVisible();await expect(page.locator('#studentCode')).toBeHidden();
+  await page.locator('#loginId').fill(professor.id);await page.locator('#loginPassword').fill(professor.password);await page.getByRole('button',{name:'로그인',exact:true}).click();await expect(page.locator('#adminView')).toBeVisible();
+});

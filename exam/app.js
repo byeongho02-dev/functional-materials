@@ -20,7 +20,7 @@ async function api(path, { method = 'GET', body, keepalive = false } = {}) {
 function notice(message) { $('globalNotice').textContent = message; $('globalNotice').hidden = !message; }
 function show(view) {
   state.view = view;
-  for (const name of ['loading','login','password','overview','attempt','result','admin']) $(`${name}View`).hidden = name !== view;
+  for (const name of ['loading','login','password','overview','attempt','result','admin','questionReview']) $(`${name}View`).hidden = name !== view;
   $('accountName').textContent = state.user?.name ?? '';
   $('accountName').hidden = !state.user;
   $('logoutButton').hidden = !state.user || view === 'attempt';
@@ -28,6 +28,25 @@ function show(view) {
   guard.setActive(view === 'attempt' && state.attempt?.status === 'active');
 }
 function scrollTop() { window.scrollTo({ top: 0, behavior: 'instant' }); }
+function clearProtectedData() {
+  state.attempt = null; state.result = null; state.admin = null; state.questionBank = null;
+  for (const id of ['optionList','questionNav','answerReview','scoreSummary','themeResults','departureDetails','adminStats','adminAttempts','retakeStudent','pastResultList','questionReviewList']) $(id).replaceChildren();
+  for (const id of ['studentProfile','resultContext','questionReviewContext','questionText']) $(id).textContent = '';
+  $('resultHeading').textContent = '시험 결과';
+}
+function loginView() {
+  const teacher = new URL(location.href).searchParams.get('view') === 'professor';
+  const open = Boolean(state.session.reviewAccess?.openEntry);
+  $('entryForm').hidden = teacher; $('entryHelp').hidden = teacher;
+  $('entryHeading').textContent = teacher ? '교수님 검토 로그인' : '응시자 확인';
+  $('entryLead').textContent = teacher ? '검토용 교수님 아이디와 비밀번호를 입력해 주세요.' : open ? '학번과 이름을 입력하면 검토용 시험에 입장합니다.' : '등록된 학번과 이름을 입력해 주세요.';
+  $('passwordLoginDetails').open = teacher;
+  $('demoEntry').hidden = teacher || !open;
+  $('studentEntryLink').setAttribute('aria-current', teacher ? 'false' : 'page');
+  $('professorEntryLink').setAttribute('aria-current', teacher ? 'page' : 'false');
+  show('login');
+  if (teacher) $('loginId').focus({preventScroll:true});
+}
 async function dialog(title, message, confirm = '확인', cancel = '계속 풀기') {
   const node = $('examDialog');
   if (node.open) node.close('cancel');
@@ -73,8 +92,10 @@ async function session() {
   state.session = await api('/session'); state.user = state.session.user;
   $('entryForm').querySelector('button[type=submit]').disabled = !state.session.rosterEnabled;
   $('reviewBanner').hidden = !state.session.review;
+  $('reviewBanner').textContent = state.session.reviewAccess?.openEntry ? '검토용 시험 · 입력한 응시 정보와 답안을 검토용 기록으로 저장합니다. 정식 성적에 반영하지 않습니다.' : '검토용 시험 · 예시 계정으로 체험하며 정식 성적에 반영하지 않습니다.';
   $('themeList').innerHTML = state.session.themes.map(([, name]) => `<span>${esc(name)}</span>`).join('');
-  if (!state.user) { show('login'); return; }
+  const mode = new URL(location.href).searchParams.get('view');
+  if (!state.user || (mode === 'professor' && state.user.role !== 'professor') || (mode === 'student' && state.user.role === 'professor')) { clearProtectedData(); loginView(); return; }
   if (state.user.mustChangePassword) { show('password'); return; }
   if (state.user.role === 'professor') await openAdmin(); else await overview();
 }
@@ -83,7 +104,8 @@ async function overview() {
   state.overview = data;
   $('studentProfile').textContent = `${state.user.name}${state.user.studentCode ? ` · ${state.user.studentCode}` : ''}`;
   $('sessionNote').hidden = state.user.entryMethod !== 'roster';
-  $('attemptAvailability').textContent = data.blocked ? '다른 브라우저에 진행 중인 시험이 있습니다. 처음 응시한 브라우저를 사용하거나 교수님께 문의해 주세요.' : data.current ? '진행 중인 시험이 있습니다. 저장된 답안으로 이어갑니다.' : data.remaining > 0 ? `남은 응시 기회 ${data.remaining}회` : '응시 기회를 사용했습니다. 재응시는 교수님이 허용할 수 있습니다.';
+  $('attemptAvailability').textContent = data.blocked ? data.reviewRestartAvailable ? '다른 브라우저의 검토 시험이 있습니다. 새 검토 시험으로 다시 시작할 수 있습니다.' : '다른 브라우저에 진행 중인 시험이 있습니다. 처음 응시한 브라우저를 사용하거나 교수님께 문의해 주세요.' : data.current ? '진행 중인 시험이 있습니다. 저장된 답안으로 이어갑니다.' : data.remaining > 0 ? `남은 응시 기회 ${data.remaining}회` : data.reviewRestartAvailable ? '이전 기록은 보존돼 있습니다. 새 검토 시험으로 다시 확인하세요.' : '응시 기회를 사용했습니다. 재응시는 교수님이 허용할 수 있습니다.';
+  $('restartReview').hidden = !data.reviewRestartAvailable; $('restartReview').disabled = !data.ready;
   $('startButton').textContent = data.current ? '진행 중인 시험 이어하기' : '시험 시작';
   $('startButton').disabled = data.blocked || !data.ready || (!data.current && data.remaining < 1);
   $('departureRuleText').textContent = `탭 전환·창 이동 등으로 시험 화면을 벗어나면 경고합니다. ${state.session.policy.departureLimit}회 누적 시 저장된 답안으로 자동 제출하고 종료합니다.${state.session.review ? ' 현재 검토용 기준이며 정식 운영 전 조정할 수 있습니다.' : ''}`;
@@ -169,7 +191,7 @@ function renderResult(result, professor = false) {
   $('resultHeading').textContent = professor ? `${result.student.name} · 시험 결과` : '시험 결과';
   $('resultContext').textContent = `${date(result.closedAt)} 제출 · 통합 ${result.total}문항 · 문항 버전 ${result.version}`;
   $('terminationNotice').hidden = result.status !== 'terminated';
-  $('terminationNotice').textContent = result.reason === 'departure_limit' ? `화면 이탈 ${result.departureCount}회로 시험이 자동 종료됐습니다. 종료 전 서버에 저장된 답안을 채점했습니다.` : '교수님이 재응시를 허용하여 이전 시험이 종료됐습니다. 종료 전 서버에 저장된 답안을 채점했습니다.';
+  $('terminationNotice').textContent = result.reason === 'departure_limit' ? `화면 이탈 ${result.departureCount}회로 시험이 자동 종료됐습니다. 종료 전 서버에 저장된 답안을 채점했습니다.` : result.reason === 'review_restart' ? '새 검토 시험을 시작하면서 이전 검토 시험을 저장된 답안으로 종료했습니다.' : '교수님이 재응시를 허용하여 이전 시험이 종료됐습니다. 종료 전 서버에 저장된 답안을 채점했습니다.';
   $('scoreSummary').innerHTML = [['점수', result.score, '/ 100'], ['정답', result.correct, `/ ${result.total}`], ['오답', result.incorrect, '문항'], ['미응답', result.unanswered, '문항']].map(([label, value, unit]) => `<div class="score-item"><span>${label}</span><strong>${value}</strong><small>${unit}</small></div>`).join('');
   $('themeResults').innerHTML = result.themes.map(t => `<div class="theme-result"><h3>${esc(t.name)}</h3><p>${t.correct} / ${t.total}<small>${Math.round(t.correct / t.total * 100)}%</small></p></div>`).join('');
   $('departureDetails').hidden = !professor;
@@ -196,13 +218,24 @@ function paintAdmin() {
   const rows = state.admin.attempts.filter(a => `${a.name} ${a.studentCode}`.toLowerCase().includes(query));
   $('adminAttempts').innerHTML = rows.length ? rows.map(a => `<button class="admin-record" data-admin-result="${esc(a.id)}" ${a.status === 'active' ? 'disabled' : ''}><span><strong>${esc(a.name)}</strong><small>${esc(a.studentCode)}</small></span><span>${esc(date(a.startedAt))}<small>${a.status === 'active' ? '진행 중' : a.status === 'terminated' ? a.reason === 'departure_limit' ? '이탈 기준 종료' : '교수님 처리로 종료' : '제출 완료'}</small></span><span>${a.status === 'active' ? '채점 전' : `${a.score}점 · ${a.correct}/15`}<small>화면 이탈 ${a.departureCount}회</small></span><span>${a.status === 'active' ? '응시 중' : '상세 보기'}</span></button>`).join('') : '<p class="panel muted">표시할 응시 기록이 없습니다.</p>';
 }
+async function questionReview() {
+  state.questionBank = await api('/admin/questions'); state.showQuestionAnswers = false;
+  $('questionReviewContext').textContent = `${state.questionBank.questions.length}문항 · ${state.questionBank.version}`;
+  paintQuestionReview(); show('questionReview'); scrollTop();
+}
+function paintQuestionReview() {
+  const reveal = state.showQuestionAnswers;
+  $('toggleQuestionAnswers').setAttribute('aria-pressed', String(reveal));
+  $('toggleQuestionAnswers').textContent = reveal ? '정답·해설 숨기기' : '정답·해설 보기';
+  $('questionReviewList').innerHTML = state.questionBank.questions.map((q,i) => `<article class="review-question"><div class="review-meta">${i+1}번 · ${esc(themeName(q.theme))} · ${q.level==='beginner'?'초급':'중급'}</div><h3>${esc(q.prompt)}</h3><ul class="review-options">${q.options.map((o,j)=>`<li class="${reveal&&o.id===q.correctId?'correct':''}">${j+1}. ${esc(o.text)}${reveal&&o.id===q.correctId?'<span class="answer-badge">정답</span>':''}</li>`).join('')}</ul>${reveal?`<div class="feedback"><p><strong>${esc(q.concept)}</strong></p><p>${esc(q.explanation)}</p></div>`:''}</article>`).join('');
+}
 async function run(action) {
   if (state.inFlight) return;
   state.inFlight = true; notice('');
   try { await action(); }
   catch (err) {
     notice(err.message);
-    if (err.status === 401) { state.user = null; show('login'); }
+    if (err.status === 401) { state.user = null; clearProtectedData(); loginView(); }
   } finally { state.inFlight = false; }
 }
 $('entryForm').addEventListener('submit', event => { event.preventDefault(); run(async () => {
@@ -223,7 +256,15 @@ $('passwordForm').addEventListener('submit', event => { event.preventDefault(); 
   try { await api('/password', { method: 'POST', body: { currentPassword: $('currentPassword').value, newPassword: $('newPassword').value } }); $('passwordForm').reset(); await session(); }
   catch (err) { $('passwordError').textContent = err.message; $('passwordError').hidden = false; }
 }); });
-$('logoutButton').addEventListener('click', () => run(async () => { await api('/logout', { method: 'POST', body: {} }); state.user = null; state.attempt = null; show('login'); }));
+$('logoutButton').addEventListener('click', () => run(async () => { await api('/logout', { method: 'POST', body: {} }); state.user = null; clearProtectedData(); loginView(); }));
+$('demoEntry').addEventListener('click', () => { $('studentCode').value='20260001'; $('studentName').value='홍길동'; $('entryForm').requestSubmit(); });
+$('restartReview').addEventListener('click', () => run(async () => {
+  if (!await dialog('새 검토 시험을 시작할까요?', '진행 중인 검토 시험이 있으면 저장된 답안으로 종료하고 새 시험을 시작합니다. 이전 기록은 보존하며 정식 성적에는 반영하지 않습니다.', '새 검토 시험 시작', '취소')) return;
+  await api('/review/restart', { method:'POST', body:{} }); await openAttempt();
+}));
+$('openQuestionReview').addEventListener('click', () => run(questionReview));
+$('questionReviewBack').addEventListener('click', () => run(openAdmin));
+$('toggleQuestionAnswers').addEventListener('click', () => { state.showQuestionAnswers = !state.showQuestionAnswers; paintQuestionReview(); });
 $('startButton').addEventListener('click', () => run(openAttempt));
 $('previousButton').addEventListener('click', () => { state.index--; paintQuestion(true); });
 $('nextButton').addEventListener('click', () => { state.index++; paintQuestion(true); });

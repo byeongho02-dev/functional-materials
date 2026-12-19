@@ -36,8 +36,10 @@
         <p class="login-result-note">제출한 뒤 점수와 오답 해설을 확인할 수 있습니다.</p>
       </div>
       <div class="panel login-panel">
-        <p class="eyebrow">PARTICIPANT</p><h2>응시자 확인</h2>
-        <p class="muted">등록된 학번과 이름을 입력해 주세요.</p>
+        <div class="entry-links"><a id="studentEntryLink" href="?view=student">학생 시험</a><a id="professorEntryLink" href="?view=professor">교수님 검토</a></div>
+        <p class="eyebrow">PARTICIPANT</p><h2 id="entryHeading">응시자 확인</h2>
+        <p id="entryLead" class="muted">등록된 학번과 이름을 입력해 주세요.</p>
+        <button id="demoEntry" class="secondary full" type="button" hidden>예시 학생으로 시험 체험</button>
         <form id="entryForm" class="entry-form">
           <label for="studentCode">학번</label>
           <input id="studentCode" name="student-code" autocomplete="off" required maxlength="80" autocapitalize="none" spellcheck="false">
@@ -46,9 +48,9 @@
           <p id="entryError" class="field-error" role="alert" hidden></p>
           <button type="submit" class="primary full">시험 입장</button>
         </form>
-        <p class="form-help">학번·이름 확인은 비밀번호를 이용한 본인 인증과 다릅니다. 결과는 응시한 브라우저에서 확인할 수 있습니다.</p>
+        <p id="entryHelp" class="form-help">학번·이름 확인은 비밀번호를 이용한 본인 인증과 다릅니다. 결과는 응시한 브라우저에서 확인할 수 있습니다.</p>
         <details id="passwordLoginDetails" class="password-login-details">
-          <summary>교수님·검토 계정 로그인</summary>
+          <summary>교수님 검토 · 관리자 로그인</summary>
           <form id="loginForm">
         <p class="form-help">관리자 또는 검토용으로 발급받은 계정만 사용합니다.</p>
         <label for="loginId">아이디</label>
@@ -81,7 +83,7 @@
           <li><strong>제출 후 점수와 해설</strong><span>선택한 답과 정답, 틀린 이유를 결과 화면에서 확인합니다.</span></li>
         </ul><h3>출제 범위</h3><div id="themeList" class="theme-tags"></div></div>
         <div class="overview-side">
-          <div class="panel"><h2>응시자</h2><p id="studentProfile"></p><p id="attemptAvailability" class="muted"></p><button id="startButton" class="primary full">시험 시작</button><p id="sessionNote" class="form-help" hidden>이 브라우저의 응시 세션에서만 답안과 결과를 열 수 있습니다. 브라우저를 바꾸거나 쿠키를 지우면 교수님께 문의해 주세요.</p></div>
+          <div class="panel"><h2>응시자</h2><p id="studentProfile"></p><p id="attemptAvailability" class="muted"></p><button id="startButton" class="primary full">시험 시작</button><button id="restartReview" class="secondary full review-restart" hidden>새 검토 시험 시작</button><p id="sessionNote" class="form-help" hidden>이 브라우저의 응시 세션에서만 답안과 결과를 열 수 있습니다. 브라우저를 바꾸거나 쿠키를 지우면 교수님께 문의해 주세요.</p></div>
           <div class="panel departure-rule"><h2>시험 중 화면 이동</h2><p id="departureRuleText"></p><p class="muted">알림 등에 의한 일시적인 포커스 손실은 구분합니다. 다른 프로그램·기기 사용을 완전히 차단하는 기능은 아닙니다.</p></div>
         </div>
       </div>
@@ -108,11 +110,16 @@
       <div id="answerReview"></div><button id="resultBack" class="secondary">시험 안내로</button>
     </section>
     <section id="adminView" hidden>
-      <div class="page-heading admin-heading"><div><p class="eyebrow">PROFESSOR / EXAM MANAGEMENT</p><h1>시험 관리</h1><p class="muted">담당 수업의 응시 결과와 화면 이탈 기록을 확인합니다.</p></div><button id="refreshAdmin">새로고침</button></div>
+      <div class="page-heading admin-heading"><div><p class="eyebrow">PROFESSOR / EXAM MANAGEMENT</p><h1>시험 관리</h1><p class="muted">담당 수업의 응시 결과와 화면 이탈 기록을 확인합니다.</p></div><div class="button-group"><button id="openQuestionReview" class="primary">15문항 검토</button><button id="refreshAdmin">새로고침</button></div></div>
       <div id="adminStats" class="admin-stats"></div>
       <div class="result-toolbar"><h2>학생별 응시 기록</h2><label class="search-label">학생 검색<input id="studentSearch" type="search" placeholder="이름 또는 학번" autocomplete="off"></label></div>
       <div id="adminAttempts" class="admin-attempts"></div>
       <details class="retake-panel"><summary>재응시 허용</summary><p class="muted">진행 중인 시험이 있다면 저장된 답안으로 종료하고, 기록을 보존한 채 새 응시 기회를 1회 추가합니다.</p><form id="retakeForm"><label for="retakeStudent">학생</label><select id="retakeStudent" required></select><button type="submit">새 응시 1회 허용</button></form></details>
+    </section>
+    <section id="questionReviewView" hidden>
+      <div class="page-heading"><p class="eyebrow">PROFESSOR / QUESTION REVIEW</p><h1>시험 문항 검토</h1><p id="questionReviewContext" class="muted"></p></div>
+      <div class="result-toolbar"><p class="muted">문항은행 순서입니다. 실제 응시에서는 문항·보기 순서가 섞입니다.</p><div class="button-group"><button id="toggleQuestionAnswers" aria-pressed="false">정답·해설 보기</button><button id="questionReviewBack">시험 관리로</button></div></div>
+      <div id="questionReviewList"></div>
     </section>
     <noscript><p class="notice">시험을 보려면 JavaScript가 필요합니다. 학습 테마는 상단 링크에서 열 수 있습니다.</p></noscript>
   </main>
