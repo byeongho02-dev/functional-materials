@@ -106,3 +106,14 @@ test('only a password-authenticated professor can read all 15 questions with cor
     assert.equal(question.options.length, 4);
   }
 }));
+
+test('student overview reports the real active inventory without leaking questions or answer keys', async () => fixture(async ({ call, enter }) => {
+  const {cookie} = await enter();
+  const overview = (await call('/overview', {cookie})).body;
+  assert.equal(overview.ready, true);
+  assert.equal(overview.exam.version, testBank.version);
+  assert.equal(overview.exam.questionCount, 15);
+  assert.equal(overview.exam.beginner, 10); assert.equal(overview.exam.intermediate, 5);
+  assert.deepEqual(overview.exam.themes.map(theme => theme.count), [3,3,3,2,2,2]);
+  assert.doesNotMatch(JSON.stringify(overview), /correctId|prompt|explanation|feedback|options/);
+}));

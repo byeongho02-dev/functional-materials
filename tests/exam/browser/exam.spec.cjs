@@ -53,7 +53,7 @@ test('registered visibility and blur listeners deduplicate episodes and terminat
       await page.locator('#submitButton').click();await expect(page.locator('#examDialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('#examDialog')).not.toBeVisible();await expect(page.locator('#attemptView')).toBeVisible();}
   }
   await expect(page.locator('#resultView')).toBeVisible();await expect(page.locator('#terminationNotice')).toContainText('자동 종료');await expect(page.locator('#scoreSummary')).toContainText('14');
-  await page.reload();await expect(page.locator('#overviewView')).toBeVisible();await expect(page.locator('#startButton')).toBeDisabled();
+  await page.reload();await expect(page.locator('#overviewView')).toBeVisible();await expect(page.locator('#startButton')).toBeEnabled();await expect(page.locator('#startButton')).toHaveText('새 검토 시험 시작');
 });
 test('offline answer failure is visible and retry stores the latest selection',async({page,browser,context})=>{
   await grant(browser);await login(page,student);await page.locator('#startButton').click();await expect(page.locator('#attemptView')).toBeVisible();
@@ -93,7 +93,8 @@ test('student-number entry, same-browser recovery and results work without a pas
 });
 test('same name and number in a new browser cannot reveal previous grades; teacher remains password-protected',async({page,browser})=>{
   await page.goto('/exam/');await page.getByLabel('학번',{exact:true}).fill('TEST-ROSTER');await page.getByLabel('이름',{exact:true}).fill('홍길동');await page.getByRole('button',{name:'시험 입장',exact:true}).click();await expect(page.locator('#overviewView')).toBeVisible();
-  expect((await api(page,'/overview')).body.results).toEqual([]);await expect(page.locator('#startButton')).toBeDisabled();expect((await api(page,'/admin/overview')).status).toBe(403);
+  expect((await api(page,'/overview')).body.results).toEqual([]);await expect(page.locator('#startButton')).toBeEnabled();await expect(page.locator('#startButton')).toHaveText('새 검토 시험 시작');expect((await api(page,'/admin/overview')).status).toBe(403);
+  await page.locator('#startButton').click();await page.locator('#dialogCancel').click();await expect(page.locator('#overviewView')).toBeVisible();
   const ctx=await browser.newContext(),prof=await ctx.newPage();try{await login(prof,professor);await expect(prof.locator('#adminView')).toBeVisible();await prof.locator('#studentSearch').fill('홍길동');await expect(prof.locator('.admin-record')).toHaveCount(1);await prof.locator('.admin-record').click();await expect(prof.locator('#resultHeading')).toContainText('홍길동');}finally{await ctx.close();}
 });
 
@@ -116,12 +117,13 @@ for(const width of [360,1440])test(`demo student can complete and restart the re
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.setViewportSize({width,height:1000});await page.goto('/exam/?view=student');
   await expect(page.locator('#demoEntry')).toBeVisible();await page.locator('#demoEntry').click();await expect(page.locator('#overviewView')).toBeVisible();await noOverflow(page);
-  if(await page.locator('#startButton').isDisabled()){await page.locator('#restartReview').click();await page.locator('#dialogConfirm').click();}else await page.locator('#startButton').click();
-  await expect(page.locator('#attemptView')).toBeVisible();await expect(page.locator('#questionNav button')).toHaveCount(15);
+  await expect(page.locator('#examReadyNote')).toHaveText('15문항 준비 완료 · 초급 10 · 중급 5');await expect(page.locator('#themeList small')).toHaveCount(6);
+  const restart=await page.locator('#startButton').textContent()==='새 검토 시험 시작';await page.locator('#startButton').click();if(restart)await page.locator('#dialogConfirm').click();
+  await expect(page.locator('#attemptView')).toBeVisible();await expect(page.locator('#questionNav button')).toHaveCount(15);await expect(page.locator('#questionLevel')).toContainText(/초급|중급/);
   await page.locator('#optionList input').first().check();await expect(page.locator('#saveStatus')).toHaveText('저장됨');
   await page.locator('#submitButton').click();await page.locator('#dialogConfirm').click();await expect(page.locator('#resultView')).toBeVisible();
-  await page.locator('#resultBack').click();await expect(page.locator('#restartReview')).toBeVisible();await page.locator('#restartReview').click();await page.locator('#dialogCancel').click();await expect(page.locator('#overviewView')).toBeVisible();
-  await page.locator('#restartReview').click();await page.locator('#dialogConfirm').click();await expect(page.locator('#attemptView')).toBeVisible();await expect(page.locator('#answerCount')).toHaveText('0 / 15문항 선택 완료');await noOverflow(page);
+  await page.locator('#resultBack').click();await expect(page.locator('#restartReview')).toBeHidden();await expect(page.locator('#startButton')).toHaveText('새 검토 시험 시작');await page.locator('#startButton').click();await page.locator('#dialogCancel').click();await expect(page.locator('#overviewView')).toBeVisible();
+  await page.locator('#startButton').click();await page.locator('#dialogConfirm').click();await expect(page.locator('#attemptView')).toBeVisible();await expect(page.locator('#answerCount')).toHaveText('0 / 15문항 선택 완료');await noOverflow(page);
   const overview=(await api(page,'/overview')).body;await api(page,`/attempts/${overview.current}/submit`,'POST');expect(errors).toEqual([]);
 });
 
@@ -130,4 +132,17 @@ test('review accepts new student details and the professor link opens the correc
   await expect(page.locator('#overviewView')).toBeVisible();expect((await api(page,'/admin/questions')).status).toBe(403);
   await page.goto('/exam/?view=professor');await expect(page.locator('#loginId')).toBeVisible();await expect(page.locator('#studentCode')).toBeHidden();
   await page.locator('#loginId').fill(professor.id);await page.locator('#loginPassword').fill(professor.password);await page.getByRole('button',{name:'로그인',exact:true}).click();await expect(page.locator('#adminView')).toBeVisible();
+});
+
+test('an active review can be resumed or explicitly restarted from the same entrance',async({page})=>{
+  await page.goto('/exam/?view=student');await page.getByLabel('학번',{exact:true}).fill('RESUME-REVIEW');await page.getByLabel('이름',{exact:true}).fill('이어하기 확인');await page.getByRole('button',{name:'시험 입장',exact:true}).click();
+  await page.locator('#startButton').click();await page.locator('#optionList input').first().check();await expect(page.locator('#saveStatus')).toHaveText('저장됨');
+  await page.reload();await expect(page.locator('#startButton')).toHaveText('진행 중인 시험 이어하기');await expect(page.locator('#restartReview')).toBeVisible();
+  await page.locator('#startButton').click();await expect(page.locator('#answerCount')).toHaveText('1 / 15문항 선택 완료');
+  await page.reload();await page.locator('#restartReview').click();await page.locator('#dialogConfirm').click();await expect(page.locator('#answerCount')).toHaveText('0 / 15문항 선택 완료');
+});
+
+test('an exhausted exam remains disabled in the UI when the server does not permit review restart',async({page})=>{
+  await page.route('**/api/exam/overview',async route=>{const response=await route.fetch(),body=await response.json();expect(body.current).toBeNull();expect(body.remaining).toBe(0);body.reviewRestartAvailable=false;await route.fulfill({response,json:body});});
+  await login(page,student);await expect(page.locator('#startButton')).toBeDisabled();await expect(page.locator('#restartReview')).toBeHidden();
 });

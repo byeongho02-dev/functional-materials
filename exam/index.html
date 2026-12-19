@@ -37,8 +37,9 @@
       </div>
       <div class="panel login-panel">
         <div class="entry-links"><a id="studentEntryLink" href="?view=student">학생 시험</a><a id="professorEntryLink" href="?view=professor">교수님 검토</a></div>
-        <p class="eyebrow">PARTICIPANT</p><h2 id="entryHeading">응시자 확인</h2>
+        <p class="eyebrow">PARTICIPANT</p><h2 id="entryHeading">시험 입장</h2>
         <p id="entryLead" class="muted">등록된 학번과 이름을 입력해 주세요.</p>
+        <p id="entryPath" class="entry-path">응시 정보 입력 → 시험 안내 → 15문항 풀이 → 결과 확인</p>
         <button id="demoEntry" class="secondary full" type="button" hidden>예시 학생으로 시험 체험</button>
         <form id="entryForm" class="entry-form">
           <label for="studentCode">학번</label>
@@ -83,7 +84,7 @@
           <li><strong>제출 후 점수와 해설</strong><span>선택한 답과 정답, 틀린 이유를 결과 화면에서 확인합니다.</span></li>
         </ul><h3>출제 범위</h3><div id="themeList" class="theme-tags"></div></div>
         <div class="overview-side">
-          <div class="panel"><h2>응시자</h2><p id="studentProfile"></p><p id="attemptAvailability" class="muted"></p><button id="startButton" class="primary full">시험 시작</button><button id="restartReview" class="secondary full review-restart" hidden>새 검토 시험 시작</button><p id="sessionNote" class="form-help" hidden>이 브라우저의 응시 세션에서만 답안과 결과를 열 수 있습니다. 브라우저를 바꾸거나 쿠키를 지우면 교수님께 문의해 주세요.</p></div>
+          <div class="panel"><h2>시험 입장 준비</h2><p id="studentProfile"></p><p id="examReadyNote" class="exam-ready" role="status"></p><p id="attemptAvailability" class="muted"></p><button id="startButton" class="primary full" aria-describedby="examReadyNote attemptAvailability">시험 시작</button><button id="restartReview" class="secondary full review-restart" hidden>현재 검토 시험을 처음부터 다시 시작</button><p id="sessionNote" class="form-help" hidden>이 브라우저의 응시 세션에서만 답안과 결과를 열 수 있습니다. 브라우저를 바꾸거나 쿠키를 지우면 교수님께 문의해 주세요.</p></div>
           <div class="panel departure-rule"><h2>시험 중 화면 이동</h2><p id="departureRuleText"></p><p class="muted">알림 등에 의한 일시적인 포커스 손실은 구분합니다. 다른 프로그램·기기 사용을 완전히 차단하는 기능은 아닙니다.</p></div>
         </div>
       </div>
@@ -93,7 +94,7 @@
       <div class="attempt-heading"><div><p class="eyebrow">MATERIALS LEARNING / EXAM</p><h1>개념 이해 시험</h1></div><div class="live-state"><span id="saveStatus" role="status" aria-live="polite">저장됨</span><button id="retrySave" hidden>저장 다시 시도</button><button id="reloadAnswers" hidden>저장된 답안 불러오기</button><span id="departureCounter"></span></div></div>
       <div class="exam-layout">
         <section class="panel question-panel" aria-labelledby="questionText">
-          <div class="question-meta"><span id="questionPosition"></span><span id="questionTheme"></span></div>
+          <div class="question-meta"><span id="questionPosition"></span><span id="questionTheme"></span><span id="questionLevel"></span></div>
           <form id="answerForm"><fieldset><legend id="questionText" tabindex="-1"></legend><div id="optionList" class="option-list"></div></fieldset></form>
           <div class="question-controls"><button id="previousButton">이전 문항</button><span id="questionPage"></span><button id="nextButton">다음 문항</button></div>
         </section>

@@ -210,9 +210,14 @@ export async function handleExam(request, env) {
     }
     if (path === '/overview' && request.method === 'GET') {
       const { results: rows } = await db.prepare('SELECT * FROM exam_attempts WHERE user_id=? ORDER BY started_at DESC').bind(user.id).all();
-      const bank = await db.prepare('SELECT version FROM exam_banks WHERE active=1').first();
+      const active = await db.prepare('SELECT version,bank_json FROM exam_banks WHERE active=1').first();
+      const bank = active ? validateBank(JSON.parse(active.bank_json)) : null;
+      const exam = bank ? { version: bank.version, questionCount: bank.questions.length,
+        beginner: bank.questions.filter(q => q.level === 'beginner').length,
+        intermediate: bank.questions.filter(q => q.level === 'intermediate').length,
+        themes: THEMES.map(([id,name]) => ({ id,name,count:bank.questions.filter(q => q.theme === id).length })) } : null;
       const visible = user.auth_method === 'roster' ? rows.filter(r => r.access_session_hash === tokenHash) : rows;
-      return json({ ready: Boolean(bank), remaining: Math.max(0, user.allowance - rows.length), reviewRestartAvailable: Boolean(env.review && env.allowReviewRestart && user.class_id === env.rosterClassId),
+      return json({ ready: Boolean(bank), exam, remaining: Math.max(0, user.allowance - rows.length), reviewRestartAvailable: Boolean(env.review && env.allowReviewRestart && user.class_id === env.rosterClassId),
         current: visible.find(r => r.status === 'active')?.id ?? null,
         blocked: user.auth_method === 'roster' && rows.some(r => r.status === 'active' && r.access_session_hash !== tokenHash),
         results: visible.filter(r => r.status !== 'active').map(r => ({ id: r.id, closedAt: r.closed_at, score: grade(r).score, status: r.status, reason: r.reason })) });
