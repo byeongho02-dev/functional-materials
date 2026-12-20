@@ -80,5 +80,22 @@
     "Google login proves control of a Google account, not a legal name/student ID or one person per account.",
     "Synthetic provider test keys/routes are excluded from application/Worker bundles.",
     "Live authenticated browser QA remains separate from local Node and compiled Worker checks."
-  ]
+  ],
+  "private_preview": {
+    "version": 21,
+    "succeeded": true,
+    "source_commit": "2f6930c899f57b81afb1b9aaa012c995ba1d6260",
+    "owner_only_access_verified": true,
+    "google_tables_live_verified": true,
+    "saved_google_clients_at_publication": 0,
+    "google_identities_at_publication": 0,
+    "bank": "concept-preview-2",
+    "environment_secret_revision": 1
+  },
+  "implementation_ci": {
+    "head": "8c7b29a3a7469b0872fd4201305bbbe86de6856e",
+    "exam": "success",
+    "static_site": "success",
+    "ale_preview": "in_progress_at_check"
+  }
 }

@@ -1,15 +1,15 @@
 {
-  "runtime_commit": "0c6cc63958dc88026d08f8c9777d25de1d1496da",
-  "site_source_commit": "91d4b7ce1cd3d1db3cf5679be4d0c69262c24bea",
-  "entry_mode": "owner-private-registered-accounts-and-admin-mfa",
+  "runtime_commit": "b8ec957abf73e21610e42f4e29218138b6317fb9",
+  "site_source_commit": "2f6930c899f57b81afb1b9aaa012c995ba1d6260",
+  "entry_mode": "owner-private-google-setup-pending",
   "audience": "owner-only",
   "url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/index.html#learning",
   "sha256": {
     "index.html": "a7d869f06ea2570263087e14d724ba7b138442636c8b362a7683044eb4514c66",
-    "exam/index.html": "afca4f4626de73e12ad41dd8c4b8ceb58acb77c52fc4a6213e975583ec14a713",
-    "exam/app.js": "60ee55bf47d0f2de5ad0647dabac49435ec64035979c952f749b85a5026acb62",
+    "exam/index.html": "52d480387532165cd63d098b094af374ae641521f4b3d060d8de982959c34d31",
+    "exam/app.js": "86e4d8fc1be8a67b5143c37ea1428f36a30c1a22c5059a93e4c5b820fbd9f44a",
     "exam/guard.js": "ca5b12bfff402a02c51b3c9c08485d4117d2016a5c5c51f2d261135c998b566f",
-    "exam/styles.css": "9648f91319183873f289681d76d8615647f761597df307b47b57b00b61df343d",
+    "exam/styles.css": "99dd2532712732f3dc627f82591fc098ca6a08659992c60b41511b6ccd6066f6",
     "exam/entry.css": "7ec846d3b032cb3b994f50fe160abf33354a136704b3538fe3f0c7b2f961a413",
     "assets/materials-lab.css": "969533adbe3cdb04e64544914addce11988cf455ab58026f2d511dd66694f3f7",
     "assets/learning-common.css": "d1d89b4d6f61a0f1e1986f54ffb1e89e149c7c5d07b930c74f363afe8e08af4c",
@@ -17,21 +17,28 @@
     "assets/ale-v092-chamber.png": "e6ecf617f796218a81e3bbfa8f4d0c74029df1d9192aee2e3ccea3831db373e3",
     "assets/materials-learning.svg": "f3bd930421a322ed648c4742357cd4672d87369b19549dbbc9b8ea791954d3bf",
     "server/exam/domain.mjs": "dacef04a3430f282441fc869895a4c26e2882fc92a6d3cff882c82fd25a1763e",
-    "server/exam/service.mjs": "d436c436d4c3122788cef16e3e7672b729b1a7efc5f6b76aacecffb0a26d7873",
+    "server/exam/service.mjs": "4657516bdacaa95a2faf6145a0b074c62893bd08ec8edd33069c3600bd99a5ff",
     "server/exam/migrations/0001_roster_entry.sql": "20ea60f397a0b398747d1c730aa40b9d3d7b0bd48306630c45d30636b03ae2f9",
     "exam/roster.js": "0c1c7cdf2060a45b8b3165c912e6f5448dedbed8b48267e411ecea4974e27a9c",
-    "server/exam/accounts.mjs": "049e04858c7847bbe9b99b9860755798f8192f1d93a7768f5caa5e497c5e0ce5",
+    "server/exam/accounts.mjs": "b96c423a6173ba578dcf95618214afbc47c0d9a28316db61ab44d2985005ff3e",
     "server/exam/http.mjs": "099afee9a3ce0f7e36b064a977754b5842a76a335817901b17a129b5f58d7805",
     "server/exam/mfa.mjs": "e01030078c6f07856f36baa79006e7a56b1a05c5e6955fecff6a9851f339995c",
-    "server/exam/migrations/0002_account_identity.sql": "ce480cf040ee51eb7bbe1877e374a1041d37752daccd9237caf3611d6e0493ff"
+    "server/exam/migrations/0002_account_identity.sql": "ce480cf040ee51eb7bbe1877e374a1041d37752daccd9237caf3611d6e0493ff",
+    "exam/google-signin.js": "49aff5126db9b2c2f46fe40ef7dabce2d804f27d0be754c2a17fecc6e12d36bb",
+    "server/exam/google-identity.mjs": "1a33119299777b0348ba9647ef7877c15c72593a2d73eae40338af7803f2e673",
+    "server/exam/google-settings.mjs": "d58eebc48cd6286072261ed5b3226a58a50ed542925e7a1a6f4ad8fa838b2f6c",
+    "server/exam/google-admin.mjs": "9a843620ee193a070633322b38d4d9e7a8aa6cb2a025bee97205b4274ab7a1f8",
+    "server/exam/security-headers.mjs": "d71fb9d567e0b84ccee9fb9b4187c255dad4c4f26fb16ddcc9aa3b6dd2172447",
+    "server/exam/migrations/0003_google_identity.sql": "125f92ca8616b6828d64524eb7b28275f6aec1773ea21ed29ae464da76f3465c",
+    "server/exam/THIRD-PARTY-LICENSES.txt": "6ed4aabd4cebde8d2692ee22abf40de8bb5b724d9c22aa2f300fa991fe477b8b"
   },
-  "deployment_id": "appgdep_6b27a28325c08191a0ffa07c91520865",
-  "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_fa204e9179648191b454e6613145b8f5",
+  "deployment_id": "appgdep_6b27cb1831848191a727357c4b2d9c8a",
+  "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_34e64e616684819191bb8163999c89df",
   "deployment_status": "succeeded",
   "review_open_entry": false,
   "allow_review_restart": true,
   "student_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=student",
-  "bundle_sha256": "5394fed2b20206271486228abd2bf5410cd0875f3671263fb4e9662a80ebb636",
+  "bundle_sha256": "aa31a556e929d5c19db7180fc5aaa9c08cdd1eb86cf5879eba024dd73c721036",
   "question_bank_version": "concept-preview-2",
   "question_count": 15,
   "beginner_count": 10,
@@ -67,5 +74,25 @@
       "name": "0004_review_accounts.sql",
       "sha256": "bd9da287585f04cb54f00a7a3b4fbaed7c80cc28d647db3a7f05986e4b8b32b5"
     }
-  ]
+  ],
+  "version_number": 21,
+  "google_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=google",
+  "admin_setup_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=admin&setup=google",
+  "actual_google_client_id_configured": false,
+  "actual_google_account_verified": false,
+  "google_setup_saved_by_admin": false,
+  "legacy_demo_preserved_until_google_configured": true,
+  "google_tables_live_verified": true,
+  "previous_account_preview": {
+    "runtime_commit": "0c6cc63958dc88026d08f8c9777d25de1d1496da",
+    "site_source_commit": "91d4b7ce1cd3d1db3cf5679be4d0c69262c24bea",
+    "deployment_id": "appgdep_6b27a28325c08191a0ffa07c91520865",
+    "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_fa204e9179648191b454e6613145b8f5",
+    "bundle_sha256": "5394fed2b20206271486228abd2bf5410cd0875f3671263fb4e9662a80ebb636"
+  },
+  "private_google_migration": {
+    "name": "0005_google_identity.sql",
+    "sha256": "125f92ca8616b6828d64524eb7b28275f6aec1773ea21ed29ae464da76f3465c"
+  },
+  "configuration_checked_at": "2026-12-20T12:36:14.713801+00:00"
 }
