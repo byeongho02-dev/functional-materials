@@ -1,0 +1,111 @@
+{
+  "runtime_commit": "2761e328733369b4fdf62bee9aa92e6ea5f7c001",
+  "checked_at": "2026-12-20T15:23:10.172Z",
+  "changed_runtime_files": [
+    "exam/index.html",
+    "exam/styles.css",
+    "exam/app.js"
+  ],
+  "unit": {
+    "passed": 70,
+    "failed": 0
+  },
+  "browser": {
+    "google_and_owner": {
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "mobile": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "legacy_exam": {
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    }
+  },
+  "new_touch_cases": 6,
+  "local_review_screens": [
+    {
+      "engine": "chromium",
+      "actualPrivateBank": "concept-preview-2",
+      "ownerRestricted": true,
+      "administratorMfa": true,
+      "googleUnconfiguredUI": true,
+      "fakeGoogleButton": false,
+      "noProviderRequests": true,
+      "viewports": 4,
+      "largeText20px": true,
+      "errorVisible": true,
+      "pageErrors": 0
+    },
+    {
+      "engine": "webkit",
+      "actualPrivateBank": "concept-preview-2",
+      "ownerRestricted": true,
+      "administratorMfa": true,
+      "googleUnconfiguredUI": true,
+      "fakeGoogleButton": false,
+      "noProviderRequests": true,
+      "viewports": 4,
+      "largeText20px": true,
+      "errorVisible": true,
+      "pageErrors": 0
+    }
+  ],
+  "compiled_assets": {
+    "runtimeCommit": "2761e328733369b4fdf62bee9aa92e6ea5f7c001",
+    "embeddedAssetsByteExact": 13,
+    "existingMigrationsChanged": false,
+    "publicPagesDeployed": false
+  },
+  "compiled_worker": {
+    "compiledWorker": true,
+    "ownerAccountPinned": true,
+    "otherAdministratorDenied": true,
+    "privateMigrationUpgrade": true,
+    "existingBankAndUserIdsPreserved": true,
+    "ownerMfaProtectedSetup": true,
+    "googleModeActivatedFromAdmin": true,
+    "fixedGoogleJwksEndpoint": true,
+    "fixturePublicKeysFetched": 1,
+    "syntheticSignedGoogleTokenOnly": true,
+    "realGoogleAccountVerified": false,
+    "privateBankVersion": "concept-preview-2",
+    "questions": 15,
+    "grade": {
+      "correct": 12,
+      "incorrect": 1,
+      "unanswered": 2,
+      "score": 80
+    },
+    "studentCannotReadKeys": true,
+    "noPasswordIssuedForGoogleAccounts": true,
+    "cspAndPopupPolicy": true
+  },
+  "private_preview": {
+    "version": 23,
+    "source_commit": "75d813f08ebe1805a1d28346d174eb86f828c2ee",
+    "deployment_id": "appgdep_6b27f24f6ee88191a51b07209e5cff44",
+    "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_bc85122651b0819180066e344a369035",
+    "status": "succeeded",
+    "environment_revision": 2,
+    "audience": "owner only"
+  },
+  "science_and_ale_changed": false,
+  "database_migrations_changed": false,
+  "dependencies_changed": false,
+  "owner_and_mfa_policy_changed": false,
+  "google_client_id_configured": false,
+  "actual_google_account_verified": false,
+  "physical_device_tested": false,
+  "hosted_authenticated_browser_verified": false,
+  "public_pages_deployed": false,
+  "main_merged": false
+}

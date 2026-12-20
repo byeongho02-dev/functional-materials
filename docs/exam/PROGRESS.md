@@ -1,4 +1,8 @@
-# 현재 작업 — 본인 관리자 계정 전용 접근
+# 현재 작업 — 시험·관리자 모바일 보완
+
+Google 입장·OTP·관리자 연결 설정의 터치 영역, 오류 포커스, 버튼·검색·응시 기록·QR·안전 영역을 보완했다. 실행 `2761e32`, 개인 Site 소스 `75d813f`, 버전 23 게시 성공. 소유자 1명 전용 공유와 관리자 권한·OTP·환경 revision 2를 유지했다. 단위70/70, Google/관리자26/26, 모바일16/16, 기존 시험23/23 및 빌드 자산13개 일치·Worker 채점/권한 검사를 통과했다. 상세는 [MOBILE-AUTH.md](MOBILE-AUTH.md)·MOBILE-AUTH-VALIDATION.json·PREVIEW-SOURCE.json이다. 실제 Google 연결·실물 휴대폰·호스팅 사용자 브라우저 확인은 별도이며 main/공개 Pages 배포는 보류한다. 아래는 이전 작업 기록이다.
+
+# 이전 작업 — 본인 관리자 계정 전용 접근
 
 서버에서 본인 관리자 계정 UUID 하나만 허용하고 기존 비밀번호·OTP를 유지한다. 다른 관리자 역할 계정과 과거 세션도 거부하며 응시자 화면의 관리자 입구를 숨긴다. 개인 Site 버전 22(소스 c841d7a, 실행9072a4b)에 반영했고 소유자 1명 전용 공유 설정을 유지했다. 단위70/70, Chromium/WebKit20/20 및 컴파일 Worker의 다른 관리자 거부·본인 MFA·설정 저장·실제 문항 채점을 검증했다. 검증/범위는 OWNER-ACCESS.md·OWNER-VALIDATION.json, 실행 해시는 PREVIEW-SOURCE.json을 따른다. Google 클라이언트 ID 최초 연결 대기와 main/공개 배포 보류는 유지한다.
 

@@ -1,15 +1,15 @@
 {
-  "runtime_commit": "9072a4b5576ac0fdc8b5b81b4d595f6099856018",
-  "site_source_commit": "c841d7ae9563d5d1fe63aba9b62d00895899492f",
+  "runtime_commit": "2761e328733369b4fdf62bee9aa92e6ea5f7c001",
+  "site_source_commit": "75d813f08ebe1805a1d28346d174eb86f828c2ee",
   "entry_mode": "owner-private-google-setup-with-owner-only-administration",
   "audience": "owner-only",
   "url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/index.html#learning",
   "sha256": {
     "index.html": "a7d869f06ea2570263087e14d724ba7b138442636c8b362a7683044eb4514c66",
-    "exam/index.html": "52d480387532165cd63d098b094af374ae641521f4b3d060d8de982959c34d31",
-    "exam/app.js": "286fd4ac784b7f253f971cb0cc1e48192038ecd9d4ca0f731614be9867ddb86b",
+    "exam/index.html": "694692d26003bea8980af6faed7e21ad4de7b20459ad6e6017552bae6e9b58a3",
+    "exam/app.js": "d5deb82582c11e46348a522ce2b9225b5209599b8f1af6d68456b7de56cfb83d",
     "exam/guard.js": "ca5b12bfff402a02c51b3c9c08485d4117d2016a5c5c51f2d261135c998b566f",
-    "exam/styles.css": "99dd2532712732f3dc627f82591fc098ca6a08659992c60b41511b6ccd6066f6",
+    "exam/styles.css": "3188ac26ea81c989e88a59281d64ee0bcb20a242ec866557a3644468e8c16e87",
     "exam/entry.css": "7ec846d3b032cb3b994f50fe160abf33354a136704b3538fe3f0c7b2f961a413",
     "assets/materials-lab.css": "969533adbe3cdb04e64544914addce11988cf455ab58026f2d511dd66694f3f7",
     "assets/learning-common.css": "d1d89b4d6f61a0f1e1986f54ffb1e89e149c7c5d07b930c74f363afe8e08af4c",
@@ -33,13 +33,13 @@
     "server/exam/THIRD-PARTY-LICENSES.txt": "6ed4aabd4cebde8d2692ee22abf40de8bb5b724d9c22aa2f300fa991fe477b8b",
     "server/exam/owner-access.mjs": "b94d73ffa24725d83b31652d626872a49f0d3d43b438ea16f548bbee62f46ac8"
   },
-  "deployment_id": "appgdep_6b27eae286ac81919772f0e36d9ff7a0",
-  "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_302ce5f1cacc819183914041a26af144",
+  "deployment_id": "appgdep_6b27f24f6ee88191a51b07209e5cff44",
+  "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_bc85122651b0819180066e344a369035",
   "deployment_status": "succeeded",
   "review_open_entry": false,
   "allow_review_restart": true,
   "student_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=student",
-  "bundle_sha256": "78421f28ff6db2217a6b0d22413dcc66230375c8acc01d17bf77330f4f16d961",
+  "bundle_sha256": "58b0aa82781504946d1b70312a5f3afef3e13a62dae43b12dcff0fc84e4ddb6a",
   "question_bank_version": "concept-preview-2",
   "question_count": 15,
   "beginner_count": 10,
@@ -76,7 +76,7 @@
       "sha256": "bd9da287585f04cb54f00a7a3b4fbaed7c80cc28d647db3a7f05986e4b8b32b5"
     }
   ],
-  "version_number": 22,
+  "version_number": 23,
   "google_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=google",
   "admin_setup_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=admin&setup=google",
   "actual_google_client_id_configured": false,
@@ -95,7 +95,7 @@
     "name": "0005_google_identity.sql",
     "sha256": "125f92ca8616b6828d64524eb7b28275f6aec1773ea21ed29ae464da76f3465c"
   },
-  "configuration_checked_at": "2026-12-20T12:36:14.713801+00:00",
+  "configuration_checked_at": "2026-12-20T15:23:10.182Z",
   "previous_google_setup_preview": {
     "runtime_commit": "b8ec957abf73e21610e42f4e29218138b6317fb9",
     "site_source_commit": "2f6930c899f57b81afb1b9aaa012c995ba1d6260",
@@ -104,5 +104,14 @@
     "bundle_sha256": "aa31a556e929d5c19db7180fc5aaa9c08cdd1eb86cf5879eba024dd73c721036"
   },
   "owner_only_administrator": true,
-  "owner_account": "admin01"
+  "owner_account": "admin01",
+  "previous_owner_preview": {
+    "runtime_commit": "9072a4b5576ac0fdc8b5b81b4d595f6099856018",
+    "site_source_commit": "c841d7ae9563d5d1fe63aba9b62d00895899492f",
+    "deployment_id": "appgdep_6b27eae286ac81919772f0e36d9ff7a0",
+    "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_302ce5f1cacc819183914041a26af144",
+    "bundle_sha256": "78421f28ff6db2217a6b0d22413dcc66230375c8acc01d17bf77330f4f16d961"
+  },
+  "mobile_auth_optimized": true,
+  "mobile_auth_validation": "MOBILE-AUTH-VALIDATION.json"
 }
