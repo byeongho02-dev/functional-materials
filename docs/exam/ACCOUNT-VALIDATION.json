@@ -76,5 +76,15 @@
   ],
   "sample_credentials_in_public_source": false,
   "main_merged": false,
-  "github_pages_deployed": false
+  "github_pages_deployed": false,
+  "private_preview": {
+    "succeeded": true,
+    "version": 20,
+    "source_commit": "91d4b7ce1cd3d1db3cf5679be4d0c69262c24bea",
+    "environment_secret_revision": 1,
+    "owner_only_access_verified": true,
+    "live_migrations_verified": true,
+    "administrator_factor_rows": 0,
+    "student_demo_must_change": true
+  }
 }

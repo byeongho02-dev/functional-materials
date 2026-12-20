@@ -1,33 +1,37 @@
 {
-  "runtime_commit": "625147ddd117f3255d18d977bd10905612c70ca6",
-  "site_source_commit": "1af813294acc34fd2add539b06f5a32c72813bd9",
-  "entry_mode": "owner-private-review-roster",
+  "runtime_commit": "0c6cc63958dc88026d08f8c9777d25de1d1496da",
+  "site_source_commit": "91d4b7ce1cd3d1db3cf5679be4d0c69262c24bea",
+  "entry_mode": "owner-private-registered-accounts-and-admin-mfa",
   "audience": "owner-only",
   "url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/index.html#learning",
   "sha256": {
     "index.html": "a7d869f06ea2570263087e14d724ba7b138442636c8b362a7683044eb4514c66",
-    "exam/index.html": "ee2293fa088d72fb5d4ff214c91d6562b24fc9a325c4bd5b1797d26fbf04a83a",
-    "exam/app.js": "58ad6cba1a2f26cc22b2ff7e00c88e160d86d61e0c1506ca6664154f185997d2",
+    "exam/index.html": "afca4f4626de73e12ad41dd8c4b8ceb58acb77c52fc4a6213e975583ec14a713",
+    "exam/app.js": "60ee55bf47d0f2de5ad0647dabac49435ec64035979c952f749b85a5026acb62",
     "exam/guard.js": "ca5b12bfff402a02c51b3c9c08485d4117d2016a5c5c51f2d261135c998b566f",
-    "exam/styles.css": "d9b02de59261178b7d374e5e837a76e93e24c80f9507a61f652608a42237d4b8",
+    "exam/styles.css": "9648f91319183873f289681d76d8615647f761597df307b47b57b00b61df343d",
     "exam/entry.css": "7ec846d3b032cb3b994f50fe160abf33354a136704b3538fe3f0c7b2f961a413",
     "assets/materials-lab.css": "969533adbe3cdb04e64544914addce11988cf455ab58026f2d511dd66694f3f7",
     "assets/learning-common.css": "d1d89b4d6f61a0f1e1986f54ffb1e89e149c7c5d07b930c74f363afe8e08af4c",
     "assets/materials-favicon.svg": "5c3a0a1a36a3d569e88e25375e7143f854be707304325c9285de5c1d65acd9dc",
     "assets/ale-v092-chamber.png": "e6ecf617f796218a81e3bbfa8f4d0c74029df1d9192aee2e3ccea3831db373e3",
     "assets/materials-learning.svg": "f3bd930421a322ed648c4742357cd4672d87369b19549dbbc9b8ea791954d3bf",
-    "server/exam/domain.mjs": "a023f4a5f5f6c2c8ba3761c9ec07a85736e7f13db1709d6831d0b6966285ffaf",
-    "server/exam/service.mjs": "d942f4fa3107150eeeb1c63b875a001e0ad28916732cd090abce1483fabb4090",
-    "server/exam/migrations/0001_roster_entry.sql": "20ea60f397a0b398747d1c730aa40b9d3d7b0bd48306630c45d30636b03ae2f9"
+    "server/exam/domain.mjs": "dacef04a3430f282441fc869895a4c26e2882fc92a6d3cff882c82fd25a1763e",
+    "server/exam/service.mjs": "d436c436d4c3122788cef16e3e7672b729b1a7efc5f6b76aacecffb0a26d7873",
+    "server/exam/migrations/0001_roster_entry.sql": "20ea60f397a0b398747d1c730aa40b9d3d7b0bd48306630c45d30636b03ae2f9",
+    "exam/roster.js": "0c1c7cdf2060a45b8b3165c912e6f5448dedbed8b48267e411ecea4974e27a9c",
+    "server/exam/accounts.mjs": "049e04858c7847bbe9b99b9860755798f8192f1d93a7768f5caa5e497c5e0ce5",
+    "server/exam/http.mjs": "099afee9a3ce0f7e36b064a977754b5842a76a335817901b17a129b5f58d7805",
+    "server/exam/mfa.mjs": "e01030078c6f07856f36baa79006e7a56b1a05c5e6955fecff6a9851f339995c",
+    "server/exam/migrations/0002_account_identity.sql": "ce480cf040ee51eb7bbe1877e374a1041d37752daccd9237caf3611d6e0493ff"
   },
-  "deployment_id": "appgdep_6b2677c738a881918c28e0c02cc6f913",
-  "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_dca88cd5bac48191b7c5a29ca4bba905",
+  "deployment_id": "appgdep_6b27a28325c08191a0ffa07c91520865",
+  "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_fa204e9179648191b454e6613145b8f5",
   "deployment_status": "succeeded",
-  "review_open_entry": true,
+  "review_open_entry": false,
   "allow_review_restart": true,
   "student_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=student",
-  "professor_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=professor",
-  "bundle_sha256": "27f9dfa93a688df068ed9c7db90776e22896ddf38ac8dbb14c43cd15cab412ff",
+  "bundle_sha256": "5394fed2b20206271486228abd2bf5410cd0875f3671263fb4e9662a80ebb636",
   "question_bank_version": "concept-preview-2",
   "question_count": 15,
   "beginner_count": 10,
@@ -38,5 +42,30 @@
     "sha256": "b0333e386ddb1786d1d38e09ddb39913bfbabaffad4f7f595ec8f36c012f9b67"
   },
   "mobile_optimized_exam": true,
-  "physical_device_tested": false
+  "physical_device_tested": false,
+  "admin_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=admin",
+  "environment_secret_revision": 1,
+  "administrator_mfa_enabled_in_code": true,
+  "administrator_enrollment_left_for_owner": true,
+  "student_demo_must_change_password": true,
+  "hosted_browser_login_verified": false,
+  "live_account_migrations_verified": true,
+  "previous_preview": {
+    "runtime_commit": "625147ddd117f3255d18d977bd10905612c70ca6",
+    "site_source_commit": "1af813294acc34fd2add539b06f5a32c72813bd9",
+    "deployment_id": "appgdep_6b2677c738a881918c28e0c02cc6f913",
+    "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_dca88cd5bac48191b7c5a29ca4bba905",
+    "bundle_sha256": "27f9dfa93a688df068ed9c7db90776e22896ddf38ac8dbb14c43cd15cab412ff"
+  },
+  "legacy_professor_url_alias": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=professor",
+  "private_account_migrations": [
+    {
+      "name": "0003_account_identity.sql",
+      "sha256": "ce480cf040ee51eb7bbe1877e374a1041d37752daccd9237caf3611d6e0493ff"
+    },
+    {
+      "name": "0004_review_accounts.sql",
+      "sha256": "bd9da287585f04cb54f00a7a3b4fbaed7c80cc28d647db3a7f05986e4b8b32b5"
+    }
+  ]
 }
