@@ -1,3 +1,4 @@
+import {GoogleSignIn} from './google-signin.js';
 import { DepartureGuard } from './guard.js';
 import {parseRosterCSV,credentialsCSV} from './roster.js';
 
@@ -41,7 +42,7 @@ async function api(path, { method = 'GET', body, keepalive = false } = {}) {
   let data;
   try { data = await response.json(); } catch { throw new Error('시험 서버가 아직 연결되지 않았습니다. 검토용 서버 주소를 확인해 주세요.'); }
   if(!response.ok){
-    if(response.status===401&&state.user&&path!=='/login'){state.user=null;clearProtectedData();loginView();}
+    if(response.status===401&&state.user&&!['/login','/google/login','/google/challenge'].includes(path)){state.user=null;clearProtectedData();loginView();}
     throw Object.assign(new Error(data.message),{code:data.code,status:response.status});
   }
   return data;
@@ -63,17 +64,22 @@ function scrollTop() { window.scrollTo({ top: 0, behavior: 'auto' }); }
 function clearProtectedData() {
   state.attempt = null; state.result = null; state.admin = null; state.questionBank = null; state.overview=null; clearAccountSecrets();
   for (const id of ['studentAccounts','optionList','questionNav','answerReview','scoreSummary','themeResults','departureDetails','adminStats','adminAttempts','retakeStudent','pastResultList','questionReviewList']) $(id).replaceChildren();
+  $('googleSettingsForm').reset();$('googleSettingsError').hidden=true;$('googleConnectionStatus').textContent='';
   for (const id of ['studentProfile','resultContext','questionReviewContext','questionText']) $(id).textContent = '';
   $('resultHeading').textContent = '시험 결과';
 }
 function adminEntry(){return ['admin','professor'].includes(new URL(location.href).searchParams.get('view'));}
+const googleSignIn=new GoogleSignIn({root:$('googleButton'),status:$('googleLoginStatus'),error:$('googleLoginError'),retry:$('retryGoogleLogin'),api,onAuthenticated:session});
 function loginView(){
-  const admin=adminEntry();
+  const admin=adminEntry(),google=!admin&&(state.session?.authMode==='google'||new URL(location.href).searchParams.get('view')==='google');
   $('entryHeading').textContent=admin?'관리자 로그인':'응시자 로그인';
-  $('entryLead').textContent=admin?'관리자 ID와 비밀번호로 로그인한 뒤 2단계 인증을 진행합니다.':'등록된 학번/응시자 ID와 개인 비밀번호를 입력해 주세요.';
+  $('entryLead').textContent=admin?'관리자 ID와 비밀번호로 로그인한 뒤 2단계 인증을 진행합니다.':google?'구글 계정으로 로그인하고 개념 이해 시험을 시작하세요.':'등록된 학번/응시자 ID와 개인 비밀번호를 입력해 주세요.';
   $('loginIdLabel').textContent=admin?'관리자 ID':'학번/응시자 ID';$('entryPath').hidden=admin;
-  $('loginHelp').textContent=admin?'최초 로그인에는 무료 OTP 인증 앱을 등록합니다. 관리 화면은 인증을 마친 계정만 열 수 있습니다.':'첫 로그인에는 관리자가 발급한 임시 비밀번호를 사용합니다. 이름은 등록 명단에서 불러오며, 비밀번호 분실 시 관리자에게 재발급을 요청해 주세요.';
+  $('entryPath').textContent=google?'구글 계정 확인 → 시험 시작 → 결과 확인':'로그인 → 이름·ID 확인 → 시험 시작 → 결과 확인';
+  $('loginForm').hidden=google;$('googleLoginPanel').hidden=!google;
+  $('loginHelp').textContent=admin?'최초 로그인에는 무료 OTP 인증 앱을 등록합니다. 관리 화면은 인증을 마친 계정만 열 수 있습니다.':google?'구글 계정으로 확인한 이름과 이메일을 응시 기록에 연결합니다. 학번이나 실제 응시자의 신원까지 자동으로 확인하는 기능은 아닙니다.':'첫 로그인에는 관리자가 발급한 임시 비밀번호를 사용합니다. 이름은 등록 명단에서 불러오며, 비밀번호 분실 시 관리자에게 재발급을 요청해 주세요.';
   $('studentEntryLink').setAttribute('aria-current',admin?'false':'page');$('adminEntryLink').setAttribute('aria-current',admin?'page':'false');show('login');
+  if(google)googleSignIn.show(state.session.google);else googleSignIn.hide();
 }
 async function dialog(title, message, confirm = '확인', cancel = '계속 풀기') {
   const node = $('examDialog');
@@ -119,11 +125,12 @@ const guard = new DepartureGuard({
 async function session(){
   const previous=state.user?.id;
   state.session=await api('/session');state.user=state.session.user;
+  if(state.user)googleSignIn.hide();
   if(previous&&previous!==state.user?.id)clearProtectedData();
   $('reviewBanner').hidden=!state.session.review;$('reviewBanner').textContent='개인 검토용 시험 · 등록 계정으로 기능을 확인하며 정식 성적에 반영하지 않습니다.';
   $('themeList').innerHTML=state.session.themes.map(([,name])=>`<span>${esc(name)}</span>`).join('');
   const mode=new URL(location.href).searchParams.get('view');
-  if(!state.user||(adminEntry()&&state.user.role!=='admin')||(mode==='student'&&state.user.role==='admin')){clearProtectedData();loginView();return;}
+  if(!state.user||(mode==='google'&&state.user.entryMethod!=='google')||(adminEntry()&&state.user.role!=='admin')||(['student','google'].includes(mode)&&state.user.role==='admin')){clearProtectedData();loginView();return;}
   if(state.user.mustChangePassword){show('password');scrollTop();return;}
   if(state.user.role==='admin'){
     if(!state.user.mfa?.verified){showMfa();return;}
@@ -134,7 +141,7 @@ async function overview() {
   const data = await api('/overview');
   state.overview = data;
   const needsRestart = data.reviewRestartAvailable && (data.blocked || (!data.current && data.remaining < 1));
-  $('studentProfile').textContent = `${state.user.name}${state.user.studentCode ? ` · ${state.user.studentCode}` : ''}`;
+  $('studentProfile').textContent = `${state.user.name} · ${state.user.email||state.user.studentCode||state.user.loginId}`;
   $('examReadyNote').textContent = data.exam ? `${data.exam.questionCount}문항 준비 완료 · 초급 ${data.exam.beginner} · 중급 ${data.exam.intermediate}` : '시험 문제를 준비 중입니다. 잠시 후 다시 확인해 주세요.';
   $('themeList').innerHTML = (data.exam?.themes ?? state.session.themes.map(([id,name]) => ({id,name}))).map(theme => `<span>${esc(theme.name)}${theme.count === undefined ? '' : `<small>${theme.count}문항</small>`}</span>`).join('');
   $('sessionNote').hidden = false;
@@ -231,7 +238,8 @@ function renderResult(result, professor = false) {
   state.result = result; state.wrongOnly = true; state.professorResult = professor;
   if (state.attempt?.id === result.id) state.attempt.status = result.status;
   $('resultHeading').textContent = professor ? `${result.student.name} · 시험 결과` : '시험 결과';
-  $('resultContext').textContent = `${date(result.closedAt)} 제출 · 통합 ${result.total}문항 · 문항 버전 ${result.version}`;
+  const resultIdentity=result.student??result.participant;
+  $('resultContext').textContent = `${resultIdentity?.email?resultIdentity.email+' · ':''}${date(result.closedAt)} 제출 · 통합 ${result.total}문항 · 문항 버전 ${result.version}`;
   $('terminationNotice').hidden = result.status !== 'terminated';
   $('terminationNotice').textContent = result.reason === 'departure_limit' ? `화면 이탈 ${result.departureCount}회로 시험이 자동 종료됐습니다. 종료 전 서버에 저장된 답안을 채점했습니다.` : result.reason === 'review_restart' ? '새 검토 시험을 시작하면서 이전 검토 시험을 저장된 답안으로 종료했습니다.' : '관리자이 재응시를 허용하여 이전 시험이 종료됐습니다. 종료 전 서버에 저장된 답안을 채점했습니다.';
   $('scoreSummary').innerHTML = [['점수', result.score, '/ 100'], ['정답', result.correct, `/ ${result.total}`], ['오답', result.incorrect, '문항'], ['미응답', result.unanswered, '문항']].map(([label, value, unit]) => `<div class="score-item"><span>${label}</span><strong>${value}</strong><small>${unit}</small></div>`).join('');
@@ -250,18 +258,25 @@ function paintReview() {
 async function openAdmin() {
   state.admin = await api('/admin/overview');
   const completed = state.admin.attempts.filter(a => a.status !== 'active');
+  const googleConnection=await api('/admin/google-settings');
+  $('googleSettingsPanel').open=!googleConnection.configured||new URL(location.href).searchParams.get('setup')==='google';
+  $('googleConnectionStatus').textContent=googleConnection.configured?'클라이언트 ID가 등록되어 있습니다. Google Cloud의 허용 사이트 설정을 마친 뒤 응시자 로그인에서 인증을 확인해 주세요.':'구글 클라이언트 ID를 등록하면 응시자 구글 로그인을 사용할 수 있습니다.';
+  $('googleSiteOrigin').textContent=location.origin;$('googleClientId').value=googleConnection.clientId;
+  $('googleClientId').disabled=!googleConnection.editable;$('googleSettingsForm').querySelector('button').disabled=!googleConnection.editable;
+  if(!googleConnection.editable)$('googleConnectionStatus').textContent+=' 이 ID는 서버 운영 설정에서 관리합니다.';
   $('adminStats').innerHTML = [['등록', state.admin.students.length], ['종료', completed.length], ['진행', state.admin.attempts.length - completed.length]].map(([label, value]) => `<div class="panel"><span>${label}</span><strong>${value}</strong></div>`).join('');
-  $('retakeStudent').innerHTML = state.admin.students.map(s => `<option value="${esc(s.id)}">${esc(s.display_name)}${s.student_code ? ` · ${esc(s.student_code)}` : ''}</option>`).join('');
+  $('accountManagement').hidden=state.session.authMode==='google';
+  $('retakeStudent').innerHTML = state.admin.students.map(s => `<option value="${esc(s.id)}">${esc(s.display_name)}${s.google_email||s.student_code ? ` · ${esc(s.google_email||s.student_code)}` : ''}</option>`).join('');
   $('retakeForm').querySelector('button').disabled = !state.admin.students.length;
   paintAdmin(); show('admin'); scrollTop();
 }
 function paintAdmin() {
   const accountQuery=$('studentSearch').value.trim().toLowerCase();
-  const accounts=state.admin.students.filter(person=>`${person.display_name} ${person.student_code} ${person.login_id}`.toLowerCase().includes(accountQuery));
-  $('studentAccounts').innerHTML=accounts.length?accounts.map(person=>`<article class="roster-row"><div><strong>${esc(person.display_name)}</strong><small>${esc(person.student_code||person.login_id)}</small><small>${!person.is_active?'사용 중지':person.password_expires_at&&person.password_expires_at<Date.now()&&person.must_change?'임시 비밀번호 만료':person.must_change?'첫 로그인 후 비밀번호 변경 필요':'사용 중'}</small></div><button data-reset-password="${esc(person.id)}">임시 비밀번호 재발급</button></article>`).join(''):'<p class="muted">등록된 응시자가 없습니다.</p>';
+  const accounts=state.admin.students.filter(person=>`${person.display_name} ${person.student_code} ${person.google_email??''} ${person.login_id}`.toLowerCase().includes(accountQuery));
+  $('studentAccounts').innerHTML=accounts.length?accounts.map(person=>`<article class="roster-row"><div><strong>${esc(person.display_name)}</strong><small>${esc(person.google_email||person.student_code||person.login_id)}</small><small>${!person.is_active?'사용 중지':person.account_type==='google'?'Google 로그인':person.password_expires_at&&person.password_expires_at<Date.now()&&person.must_change?'임시 비밀번호 만료':person.must_change?'첫 로그인 후 비밀번호 변경 필요':'사용 중'}</small></div>${person.account_type==='google'?'<span class="google-account-label">구글에서 비밀번호 관리</span>':state.session.authMode==='google'?'<span class="google-account-label">기존 검토 기록 보존</span>':`<button data-reset-password="${esc(person.id)}">임시 비밀번호 재발급</button>`}</article>`).join(''):'<p class="muted">등록된 응시자가 없습니다.</p>';
   const query = $('studentSearch').value.trim().toLowerCase();
-  const rows = state.admin.attempts.filter(a => `${a.name} ${a.studentCode}`.toLowerCase().includes(query));
-  $('adminAttempts').innerHTML = rows.length ? rows.map(a => `<button class="admin-record" data-admin-result="${esc(a.id)}" ${a.status === 'active' ? 'disabled' : ''}><span><strong>${esc(a.name)}</strong><small>${esc(a.studentCode)}</small></span><span>시작 ${esc(date(a.startedAt))}${a.closedAt?`<small>제출 ${esc(date(a.closedAt))}</small>`:''}<small>${a.status === 'active' ? '진행 중' : a.status === 'terminated' ? a.reason === 'departure_limit' ? '이탈 기준 종료' : '관리자 처리로 종료' : '제출 완료'}</small></span><span>${a.status === 'active' ? '채점 전' : `${a.score}점 · ${a.correct}/15`}<small>화면 이탈 ${a.departureCount}회</small></span><span>${a.status === 'active' ? '응시 중' : '상세 보기'}</span></button>`).join('') : '<p class="panel muted">표시할 응시 기록이 없습니다.</p>';
+  const rows = state.admin.attempts.filter(a => `${a.name} ${a.studentCode} ${a.email??''}`.toLowerCase().includes(query));
+  $('adminAttempts').innerHTML = rows.length ? rows.map(a => `<button class="admin-record" data-admin-result="${esc(a.id)}" ${a.status === 'active' ? 'disabled' : ''}><span><strong>${esc(a.name)}</strong><small>${esc(a.email||a.studentCode)}</small></span><span>시작 ${esc(date(a.startedAt))}${a.closedAt?`<small>제출 ${esc(date(a.closedAt))}</small>`:''}<small>${a.status === 'active' ? '진행 중' : a.status === 'terminated' ? a.reason === 'departure_limit' ? '이탈 기준 종료' : '관리자 처리로 종료' : '제출 완료'}</small></span><span>${a.status === 'active' ? '채점 전' : `${a.score}점 · ${a.correct}/15`}<small>화면 이탈 ${a.departureCount}회</small></span><span>${a.status === 'active' ? '응시 중' : '상세 보기'}</span></button>`).join('') : '<p class="panel muted">표시할 응시 기록이 없습니다.</p>';
 }
 async function questionReview() {
   state.questionBank = await api('/admin/questions'); state.showQuestionAnswers = false;
@@ -300,7 +315,7 @@ $('passwordForm').addEventListener('submit', event => { event.preventDefault(); 
   try { await api('/password', { method: 'POST', body: { currentPassword: $('currentPassword').value, newPassword: $('newPassword').value } }); $('passwordForm').reset(); await session(); }
   catch (err) { $('passwordError').textContent = err.message; $('passwordError').hidden = false; }
 }); });
-$('logoutButton').addEventListener('click', () => run(async () => { await api('/logout', { method: 'POST', body: {} }); state.user = null; clearProtectedData(); loginView(); }));
+$('logoutButton').addEventListener('click', () => run(async () => { await api('/logout', { method: 'POST', body: {} }); state.user = null; googleSignIn.signedOut();clearProtectedData(); loginView(); }));
 $('beginMfaSetup').addEventListener('click',()=>run(async()=>showEnrollment(await api('/mfa/enroll',{method:'POST',body:{}}))));
 $('copyMfaSecret').addEventListener('click',()=>copyText(state.mfaSetup?.secret??''));
 $('cancelMfaSetup').addEventListener('click',()=>run(async()=>{clearMfaSecrets();await session();}));
@@ -316,6 +331,12 @@ for(const [form,path,input,field]of [['mfaVerifyForm','/mfa/verify','mfaCode','c
 $('copyRecoveryCodes').addEventListener('click',()=>copyText((state.recoveryCodes??[]).join('\n')));
 $('downloadRecoveryCodes').addEventListener('click',()=>downloadText('materials-admin-recovery.txt',(state.recoveryCodes??[]).join('\n')));
 $('finishMfaSetup').addEventListener('click',()=>run(async()=>{clearMfaSecrets();await session();}));
+$('copyGoogleOrigin').addEventListener('click',()=>copyText(location.origin));
+$('googleSettingsForm').addEventListener('submit',event=>{event.preventDefault();run(async()=>{
+  $('googleSettingsError').hidden=true;
+  try{await api('/admin/google-settings',{method:'POST',body:{clientId:$('googleClientId').value.trim()}});await session();notice('클라이언트 ID를 저장했습니다. 응시자 로그인에서 구글 계정 인증을 확인해 주세요.');}
+  catch(error){if(error.code==='MFA_REQUIRED'||error.status===401)throw error;$('googleSettingsError').textContent=error.message;$('googleSettingsError').hidden=false;}
+});});
 $('replaceMfaForm').addEventListener('submit',event=>{event.preventDefault();run(async()=>{
   const password=$('mfaChangePassword').value;$('mfaChangePassword').value='';showEnrollment(await api('/mfa/enroll',{method:'POST',body:{password}}),true);
 });});
