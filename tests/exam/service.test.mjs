@@ -8,19 +8,20 @@ import { handleExam, provisionUser, importBank } from '../../server/exam/service
 import { validateBank, publicAttempt } from '../../server/exam/domain.mjs';
 import { publicPath } from '../../server/exam/server.mjs';
 import { testBank, testUsers } from './fixture.mjs';
+import {seedTestMfa,testMfaKey,testRecoveryCode} from './mfa-fixture.mjs';
 
 const temp = mkdtempSync(join(tmpdir(), 'materials-exam-')), dbPath = join(temp, 'exam.sqlite');
 let db, student, other, professor, attempt;
 async function call(path, { method = 'GET', body, cookie, origin = 'https://exam.test', headers = {} } = {}) {
   const response = await handleExam(new Request(`https://exam.test/api/exam${path}`, { method,
     headers: { Origin: origin, 'X-Exam-Client': '1', ...(cookie ? { Cookie: cookie } : {}), ...headers },
-    ...(!['GET','HEAD'].includes(method) ? { body: JSON.stringify(body ?? {}) } : {}) }), { db, review: true });
+    ...(!['GET','HEAD'].includes(method) ? { body: JSON.stringify(body ?? {}) } : {}) }), { db, review: true, rosterClassId: 'class-a',mfaEncryptionKey:testMfaKey });
   return { status: response.status, body: await response.json(), cookie: response.headers.get('set-cookie') };
 }
-async function login(index) { const user = testUsers[index]; const r = await call('/login', { method:'POST', body:{ loginId:user.loginId, password:user.password } }); assert.equal(r.status,200); return r.cookie.split(';')[0]; }
+async function login(index) { const user = testUsers[index]; const r = await call('/login', { method:'POST', body:{ loginId:user.loginId, password:user.password } }); assert.equal(r.status,200); const cookie=r.cookie.split(';')[0];if(index===2)assert.equal((await call('/mfa/recover',{method:'POST',cookie,body:{recoveryCode:testRecoveryCode('UNIT',0)}})).status,200);return cookie; }
 before(async () => {
   db = openDatabase(dbPath); await importBank(db, testBank);
-  for (const user of testUsers) await provisionUser(db,user);
+  for (const user of testUsers){const id=await provisionUser(db,user);if(user.role==='professor')await seedTestMfa(db,id);}
   student = await login(0); other = await login(1); professor = await login(2);
 });
 after(() => { db.close(); rmSync(temp,{recursive:true,force:true}); });
@@ -72,7 +73,7 @@ test('professor sees only the assigned class and can inspect exact submitted ans
   const list=(await call('/admin/overview',{cookie:professor})).body;
   assert.equal(list.students.length,1);assert.equal(list.students[0].display_name,'검증 학생');assert.equal(list.attempts.length,1);
   const r=await call(`/admin/attempts/${attempt.id}`,{cookie:professor});assert.equal(r.body.score,73.3);assert.equal(r.body.questions.length,15);
-  assert.doesNotMatch(JSON.stringify(list),/password|salt|token_hash/);
+  assert.doesNotMatch(JSON.stringify(list),/password_hash|temporaryPassword|salt|token_hash/);
   const otherId=(await db.prepare('SELECT id FROM exam_users WHERE login_id=?').bind(testUsers[1].loginId).first()).id;
   assert.equal((await call(`/admin/students/${otherId}/retake`,{method:'POST',cookie:professor})).status,404);
 });

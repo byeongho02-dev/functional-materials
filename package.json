@@ -17,6 +17,8 @@
     "test:exam:browser": "playwright test --config playwright.exam.config.cjs"
   },
   "dependencies": {
+    "otpauth": "9.6.0",
+    "qrcode-generator": "2.0.4",
     "three": "0.182.0"
   },
   "devDependencies": {

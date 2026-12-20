@@ -1,28 +1,16 @@
-import { THEMES, validateBank, snapshotBank, publicAttempt, grade, randomToken, digest, passwordHash, equalHash } from './domain.mjs';
+import { THEMES, validateBank, snapshotBank, publicAttempt, grade, digest, equalHash } from './domain.mjs';
+import {fail,json} from './http.mjs';
+import {prepareUser,authenticate,authenticationRoute,administratorAccountRoute,isAdmin,cleanId} from './accounts.mjs';
 
 const API = '/api/exam';
 const SESSION_MS = 8 * 60 * 60 * 1000;
-const fail = (status, code, message) => { throw Object.assign(new Error(message), { status, code }); };
-const json = (value, status = 200, headers = {}) => new Response(JSON.stringify(value), { status, headers: {
-  'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers,
-} });
-const safeUser = u => u && ({ id: u.id, loginId: u.login_id, name: u.display_name, studentCode: u.student_code, classId: u.class_id, role: u.role, entryMethod: u.auth_method ?? 'password', mustChangePassword: u.auth_method === 'roster' ? false : Boolean(u.must_change) });
-const cleanId = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(value);
-const cookieToken = request => request.headers.get('cookie')?.match(/(?:^|;\s*)exam_session=([a-f0-9]{64})(?:;|$)/)?.[1];
-
-async function prepareUser(db, values) {
-  const { loginId, name, studentCode = '', classId, role = 'student', password, mustChangePassword = true } = values;
-  if (!cleanId(loginId) || !cleanId(classId) || !['student', 'professor'].includes(role) || typeof name !== 'string' || !name.trim() || name.length > 80 || typeof studentCode !== 'string' || studentCode.length > 80 || typeof password !== 'string' || password.length < 12 || password.length > 128) throw new Error('계정 정보와 12~128자 비밀번호를 확인하세요.');
-  const salt = randomToken(), iterations = 600000, hash = await passwordHash(password, salt, iterations), id = crypto.randomUUID();
-  const statement = db.prepare('INSERT INTO exam_users(id,login_id,display_name,student_code,class_id,role,salt,password_hash,password_iterations,must_change) VALUES(?,?,?,?,?,?,?,?,?,?)')
-    .bind(id, loginId, name.trim(), studentCode, classId, role, salt, hash, iterations, Number(mustChangePassword));
-  return { id, statement };
+export async function provisionUser(db,values){
+  const prepared=await prepareUser(db,values);await prepared.statement.run();return prepared.id;
 }
-export async function provisionUser(db, values) {
-  const prepared = await prepareUser(db, values);
-  await prepared.statement.run();
-  return prepared.id;
-}
+const identity=row=>{
+  try{const value=JSON.parse(row.participant_json);if(value?.name&&value?.studentCode!==undefined)return value;}catch{}
+  return {name:row.display_name??'',studentCode:row.student_code??''};
+};
 
 export async function importBank(db, bank) {
   validateBank(bank);
@@ -35,13 +23,13 @@ export async function importBank(db, bank) {
 }
 
 export async function handleExam(request, env) {
-  const db = env.db, url = new URL(request.url), path = url.pathname.slice(API.length), now = Date.now();
+  const db = env.db, url = new URL(request.url), path = url.pathname.slice(API.length), now = env.clock?.() ?? Date.now();
   const secure = env.secureCookies ?? url.protocol === 'https:';
   const cookie = (token, age) => `exam_session=${token}; Path=${API}; HttpOnly; SameSite=Strict; Max-Age=${age}${secure ? '; Secure' : ''}`;
   let user = null, tokenHash = null;
   const rowFor = async (id, professor = false) => {
     const row = await db.prepare('SELECT a.*,u.class_id,u.display_name,u.student_code FROM exam_attempts a JOIN exam_users u ON a.user_id=u.id WHERE a.id=?').bind(id).first();
-    if (!row || (professor ? row.class_id !== user.class_id : row.user_id !== user.id || (user.auth_method === 'roster' && row.access_session_hash !== tokenHash))) fail(404, 'NOT_FOUND', '응시 기록을 찾을 수 없습니다.');
+    if (!row || (professor ? row.class_id !== user.class_id : row.user_id !== user.id)) fail(404, 'NOT_FOUND', '응시 기록을 찾을 수 없습니다.');
     return row;
   };
   try {
@@ -68,7 +56,7 @@ export async function handleExam(request, env) {
       if (exists.n) fail(409, 'INITIALIZED', '이미 초기화된 시험 서버입니다.');
       const input = await body();
       try { validateBank(input.bank); } catch (err) { fail(400, 'SETUP', err.message); }
-      if (!Array.isArray(input.users) || input.users.length < 1 || input.users.length > 10 || !input.users.some(u => u.role === 'professor')) fail(400, 'SETUP', '초기 계정 구성을 확인하세요.');
+      if (!Array.isArray(input.users) || input.users.length < 1 || input.users.length > 10 || !input.users.some(u => isAdmin(u))) fail(400, 'SETUP', '초기 계정 구성을 확인하세요.');
       const prepared = [];
       try { for (const values of input.users) prepared.push(await prepareUser(db, values)); }
       catch (err) { fail(400, 'SETUP', err.message); }
@@ -80,92 +68,17 @@ export async function handleExam(request, env) {
       return json({ ready: true }, 201);
     }
 
-    if (path === '/enter' && request.method === 'POST') {
-      if (!env.rosterClassId) fail(503, 'ROSTER_UNAVAILABLE', '응시자 확인을 준비 중입니다.');
-      const input = await body();
-      const studentCode = typeof input.studentCode === 'string' ? input.studentCode.trim() : '';
-      const name = typeof input.name === 'string' ? input.name.normalize('NFC').trim() : '';
-      if (!/^[a-zA-Z0-9_-]{1,80}$/.test(studentCode) || !name || name.length > 80) fail(401, 'ROSTER', '학번 또는 이름을 확인해 주세요.');
-      const limitKey = await digest('roster:' + env.rosterClassId + ':' + studentCode);
-      const limit = await db.prepare('SELECT * FROM exam_login_limits WHERE key_hash=?').bind(limitKey).first();
-      if (limit && limit.reset_at > now && limit.failures >= 6) fail(429, 'RATE_LIMIT', '확인 시도가 많습니다. 잠시 후 다시 시도해 주세요.');
-      let { results: matches } = await db.prepare("SELECT * FROM exam_users WHERE class_id=? AND student_code=? AND display_name=? AND role='student' AND student_code<>'' LIMIT 2").bind(env.rosterClassId, studentCode, name).all();
-      if (matches.length === 0 && env.review && env.reviewOpenEntry) {
-        // Owner-private review only. No password credential is created or exposed.
-        const loginId = 'review_' + await digest(env.rosterClassId + ':' + studentCode);
-        await db.prepare("INSERT OR IGNORE INTO exam_users(id,login_id,display_name,student_code,class_id,role,salt,password_hash,password_iterations,must_change) SELECT ?,?,?,?,?,'student',?,'!password-disabled',?,0 WHERE NOT EXISTS(SELECT 1 FROM exam_users WHERE (class_id=? AND student_code=?) OR login_id=? COLLATE NOCASE)")
-          .bind(crypto.randomUUID(), loginId, name, studentCode, env.rosterClassId, randomToken(), env.passwordIterations ?? 600000, env.rosterClassId, studentCode, studentCode).run();
-        ({ results: matches } = await db.prepare("SELECT * FROM exam_users WHERE class_id=? AND student_code=? AND display_name=? AND role='student' LIMIT 2").bind(env.rosterClassId, studentCode, name).all());
-      }
-      if (matches.length !== 1) {
-        await db.prepare('INSERT INTO exam_login_limits(key_hash,failures,reset_at) VALUES(?,1,?) ON CONFLICT(key_hash) DO UPDATE SET failures=CASE WHEN reset_at<=? THEN 1 ELSE failures+1 END,reset_at=CASE WHEN reset_at<=? THEN ? ELSE reset_at END').bind(limitKey, now + 600000, now, now, now + 600000).run();
-        fail(401, 'ROSTER', '학번 또는 이름을 확인해 주세요.');
-      }
-      const found = matches[0], priorToken = cookieToken(request);
-      if (priorToken) {
-        const prior = await db.prepare('SELECT * FROM exam_sessions WHERE token_hash=? AND user_id=? AND expires_at>?').bind(await digest(priorToken), found.id, now).first();
-        if (prior) return json({ user: safeUser({ ...found, auth_method: prior.auth_method }) });
-      }
-      const token = randomToken();
-      await db.batch([
-        db.prepare('DELETE FROM exam_login_limits WHERE key_hash=? OR reset_at<?').bind(limitKey, now),
-        db.prepare('DELETE FROM exam_sessions WHERE expires_at<?').bind(now),
-        db.prepare("INSERT INTO exam_sessions(token_hash,user_id,expires_at,auth_method) VALUES(?,?,?,'roster')").bind(await digest(token), found.id, now + SESSION_MS),
-      ]);
-      return json({ user: safeUser({ ...found, auth_method: 'roster' }) }, 200, { 'Set-Cookie': cookie(token, SESSION_MS / 1000) });
-    }
-    if (path === '/login' && request.method === 'POST') {
-      const { loginId, password } = await body();
-      if (!cleanId(loginId) || typeof password !== 'string' || password.length > 128) fail(401, 'LOGIN', '아이디 또는 비밀번호를 확인하세요.');
-      const limitKey = await digest(loginId.toLowerCase());
-      const limit = await db.prepare('SELECT * FROM exam_login_limits WHERE key_hash=?').bind(limitKey).first();
-      if (limit && limit.reset_at > now && limit.failures >= 6) fail(429, 'RATE_LIMIT', '로그인 시도가 많습니다. 잠시 후 다시 시도하세요.');
-      const found = await db.prepare('SELECT * FROM exam_users WHERE login_id=?').bind(loginId).first();
-      const hash = await passwordHash(password, found?.salt ?? '0'.repeat(64), found?.password_iterations ?? env.passwordIterations ?? 600000);
-      if (!found || !equalHash(hash, found.password_hash)) {
-        await db.prepare('INSERT INTO exam_login_limits(key_hash,failures,reset_at) VALUES(?,1,?) ON CONFLICT(key_hash) DO UPDATE SET failures=CASE WHEN reset_at<=? THEN 1 ELSE failures+1 END,reset_at=CASE WHEN reset_at<=? THEN ? ELSE reset_at END')
-          .bind(limitKey, now + 600000, now, now, now + 600000).run();
-        fail(401, 'LOGIN', '아이디 또는 비밀번호를 확인하세요.');
-      }
-      const token = randomToken();
-      await db.batch([
-        db.prepare('DELETE FROM exam_login_limits WHERE key_hash=? OR reset_at<?').bind(limitKey, now),
-        db.prepare('DELETE FROM exam_sessions WHERE expires_at<?').bind(now),
-        db.prepare('INSERT INTO exam_sessions(token_hash,user_id,expires_at) VALUES(?,?,?)').bind(await digest(token), found.id, now + SESSION_MS),
-      ]);
-      return json({ user: safeUser(found) }, 200, { 'Set-Cookie': cookie(token, SESSION_MS / 1000) });
-    }
-    const token = cookieToken(request);
-    if (token) {
-      tokenHash = await digest(token);
-      user = await db.prepare('SELECT u.*,s.auth_method FROM exam_sessions s JOIN exam_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').bind(tokenHash, now).first();
-    }
-    if (path === '/session' && request.method === 'GET') {
-      return json({ user: safeUser(user), review: Boolean(env.review), themes: THEMES, rosterEnabled: Boolean(env.rosterClassId),
-        reviewAccess: { openEntry: Boolean(env.review && env.reviewOpenEntry), restart: Boolean(env.review && env.allowReviewRestart) },
-        policy: { departureLimit: env.departureLimit ?? 3, timeLimit: null } });
-    }
-    if (!user) fail(401, 'AUTH_REQUIRED', '로그인이 필요합니다.');
-    if (path === '/logout' && request.method === 'POST') {
-      await db.prepare('DELETE FROM exam_sessions WHERE token_hash=?').bind(tokenHash).run();
-      return json({ loggedOut: true }, 200, { 'Set-Cookie': cookie('', 0) });
-    }
-    if (path === '/password' && request.method === 'POST') {
-      if (user.auth_method === 'roster') fail(403, 'PASSWORD_AUTH_REQUIRED', '비밀번호 인증 계정에서만 변경할 수 있습니다.');
-      const { currentPassword, newPassword } = await body();
-      if (typeof currentPassword !== 'string' || currentPassword.length > 128 || typeof newPassword !== 'string' || newPassword.length < 12 || newPassword.length > 128 || currentPassword === newPassword) fail(400, 'PASSWORD', '서로 다른 새 비밀번호를 12~128자로 입력하세요.');
-      if (!equalHash(await passwordHash(currentPassword, user.salt, user.password_iterations), user.password_hash)) fail(400, 'PASSWORD', '현재 비밀번호를 확인하세요.');
-      const salt = randomToken(), iterations = env.passwordIterations ?? 600000;
-      await db.batch([
-        db.prepare('UPDATE exam_users SET salt=?,password_hash=?,password_iterations=?,must_change=0 WHERE id=?').bind(salt, await passwordHash(newPassword, salt, iterations), iterations, user.id),
-        db.prepare('DELETE FROM exam_sessions WHERE user_id=? AND token_hash<>?').bind(user.id, tokenHash),
-      ]);
-      return json({ changed: true });
-    }
-    if (user.must_change && user.auth_method !== 'roster') fail(403, 'PASSWORD_CHANGE', '초기 비밀번호를 변경해 주세요.');
+    ({user,tokenHash}=await authenticate(request,env,now));
+    const accountResponse=await authenticationRoute({request,path,env,db,now,body,user,tokenHash,cookie});
+    if(accountResponse)return accountResponse;
+    if(!user)fail(401,'AUTH_REQUIRED','로그인이 필요합니다.');
+    if(user.must_change)fail(403,'PASSWORD_CHANGE','초기 비밀번호를 먼저 변경해 주세요.');
 
     if (path.startsWith('/admin')) {
-      if (user.role !== 'professor' || user.auth_method === 'roster') fail(403, 'FORBIDDEN', '비밀번호로 인증한 교수님 계정에서만 볼 수 있습니다.');
+      if(!isAdmin(user))fail(403,'FORBIDDEN','관리자 계정에서만 볼 수 있습니다.');
+      if(!user.mfa_verified)fail(403,'MFA_REQUIRED','관리자 2단계 인증을 완료해 주세요.');
+      const accountResponse=await administratorAccountRoute({request,path,user,db,env,now,body});
+      if(accountResponse)return accountResponse;
       if (path === '/admin/questions' && request.method === 'GET') {
         const row = await db.prepare('SELECT bank_json FROM exam_banks WHERE active=1').first();
         if (!row) fail(503, 'NO_EXAM', '시험 문제를 준비 중입니다.');
@@ -173,9 +86,9 @@ export async function handleExam(request, env) {
         return json({ version: bank.version, questions: bank.questions.map(({id,theme,level,concept,prompt,options,correctId,explanation,feedback}) => ({id,theme,level,concept,prompt,options,correctId,explanation,feedback})) });
       }
       if (path === '/admin/overview' && request.method === 'GET') {
-        const { results: students } = await db.prepare("SELECT id,login_id,display_name,student_code,allowance FROM exam_users WHERE class_id=? AND role='student' ORDER BY display_name").bind(user.class_id).all();
+        const { results: students } = await db.prepare("SELECT id,login_id,display_name,student_code,allowance,must_change,password_expires_at,is_active FROM exam_users WHERE class_id=? AND role='student' ORDER BY display_name").bind(user.class_id).all();
         const { results: rows } = await db.prepare('SELECT a.*,u.display_name,u.student_code FROM exam_attempts a JOIN exam_users u ON u.id=a.user_id WHERE u.class_id=? ORDER BY a.started_at DESC').bind(user.class_id).all();
-        return json({ students, attempts: rows.map(row => ({ id: row.id, userId: row.user_id, name: row.display_name, studentCode: row.student_code, startedAt: row.started_at, closedAt: row.closed_at, status: row.status, reason: row.reason, departureCount: row.departure_count,
+        return json({ students, attempts: rows.map(row => ({ id: row.id, userId: row.user_id, name: identity(row).name, studentCode: identity(row).studentCode, startedAt: row.started_at, closedAt: row.closed_at, status: row.status, reason: row.reason, departureCount: row.departure_count,
           ...(row.status === 'active' ? {} : { score: grade(row).score, correct: grade(row).correct }) })) });
       }
       const resultMatch = path.match(/^\/admin\/attempts\/([a-f0-9-]+)$/);
@@ -183,7 +96,7 @@ export async function handleExam(request, env) {
         const row = await rowFor(resultMatch[1], true);
         if (row.status === 'active') fail(409, 'IN_PROGRESS', '진행 중인 시험입니다.');
         const { results: departures } = await db.prepare('SELECT kind,started_at,returned_at FROM exam_departures WHERE attempt_id=? ORDER BY started_at').bind(row.id).all();
-        return json({ ...grade(row), student: { name: row.display_name, studentCode: row.student_code }, departures });
+        return json({ ...grade(row), student: { name: identity(row).name, studentCode: identity(row).studentCode }, departures });
       }
       const retakeMatch = path.match(/^\/admin\/students\/([a-f0-9-]+)\/retake$/);
       if (retakeMatch && request.method === 'POST') {
@@ -198,7 +111,7 @@ export async function handleExam(request, env) {
       }
       fail(404, 'NOT_FOUND', '요청을 찾을 수 없습니다.');
     }
-    if (user.role !== 'student') fail(403, 'STUDENT_ONLY', '학생 계정에서 응시할 수 있습니다.');
+    if (user.role !== 'student') fail(403, 'STUDENT_ONLY', '응시자 계정에서 시험을 볼 수 있습니다.');
     if (path === '/review/restart' && request.method === 'POST') {
       if (!env.review || !env.allowReviewRestart || user.class_id !== env.rosterClassId) fail(403, 'REVIEW_ONLY', '검토 모드에서만 새 검토 시험을 시작할 수 있습니다.');
       await db.batch([
@@ -216,27 +129,25 @@ export async function handleExam(request, env) {
         beginner: bank.questions.filter(q => q.level === 'beginner').length,
         intermediate: bank.questions.filter(q => q.level === 'intermediate').length,
         themes: THEMES.map(([id,name]) => ({ id,name,count:bank.questions.filter(q => q.theme === id).length })) } : null;
-      const visible = user.auth_method === 'roster' ? rows.filter(r => r.access_session_hash === tokenHash) : rows;
+      const visible = rows;
       return json({ ready: Boolean(bank), exam, remaining: Math.max(0, user.allowance - rows.length), reviewRestartAvailable: Boolean(env.review && env.allowReviewRestart && user.class_id === env.rosterClassId),
         current: visible.find(r => r.status === 'active')?.id ?? null,
-        blocked: user.auth_method === 'roster' && rows.some(r => r.status === 'active' && r.access_session_hash !== tokenHash),
+        blocked: false,
         results: visible.filter(r => r.status !== 'active').map(r => ({ id: r.id, closedAt: r.closed_at, score: grade(r).score, status: r.status, reason: r.reason })) });
     }
     if (path === '/attempts' && request.method === 'POST') {
       const current = await db.prepare("SELECT * FROM exam_attempts WHERE user_id=? AND status='active'").bind(user.id).first();
       if (current) {
-        if (user.auth_method === 'roster' && current.access_session_hash !== tokenHash) fail(409, 'SESSION_BOUND', '다른 브라우저의 응시 기록입니다. 처음 응시한 브라우저를 사용하거나 교수님께 문의해 주세요.');
         return json(publicAttempt(current));
       }
       const bankRow = await db.prepare('SELECT * FROM exam_banks WHERE active=1').first();
       if (!bankRow) fail(503, 'NO_EXAM', '시험 문제를 준비 중입니다.');
       const bank = snapshotBank(validateBank(JSON.parse(bankRow.bank_json))), id = crypto.randomUUID();
       // Conditional INSERT is atomic, including when two windows start at the same time.
-      const inserted = await db.prepare("INSERT OR IGNORE INTO exam_attempts(id,user_id,version,bank_json,started_at,departure_limit,access_session_hash) SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM exam_attempts WHERE user_id=?) < (SELECT allowance FROM exam_users WHERE id=?)")
-        .bind(id, user.id, bank.version, JSON.stringify(bank), now, env.departureLimit ?? 3, user.auth_method === 'roster' ? tokenHash : null, user.id, user.id).run();
+      const inserted = await db.prepare("INSERT OR IGNORE INTO exam_attempts(id,user_id,version,bank_json,started_at,departure_limit,access_session_hash,participant_json,identity_confirmed_at) SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM exam_attempts WHERE user_id=?) < (SELECT allowance FROM exam_users WHERE id=?)")
+        .bind(id, user.id, bank.version, JSON.stringify(bank), now, env.departureLimit ?? 3, null, JSON.stringify({name:user.display_name,studentCode:user.student_code,loginId:user.login_id,classId:user.class_id}), now, user.id, user.id).run();
       const row = await db.prepare("SELECT * FROM exam_attempts WHERE user_id=? AND status='active'").bind(user.id).first();
-      if (!inserted.meta.changes && !row) fail(409, 'ATTEMPT_LIMIT', '응시 가능 횟수를 사용했습니다. 교수님께 재응시를 요청하세요.');
-      if (user.auth_method === 'roster' && row.access_session_hash !== tokenHash) fail(409, 'SESSION_BOUND', '다른 브라우저의 응시 기록입니다. 처음 응시한 브라우저를 사용하거나 교수님께 문의해 주세요.');
+      if (!inserted.meta.changes && !row) fail(409, 'ATTEMPT_LIMIT', '응시 가능 횟수를 사용했습니다. 관리자에게 재응시를 요청하세요.');
       return json(publicAttempt(row), 201);
     }
     const match = path.match(/^\/attempts\/([a-f0-9-]+)(?:\/(answers|submit|departures|return|result))?$/);

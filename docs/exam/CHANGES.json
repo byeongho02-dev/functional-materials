@@ -13,8 +13,8 @@
     },
     "package.json": {
       "before": "21f9f5b58675ad31ce79ebedf84ea063748d8b0008f257b88b061cc5d5dc99f6",
-      "after": "c26882a85930e70a7b57d4750227ce45a8b7bb6cb8d091e12d12e693afe3735d",
-      "reason": "시험 서버·검사 명령만 추가"
+      "after": "ff16303814ed2a436f9bc8cbef3fe7335c53872ca3d67841247e258b37166942",
+      "reason": "기존 시험 명령을 유지하고 MIT OTPAuth·QR 생성 의존성을 추가"
     },
     "tests/approved-research-foundation.cjs": {
       "before": "a8172aa0d8ec3f35985afdcaf9794b70441cea51730267e4485ae4f79e15d7a1",
@@ -25,6 +25,15 @@
       "before": "4bc1757d46b35c118763c60b9b10ecbbfd8bea5ea67b18fa8c1461630cb4ef3b",
       "after": "01036bc4d4394bbea2e32b1ea07e50ecd603281548ea940bcb75a777d44973b3",
       "reason": "학습 원문·모델 검사를 유지하며 홈페이지 시험 입구 해시만 명시적으로 허용"
+    },
+    "package-lock.json": {
+      "before": "27cab07cc9fc2a17b9343c0fd1ab54f4bcc01f8bede8de356322f8875d9bc5e9",
+      "after": "8ed93d69dd8b850a50dd2a2e0afe5ec0730c7598e3af46c0728eeb6d78960441",
+      "reason": "기존 three/Vite/Playwright 버전을 유지하고 관리자 OTP·로컬 QR 라이브러리를 고정"
     }
+  },
+  "previousIdentityIntegration": {
+    "package": "c26882a85930e70a7b57d4750227ce45a8b7bb6cb8d091e12d12e693afe3735d",
+    "approvedFiles": 5
   }
 }

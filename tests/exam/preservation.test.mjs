@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import exam from '../approved-exam.cjs';
 const read=file=>readFileSync(new URL('../../'+file,import.meta.url));
-test('exam changes retain every main learning, ALE, model, asset and historical file except five exact integration revisions',()=>{
+test('exam changes retain every main learning, ALE, model, asset and historical file except the exact reviewed integration and authentication dependency revisions',()=>{
   const baseline=JSON.parse(read('docs/exam/BASELINE.json'));
   assert.equal(baseline.base,'93b8bbf3993cbaf2321ebd8ef7cc2466370fa6d1');
   assert.ok(Object.keys(baseline.sha256).length>200);

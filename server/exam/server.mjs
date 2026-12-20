@@ -1,9 +1,10 @@
 import { createServer } from 'node:http';
-import { readFile, realpath } from 'node:fs/promises';
+import { readFile, realpath, writeFile } from 'node:fs/promises';
 import { resolve, dirname, extname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDatabase } from './sqlite.mjs';
 import { handleExam } from './service.mjs';
+import {randomToken} from './domain.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export function privateDatabasePath() {
@@ -16,7 +17,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 export function publicPath(path) {
   if (path.split('/').some(part => part.startsWith('.')) || path.includes('\\')) return false;
   if (/^\/(?:assets|vendor|learning-shared|learning-scenes|learning-electromagnetic|learning-hydrogen|learning-mof|data)\//.test(path)) return Boolean(types[extname(path)]);
-  if (/^\/exam\/(?:index\.html|app\.js|guard\.js|styles\.css|entry\.css)$/.test(path)) return true;
+  if (/^\/exam\/(?:index\.html|app\.js|guard\.js|roster\.js|styles\.css|entry\.css)$/.test(path)) return true;
   return /^\/(?:index|ale(?:-v092-fab|-v092-fab-preview)?|learning-(?:lecture[123]|hcp))\.html$/.test(path) || /^\/(?:app|sim-model|chamber-view|surface-v041)\.js$/.test(path) || path === '/styles.css';
 }
 export function createExamServer(db, options = {}) {
@@ -28,7 +29,7 @@ export function createExamServer(db, options = {}) {
         for await (const chunk of req) { length += chunk.length; if (length > 150000) { res.writeHead(413); res.end(); return; } chunks.push(chunk); }
         const method = req.method || 'GET';
         const request = new Request(url, { method, headers: req.headers, ...(!['GET','HEAD'].includes(method) ? { body: Buffer.concat(chunks) } : {}) });
-        const response = await handleExam(request, { db, review: options.review ?? true, secureCookies: options.secureCookies ?? false, departureLimit: options.departureLimit ?? 3, setupToken: options.setupToken, rosterClassId: options.rosterClassId ?? 'review', reviewOpenEntry: Boolean(options.reviewOpenEntry), allowReviewRestart: Boolean(options.allowReviewRestart) });
+        const response = await handleExam(request, { db, review: options.review ?? true, secureCookies: options.secureCookies ?? false, departureLimit: options.departureLimit ?? 3, setupToken: options.setupToken, rosterClassId: options.rosterClassId ?? 'review', allowReviewRestart: Boolean(options.allowReviewRestart), mfaEncryptionKey:options.mfaEncryptionKey, passwordIterations:options.passwordIterations });
         res.writeHead(response.status, Object.fromEntries(response.headers)); res.end(Buffer.from(await response.arrayBuffer())); return;
       }
       if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }
@@ -47,7 +48,13 @@ export function createExamServer(db, options = {}) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const db = openDatabase(privateDatabasePath());
   const port = Number(process.env.PORT || 3000), host = process.env.HOST || '0.0.0.0';
-  const server = createExamServer(db, { review: process.env.EXAM_MODE !== 'production', secureCookies: process.env.EXAM_SECURE_COOKIES === '1', setupToken: process.env.EXAM_SETUP_TOKEN, rosterClassId: process.env.EXAM_ROSTER_CLASS_ID || 'review', reviewOpenEntry: process.env.EXAM_REVIEW_OPEN_ENTRY === '1', allowReviewRestart: process.env.EXAM_ALLOW_REVIEW_RESTART === '1' });
+  let mfaEncryptionKey=process.env.EXAM_MFA_ENCRYPTION_KEY;
+  if(!mfaEncryptionKey){
+    const keyPath=resolve(dirname(privateDatabasePath()),'mfa.key');
+    try{mfaEncryptionKey=(await readFile(keyPath,'utf8')).trim();}
+    catch(error){if(error.code!=='ENOENT'||process.env.EXAM_MODE==='production')throw new Error('EXAM_MFA_ENCRYPTION_KEY 또는 비공개 mfa.key를 준비해 주세요.');mfaEncryptionKey=randomToken();await writeFile(keyPath,mfaEncryptionKey+'\n',{mode:0o600,flag:'wx'});}
+  }
+  const server = createExamServer(db, { review: process.env.EXAM_MODE !== 'production', secureCookies: process.env.EXAM_SECURE_COOKIES === '1', setupToken: process.env.EXAM_SETUP_TOKEN, rosterClassId: process.env.EXAM_CLASS_ID || process.env.EXAM_ROSTER_CLASS_ID || 'review', allowReviewRestart: process.env.EXAM_ALLOW_REVIEW_RESTART === '1', mfaEncryptionKey });
   server.listen(port, host, () => console.log(`Materials Learning exam server ready on ${host}:${port}`));
   const shutdown = () => server.close(() => { db.close(); process.exit(0); });
   process.on('SIGTERM', shutdown); process.on('SIGINT', shutdown);

@@ -21,7 +21,7 @@ try {
     if (!user) throw new Error('계정을 찾을 수 없습니다.');
     const salt = randomToken();
     await db.batch([
-      db.prepare('UPDATE exam_users SET salt=?,password_hash=?,password_iterations=600000,must_change=1 WHERE id=?').bind(salt, await passwordHash(newPassword, salt), user.id),
+      db.prepare('UPDATE exam_users SET salt=?,password_hash=?,password_iterations=600000,must_change=1,password_expires_at=? WHERE id=?').bind(salt, await passwordHash(newPassword, salt), Date.now()+7*24*60*60*1000, user.id),
       db.prepare('DELETE FROM exam_sessions WHERE user_id=?').bind(user.id),
     ]); console.log('비밀번호를 재설정하고 기존 로그인을 종료했습니다.');
   } else throw new Error('사용법: admin.mjs import-bank <비공개 JSON 경로> | add-user < 계정정보.json | reset-password < 재설정정보.json');

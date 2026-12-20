@@ -41,6 +41,7 @@ export function publicAttempt(row) {
   const bank = JSON.parse(row.bank_json);
   return {
     id: row.id, version: row.version, status: row.status, reason: row.reason,
+    participant: row.participant_json ? JSON.parse(row.participant_json) : null, identityConfirmedAt: row.identity_confirmed_at ?? null,
     revision: row.revision, startedAt: row.started_at, closedAt: row.closed_at,
     departureCount: row.departure_count, departureLimit: row.departure_limit,
     answers: JSON.parse(row.answers_json),
@@ -60,6 +61,7 @@ export function grade(row) {
   const correct = questions.filter(q => q.correct).length;
   const unanswered = questions.filter(q => q.selectedId === null).length;
   return { id: row.id, version: row.version, status: row.status, reason: row.reason,
+    participant: row.participant_json ? JSON.parse(row.participant_json) : null, identityConfirmedAt: row.identity_confirmed_at ?? null,
     startedAt: row.started_at, closedAt: row.closed_at, departureCount: row.departure_count,
     total: questions.length, correct, incorrect: questions.length - correct - unanswered, unanswered,
     score: Math.round(correct * 1000 / questions.length) / 10,
