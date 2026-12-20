@@ -1,13 +1,13 @@
 {
-  "runtime_commit": "b8ec957abf73e21610e42f4e29218138b6317fb9",
-  "site_source_commit": "2f6930c899f57b81afb1b9aaa012c995ba1d6260",
-  "entry_mode": "owner-private-google-setup-pending",
+  "runtime_commit": "9072a4b5576ac0fdc8b5b81b4d595f6099856018",
+  "site_source_commit": "c841d7ae9563d5d1fe63aba9b62d00895899492f",
+  "entry_mode": "owner-private-google-setup-with-owner-only-administration",
   "audience": "owner-only",
   "url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/index.html#learning",
   "sha256": {
     "index.html": "a7d869f06ea2570263087e14d724ba7b138442636c8b362a7683044eb4514c66",
     "exam/index.html": "52d480387532165cd63d098b094af374ae641521f4b3d060d8de982959c34d31",
-    "exam/app.js": "86e4d8fc1be8a67b5143c37ea1428f36a30c1a22c5059a93e4c5b820fbd9f44a",
+    "exam/app.js": "286fd4ac784b7f253f971cb0cc1e48192038ecd9d4ca0f731614be9867ddb86b",
     "exam/guard.js": "ca5b12bfff402a02c51b3c9c08485d4117d2016a5c5c51f2d261135c998b566f",
     "exam/styles.css": "99dd2532712732f3dc627f82591fc098ca6a08659992c60b41511b6ccd6066f6",
     "exam/entry.css": "7ec846d3b032cb3b994f50fe160abf33354a136704b3538fe3f0c7b2f961a413",
@@ -17,10 +17,10 @@
     "assets/ale-v092-chamber.png": "e6ecf617f796218a81e3bbfa8f4d0c74029df1d9192aee2e3ccea3831db373e3",
     "assets/materials-learning.svg": "f3bd930421a322ed648c4742357cd4672d87369b19549dbbc9b8ea791954d3bf",
     "server/exam/domain.mjs": "dacef04a3430f282441fc869895a4c26e2882fc92a6d3cff882c82fd25a1763e",
-    "server/exam/service.mjs": "4657516bdacaa95a2faf6145a0b074c62893bd08ec8edd33069c3600bd99a5ff",
+    "server/exam/service.mjs": "94c20c0ada97d819d08c44398a6209e1e80d797ccfdf0c11bca10167a8593563",
     "server/exam/migrations/0001_roster_entry.sql": "20ea60f397a0b398747d1c730aa40b9d3d7b0bd48306630c45d30636b03ae2f9",
     "exam/roster.js": "0c1c7cdf2060a45b8b3165c912e6f5448dedbed8b48267e411ecea4974e27a9c",
-    "server/exam/accounts.mjs": "b96c423a6173ba578dcf95618214afbc47c0d9a28316db61ab44d2985005ff3e",
+    "server/exam/accounts.mjs": "f5a6bc42d8ad735acd19b93b7f0ca67436a6af8c0b9ddb7dd04b0cdff525d42f",
     "server/exam/http.mjs": "099afee9a3ce0f7e36b064a977754b5842a76a335817901b17a129b5f58d7805",
     "server/exam/mfa.mjs": "e01030078c6f07856f36baa79006e7a56b1a05c5e6955fecff6a9851f339995c",
     "server/exam/migrations/0002_account_identity.sql": "ce480cf040ee51eb7bbe1877e374a1041d37752daccd9237caf3611d6e0493ff",
@@ -30,15 +30,16 @@
     "server/exam/google-admin.mjs": "9a843620ee193a070633322b38d4d9e7a8aa6cb2a025bee97205b4274ab7a1f8",
     "server/exam/security-headers.mjs": "d71fb9d567e0b84ccee9fb9b4187c255dad4c4f26fb16ddcc9aa3b6dd2172447",
     "server/exam/migrations/0003_google_identity.sql": "125f92ca8616b6828d64524eb7b28275f6aec1773ea21ed29ae464da76f3465c",
-    "server/exam/THIRD-PARTY-LICENSES.txt": "6ed4aabd4cebde8d2692ee22abf40de8bb5b724d9c22aa2f300fa991fe477b8b"
+    "server/exam/THIRD-PARTY-LICENSES.txt": "6ed4aabd4cebde8d2692ee22abf40de8bb5b724d9c22aa2f300fa991fe477b8b",
+    "server/exam/owner-access.mjs": "b94d73ffa24725d83b31652d626872a49f0d3d43b438ea16f548bbee62f46ac8"
   },
-  "deployment_id": "appgdep_6b27cb1831848191a727357c4b2d9c8a",
-  "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_34e64e616684819191bb8163999c89df",
+  "deployment_id": "appgdep_6b27eae286ac81919772f0e36d9ff7a0",
+  "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_302ce5f1cacc819183914041a26af144",
   "deployment_status": "succeeded",
   "review_open_entry": false,
   "allow_review_restart": true,
   "student_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=student",
-  "bundle_sha256": "aa31a556e929d5c19db7180fc5aaa9c08cdd1eb86cf5879eba024dd73c721036",
+  "bundle_sha256": "78421f28ff6db2217a6b0d22413dcc66230375c8acc01d17bf77330f4f16d961",
   "question_bank_version": "concept-preview-2",
   "question_count": 15,
   "beginner_count": 10,
@@ -51,7 +52,7 @@
   "mobile_optimized_exam": true,
   "physical_device_tested": false,
   "admin_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=admin",
-  "environment_secret_revision": 1,
+  "environment_secret_revision": 2,
   "administrator_mfa_enabled_in_code": true,
   "administrator_enrollment_left_for_owner": true,
   "student_demo_must_change_password": true,
@@ -75,7 +76,7 @@
       "sha256": "bd9da287585f04cb54f00a7a3b4fbaed7c80cc28d647db3a7f05986e4b8b32b5"
     }
   ],
-  "version_number": 21,
+  "version_number": 22,
   "google_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=google",
   "admin_setup_url": "https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=admin&setup=google",
   "actual_google_client_id_configured": false,
@@ -94,5 +95,14 @@
     "name": "0005_google_identity.sql",
     "sha256": "125f92ca8616b6828d64524eb7b28275f6aec1773ea21ed29ae464da76f3465c"
   },
-  "configuration_checked_at": "2026-12-20T12:36:14.713801+00:00"
+  "configuration_checked_at": "2026-12-20T12:36:14.713801+00:00",
+  "previous_google_setup_preview": {
+    "runtime_commit": "b8ec957abf73e21610e42f4e29218138b6317fb9",
+    "site_source_commit": "2f6930c899f57b81afb1b9aaa012c995ba1d6260",
+    "deployment_id": "appgdep_6b27cb1831848191a727357c4b2d9c8a",
+    "version_id": "appgprj_6b03c7e7f2748191ab0be89dac11809d~appgver_34e64e616684819191bb8163999c89df",
+    "bundle_sha256": "aa31a556e929d5c19db7180fc5aaa9c08cdd1eb86cf5879eba024dd73c721036"
+  },
+  "owner_only_administrator": true,
+  "owner_account": "admin01"
 }

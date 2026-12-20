@@ -1,3 +1,7 @@
+# 현재 작업 — 본인 관리자 계정 전용 접근
+
+서버에서 본인 관리자 계정 UUID 하나만 허용하고 기존 비밀번호·OTP를 유지한다. 다른 관리자 역할 계정과 과거 세션도 거부하며 응시자 화면의 관리자 입구를 숨긴다. 개인 Site 버전 22(소스 c841d7a, 실행9072a4b)에 반영했고 소유자 1명 전용 공유 설정을 유지했다. 단위70/70, Chromium/WebKit20/20 및 컴파일 Worker의 다른 관리자 거부·본인 MFA·설정 저장·실제 문항 채점을 검증했다. 검증/범위는 OWNER-ACCESS.md·OWNER-VALIDATION.json, 실행 해시는 PREVIEW-SOURCE.json을 따른다. Google 클라이언트 ID 최초 연결 대기와 main/공개 배포 보류는 유지한다.
+
 # 현재 작업 — 응시자 Google 인증
 
 Google Identity Services·jose를 연결하고 관리자는 기존 비밀번호·OTP를 유지한다. 관리자 화면에서 웹 클라이언트 ID를 저장하면 응시자 Google 모드가 활성화되도록 구현했다. Google Cloud의 실제 클라이언트 ID는 아직 없으므로 실제 Google 로그인 성공은 검증하지 않았다. 상세와 설정 안내는 [GOOGLE-SIGNIN.md](GOOGLE-SIGNIN.md), 검증은 GOOGLE-VALIDATION.json, 미리보기 적용 상태는 PREVIEW-SOURCE.json을 따른다. 아래는 이전 작업 기록이며 main 병합·공개 Pages 배포는 보류한다.

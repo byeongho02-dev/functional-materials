@@ -29,5 +29,36 @@
   "google_client_id_pending": true,
   "actual_hosted_browser_login_verified": false,
   "public_pages_deployed": false,
-  "main_merged": false
+  "main_merged": false,
+  "compiled_worker": {
+    "compiledWorker": true,
+    "ownerAccountPinned": true,
+    "otherAdministratorDenied": true,
+    "privateMigrationUpgrade": true,
+    "existingBankAndUserIdsPreserved": true,
+    "ownerMfaProtectedSetup": true,
+    "googleModeActivatedFromAdmin": true,
+    "fixedGoogleJwksEndpoint": true,
+    "fixturePublicKeysFetched": 1,
+    "syntheticSignedGoogleTokenOnly": true,
+    "realGoogleAccountVerified": false,
+    "privateBankVersion": "concept-preview-2",
+    "questions": 15,
+    "grade": {
+      "correct": 12,
+      "incorrect": 1,
+      "unanswered": 2,
+      "score": 80
+    },
+    "studentCannotReadKeys": true,
+    "noPasswordIssuedForGoogleAccounts": true,
+    "cspAndPopupPolicy": true
+  },
+  "private_preview": {
+    "version": 22,
+    "source_commit": "c841d7ae9563d5d1fe63aba9b62d00895899492f",
+    "succeeded": true,
+    "environment_secret_revision": 2,
+    "site_audience_unchanged": "owner only"
+  }
 }
