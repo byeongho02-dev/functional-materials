@@ -1,4 +1,7 @@
 import { THEMES, validateBank, snapshotBank, publicAttempt, grade, digest, equalHash } from './domain.mjs';
+import {resolveGoogleEnvironment} from './google-settings.mjs';
+import {googleAdministratorRoute} from './google-admin.mjs';
+import {googleAuthenticationRoute} from './google-identity.mjs';
 import {fail,json} from './http.mjs';
 import {prepareUser,authenticate,authenticationRoute,administratorAccountRoute,isAdmin,cleanId} from './accounts.mjs';
 
@@ -28,7 +31,7 @@ export async function handleExam(request, env) {
   const cookie = (token, age) => `exam_session=${token}; Path=${API}; HttpOnly; SameSite=Strict; Max-Age=${age}${secure ? '; Secure' : ''}`;
   let user = null, tokenHash = null;
   const rowFor = async (id, professor = false) => {
-    const row = await db.prepare('SELECT a.*,u.class_id,u.display_name,u.student_code FROM exam_attempts a JOIN exam_users u ON a.user_id=u.id WHERE a.id=?').bind(id).first();
+    const row = await db.prepare('SELECT a.*,u.class_id,u.display_name,u.student_code,g.email AS google_email FROM exam_attempts a JOIN exam_users u ON a.user_id=u.id LEFT JOIN exam_google_identities g ON g.user_id=u.id WHERE a.id=?').bind(id).first();
     if (!row || (professor ? row.class_id !== user.class_id : row.user_id !== user.id)) fail(404, 'NOT_FOUND', '응시 기록을 찾을 수 없습니다.');
     return row;
   };
@@ -38,6 +41,7 @@ export async function handleExam(request, env) {
       const length = Number(request.headers.get('content-length') || 0);
       if (length > 150000) fail(413, 'BODY_SIZE', '요청이 너무 큽니다.');
     }
+    env=await resolveGoogleEnvironment(env);
     let payload;
     const body = async () => {
       if (payload) return payload;
@@ -68,6 +72,8 @@ export async function handleExam(request, env) {
       return json({ ready: true }, 201);
     }
 
+    const googleResponse=await googleAuthenticationRoute({request,path,env,db,now,body,cookie});
+    if(googleResponse)return googleResponse;
     ({user,tokenHash}=await authenticate(request,env,now));
     const accountResponse=await authenticationRoute({request,path,env,db,now,body,user,tokenHash,cookie});
     if(accountResponse)return accountResponse;
@@ -77,6 +83,8 @@ export async function handleExam(request, env) {
     if (path.startsWith('/admin')) {
       if(!isAdmin(user))fail(403,'FORBIDDEN','관리자 계정에서만 볼 수 있습니다.');
       if(!user.mfa_verified)fail(403,'MFA_REQUIRED','관리자 2단계 인증을 완료해 주세요.');
+      const googleAdminResponse=await googleAdministratorRoute({request,path,user,db,env,now,body});
+      if(googleAdminResponse)return googleAdminResponse;
       const accountResponse=await administratorAccountRoute({request,path,user,db,env,now,body});
       if(accountResponse)return accountResponse;
       if (path === '/admin/questions' && request.method === 'GET') {
@@ -86,9 +94,9 @@ export async function handleExam(request, env) {
         return json({ version: bank.version, questions: bank.questions.map(({id,theme,level,concept,prompt,options,correctId,explanation,feedback}) => ({id,theme,level,concept,prompt,options,correctId,explanation,feedback})) });
       }
       if (path === '/admin/overview' && request.method === 'GET') {
-        const { results: students } = await db.prepare("SELECT id,login_id,display_name,student_code,allowance,must_change,password_expires_at,is_active FROM exam_users WHERE class_id=? AND role='student' ORDER BY display_name").bind(user.class_id).all();
-        const { results: rows } = await db.prepare('SELECT a.*,u.display_name,u.student_code FROM exam_attempts a JOIN exam_users u ON u.id=a.user_id WHERE u.class_id=? ORDER BY a.started_at DESC').bind(user.class_id).all();
-        return json({ students, attempts: rows.map(row => ({ id: row.id, userId: row.user_id, name: identity(row).name, studentCode: identity(row).studentCode, startedAt: row.started_at, closedAt: row.closed_at, status: row.status, reason: row.reason, departureCount: row.departure_count,
+        const { results: students } = await db.prepare("SELECT u.id,u.login_id,u.display_name,u.student_code,u.allowance,u.must_change,u.password_expires_at,u.is_active,g.email AS google_email,CASE WHEN g.subject IS NULL THEN 'password' ELSE 'google' END AS account_type FROM exam_users u LEFT JOIN exam_google_identities g ON g.user_id=u.id WHERE u.class_id=? AND u.role='student' ORDER BY u.display_name").bind(user.class_id).all();
+        const { results: rows } = await db.prepare('SELECT a.*,u.display_name,u.student_code,g.email AS google_email FROM exam_attempts a JOIN exam_users u ON u.id=a.user_id LEFT JOIN exam_google_identities g ON g.user_id=u.id WHERE u.class_id=? ORDER BY a.started_at DESC').bind(user.class_id).all();
+        return json({ students, attempts: rows.map(row => ({ id: row.id, userId: row.user_id, name: identity(row).name, studentCode: identity(row).studentCode, email:identity(row).email??row.google_email??null, startedAt: row.started_at, closedAt: row.closed_at, status: row.status, reason: row.reason, departureCount: row.departure_count,
           ...(row.status === 'active' ? {} : { score: grade(row).score, correct: grade(row).correct }) })) });
       }
       const resultMatch = path.match(/^\/admin\/attempts\/([a-f0-9-]+)$/);
@@ -96,7 +104,7 @@ export async function handleExam(request, env) {
         const row = await rowFor(resultMatch[1], true);
         if (row.status === 'active') fail(409, 'IN_PROGRESS', '진행 중인 시험입니다.');
         const { results: departures } = await db.prepare('SELECT kind,started_at,returned_at FROM exam_departures WHERE attempt_id=? ORDER BY started_at').bind(row.id).all();
-        return json({ ...grade(row), student: { name: identity(row).name, studentCode: identity(row).studentCode }, departures });
+        return json({ ...grade(row), student: { name: identity(row).name, studentCode: identity(row).studentCode,email:identity(row).email??row.google_email??null }, departures });
       }
       const retakeMatch = path.match(/^\/admin\/students\/([a-f0-9-]+)\/retake$/);
       if (retakeMatch && request.method === 'POST') {
@@ -145,7 +153,7 @@ export async function handleExam(request, env) {
       const bank = snapshotBank(validateBank(JSON.parse(bankRow.bank_json))), id = crypto.randomUUID();
       // Conditional INSERT is atomic, including when two windows start at the same time.
       const inserted = await db.prepare("INSERT OR IGNORE INTO exam_attempts(id,user_id,version,bank_json,started_at,departure_limit,access_session_hash,participant_json,identity_confirmed_at) SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM exam_attempts WHERE user_id=?) < (SELECT allowance FROM exam_users WHERE id=?)")
-        .bind(id, user.id, bank.version, JSON.stringify(bank), now, env.departureLimit ?? 3, null, JSON.stringify({name:user.display_name,studentCode:user.student_code,loginId:user.login_id,classId:user.class_id}), now, user.id, user.id).run();
+        .bind(id, user.id, bank.version, JSON.stringify(bank), now, env.departureLimit ?? 3, null, JSON.stringify({name:user.display_name,studentCode:user.student_code,email:user.google_email??null,entryMethod:user.auth_method,loginId:user.login_id,classId:user.class_id}), now, user.id, user.id).run();
       const row = await db.prepare("SELECT * FROM exam_attempts WHERE user_id=? AND status='active'").bind(user.id).first();
       if (!inserted.meta.changes && !row) fail(409, 'ATTEMPT_LIMIT', '응시 가능 횟수를 사용했습니다. 관리자에게 재응시를 요청하세요.');
       return json(publicAttempt(row), 201);

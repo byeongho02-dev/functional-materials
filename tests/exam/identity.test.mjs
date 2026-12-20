@@ -10,7 +10,7 @@ async function fixture(run){
   const db=openDatabase(':memory:');await importBank(db,testBank);let now=Date.now();
   const ids={};for(const [loginId,role,classId]of [['admin-one','admin','class-a'],['admin-other','admin','class-b'],['student-one','student','class-a']])ids[loginId]=await provisionUser(db,{loginId,role,classId,name:loginId,studentCode:role==='student'?'S-ONE':'',password:'FixturePassword!2026',mustChangePassword:false});
   const call=async(path,{method='GET',body,cookie,config={},origin='https://exam.test'}={})=>{
-    const response=await handleExam(new Request('https://exam.test/api/exam'+path,{method,headers:{Origin:origin,'X-Exam-Client':'1',...(cookie?{Cookie:cookie}:{})},...(method==='GET'?{}:{body:JSON.stringify(body??{})})}),{db,rosterClassId:'class-a',review:true,allowReviewRestart:true,mfaEncryptionKey:testMfaKey,clock:()=>now,...config});
+    const response=await handleExam(new Request('https://exam.test/api/exam'+path,{method,headers:{Origin:origin,'X-Exam-Client':'1',...(cookie?{Cookie:cookie}:{})},...(method==='GET'?{}:{body:JSON.stringify(body??{})})}),{db,rosterClassId:'class-a',review:true,allowReviewRestart:true,mfaEncryptionKey:testMfaKey,studentAuthMode:'accounts',clock:()=>now,...config});
     return {status:response.status,body:await response.json(),cookie:response.headers.get('set-cookie')?.split(';')[0]};
   };
   const login=(loginId='admin-one',audience='admin',password='FixturePassword!2026')=>call('/login',{method:'POST',body:{loginId,audience,password}});

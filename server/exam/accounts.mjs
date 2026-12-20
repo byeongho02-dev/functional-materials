@@ -1,4 +1,5 @@
 import {THEMES,randomToken,digest,passwordHash,equalHash} from './domain.mjs';
+import {googlePublicSettings,studentAuthMode} from './google-settings.mjs';
 import {fail,json} from './http.mjs';
 import {mfaConfigured,sealSecret,openSecret,newFactor,verifyFactor,newRecoveryCodes,normalizeRecovery} from './mfa.mjs';
 
@@ -7,7 +8,7 @@ export const cleanId=value=>typeof value==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.tes
 export const cleanName=value=>typeof value==='string'&&value.normalize('NFC').trim().length>0&&value.length<=80&&!/[\u0000-\u001f\u007f]/.test(value);
 export const isAdmin=user=>user?.role==='professor'||user?.role==='admin';
 export const cookieToken=request=>request.headers.get('cookie')?.match(/(?:^|;\s*)exam_session=([a-f0-9]{64})(?:;|$)/)?.[1];
-export const safeUser=user=>user&&({id:user.id,loginId:user.login_id,name:user.display_name,studentCode:user.student_code,classId:user.class_id,role:isAdmin(user)?'admin':'student',entryMethod:'password',mustChangePassword:Boolean(user.must_change),mfa:isAdmin(user)?{required:true,enabled:Boolean(user.mfa_enabled),verified:Boolean(user.mfa_verified),configured:Boolean(user.mfa_configured)}:null});
+export const safeUser=user=>user&&({id:user.id,loginId:user.login_id,name:user.display_name,studentCode:user.student_code,classId:user.class_id,role:isAdmin(user)?'admin':'student',entryMethod:user.auth_method==='google'?'google':'password',email:user.google_email??null,mustChangePassword:Boolean(user.must_change),mfa:isAdmin(user)?{required:true,enabled:Boolean(user.mfa_enabled),verified:Boolean(user.mfa_verified),configured:Boolean(user.mfa_configured)}:null});
 
 export async function prepareUser(db,values,{iterations=600000,expiresAt=null}={}){
   const {loginId,name,studentCode='',classId,role='student',password,mustChangePassword=true}=values;
@@ -15,7 +16,7 @@ export async function prepareUser(db,values,{iterations=600000,expiresAt=null}={
   const salt=randomToken(),id=crypto.randomUUID(),hash=await passwordHash(password,salt,iterations);
   return {id,statement:db.prepare('INSERT INTO exam_users(id,login_id,display_name,student_code,class_id,role,salt,password_hash,password_iterations,must_change,password_expires_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)').bind(id,loginId,name.normalize('NFC').trim(),studentCode,classId,role==='admin'?'professor':role,salt,hash,iterations,Number(mustChangePassword),expiresAt)};
 }
-async function annotate(user,db,env,now){
+export async function annotate(user,db,env,now){
   if(!user)return null;
   if(isAdmin(user)){
     const factor=await db.prepare('SELECT enabled_at FROM exam_admin_mfa WHERE user_id=?').bind(user.id).first();
@@ -26,7 +27,8 @@ async function annotate(user,db,env,now){
 }
 export async function authenticate(request,env,now){
   const token=cookieToken(request),tokenHash=token?await digest(token):null;
-  const user=tokenHash?await env.db.prepare("SELECT u.*,s.auth_method,s.admin_verified_at FROM exam_sessions s JOIN exam_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND s.auth_method='password' AND u.is_active=1").bind(tokenHash,now).first():null;
+  const user=tokenHash?await env.db.prepare("SELECT u.*,s.auth_method,s.admin_verified_at,g.email AS google_email FROM exam_sessions s JOIN exam_users u ON u.id=s.user_id LEFT JOIN exam_google_identities g ON g.user_id=u.id WHERE s.token_hash=? AND s.expires_at>? AND s.auth_method IN ('password','google') AND u.is_active=1").bind(tokenHash,now).first():null;
+  if(user?.role==='student'&&user.auth_method==='password'&&studentAuthMode(env)==='google')return {user:null,tokenHash};
   if(user?.must_change&&user.password_expires_at&&user.password_expires_at<=now)return {user:null,tokenHash};
   return {user:await annotate(user,env.db,env,now),tokenHash};
 }
@@ -41,10 +43,11 @@ export async function audit(db,user,subject,action,now){await db.prepare('INSERT
 
 export async function authenticationRoute(ctx){
   const {request,path,env,db,now,body,user,tokenHash,cookie}=ctx;
-  if(path==='/enter'&&request.method==='POST')fail(410,'PASSWORD_REQUIRED','입장 방식이 변경되었습니다. 등록된 학번/ID와 비밀번호로 로그인해 주세요.');
+  if(path==='/enter'&&request.method==='POST')fail(410,'PASSWORD_REQUIRED','입장 방식이 변경되었습니다. 현재 로그인 화면을 이용해 주세요.');
   if(path==='/login'&&request.method==='POST'){
     const {loginId,password,audience='auto'}=await body();
     if(!cleanId(loginId)||typeof password!=='string'||password.length>128||!['student','admin','auto'].includes(audience))fail(401,'LOGIN','아이디 또는 비밀번호를 확인해 주세요.');
+    if(studentAuthMode(env)==='google'&&audience!=='admin')fail(403,'GOOGLE_ONLY','응시자는 구글 계정으로 로그인해 주세요.');
     const key=await digest(loginId.toLowerCase());await checkLimit(db,key,now);
     let matches;
     if(audience==='student')({results:matches}=await db.prepare("SELECT * FROM exam_users WHERE role='student' AND class_id=? AND is_active=1 AND (login_id=? COLLATE NOCASE OR student_code=? COLLATE NOCASE) LIMIT 2").bind(env.rosterClassId??'',loginId,loginId).all());
@@ -60,12 +63,13 @@ export async function authenticationRoute(ctx){
     statements.push(db.prepare("INSERT INTO exam_sessions(token_hash,user_id,expires_at,auth_method) VALUES(?,?,?,'password')").bind(await digest(token),found.id,now+SESSION_MS));await db.batch(statements);
     return json({user:safeUser(await annotate(found,db,env,now))},200,{'Set-Cookie':cookie(token,SESSION_MS/1000)});
   }
-  if(path==='/session'&&request.method==='GET')return json({user:safeUser(user),review:Boolean(env.review),themes:THEMES,authMode:'accounts',reviewAccess:{openEntry:false,restart:Boolean(env.review&&env.allowReviewRestart)},policy:{departureLimit:env.departureLimit??3,timeLimit:null}});
+  if(path==='/session'&&request.method==='GET')return json({user:safeUser(user),review:Boolean(env.review),themes:THEMES,authMode:studentAuthMode(env),google:googlePublicSettings(env),reviewAccess:{openEntry:false,restart:Boolean(env.review&&env.allowReviewRestart)},policy:{departureLimit:env.departureLimit??3,timeLimit:null}});
   if(!user)return null;
   if(path==='/logout'&&request.method==='POST'){
     await db.prepare('DELETE FROM exam_sessions WHERE token_hash=?').bind(tokenHash).run();return json({loggedOut:true},200,{'Set-Cookie':cookie('',0)});
   }
   if(path==='/password'&&request.method==='POST'){
+    if(user.auth_method==='google')fail(403,'GOOGLE_ACCOUNT','구글 계정 비밀번호는 구글에서 관리합니다.');
     if(isAdmin(user)&&!user.must_change&&!user.mfa_verified)fail(403,'MFA_REQUIRED','관리자 2단계 인증을 완료해 주세요.');
     const key=await digest('password:'+user.id);await checkLimit(db,key,now);
     const {currentPassword,newPassword}=await body();
@@ -136,6 +140,7 @@ export async function administratorAccountRoute(ctx){
   if(reset&&request.method==='POST'){
     const student=await db.prepare("SELECT id,login_id,display_name,student_code FROM exam_users WHERE id=? AND class_id=? AND role='student'").bind(reset[1],user.class_id).first();
     if(!student)fail(404,'NOT_FOUND','응시자를 찾을 수 없습니다.');
+    if(await db.prepare('SELECT subject FROM exam_google_identities WHERE user_id=?').bind(student.id).first())fail(400,'GOOGLE_ACCOUNT','구글 로그인 계정에는 임시 비밀번호를 발급하지 않습니다.');
     const password=randomToken().slice(0,20),salt=randomToken(),iterations=env.passwordIterations??600000,expiresAt=now+7*24*60*60*1000;
     await db.batch([db.prepare('UPDATE exam_users SET salt=?,password_hash=?,password_iterations=?,must_change=1,password_expires_at=?,is_active=1 WHERE id=?').bind(salt,await passwordHash(password,salt,iterations),iterations,expiresAt,student.id),db.prepare('DELETE FROM exam_sessions WHERE user_id=?').bind(student.id)]);
     await audit(db,user,student.id,'temporary_password_issued',now);

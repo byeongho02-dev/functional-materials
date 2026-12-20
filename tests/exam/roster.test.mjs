@@ -73,7 +73,7 @@ test('ordered migrations preserve old records and password sessions, revoke weak
   try{
     db=openDatabase(path);db.close();db=openDatabase(path);
     const read=new DatabaseSync(path);try{
-      assert.equal(read.prepare('SELECT COUNT(*) AS n FROM exam_schema_migrations').get().n,2);
+      assert.equal(read.prepare('SELECT COUNT(*) AS n FROM exam_schema_migrations').get().n,3);
       assert.equal(read.prepare("SELECT auth_method FROM exam_sessions WHERE token_hash='old-token'").get().auth_method,'password');
       assert.equal(read.prepare("SELECT COUNT(*) AS n FROM exam_sessions WHERE auth_method='roster'").get().n,0);
       const a=read.prepare('SELECT * FROM exam_attempts').get();assert.equal(a.participant_json,null);assert.equal(a.status,'submitted');assert.equal(a.departure_count,2);assert.equal(a.bank_json,JSON.stringify(testBank));

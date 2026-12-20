@@ -13,8 +13,8 @@
     },
     "package.json": {
       "before": "21f9f5b58675ad31ce79ebedf84ea063748d8b0008f257b88b061cc5d5dc99f6",
-      "after": "ff16303814ed2a436f9bc8cbef3fe7335c53872ca3d67841247e258b37166942",
-      "reason": "기존 시험 명령을 유지하고 MIT OTPAuth·QR 생성 의존성을 추가"
+      "after": "0808300250efdfd162c1562c60c2ac6276b68b76e76215e47d95ad9fcef2f9e6",
+      "reason": "기존 학습/시뮬레이션 의존성을 유지하며 Google ID 토큰 검증용 MIT jose를 고정"
     },
     "tests/approved-research-foundation.cjs": {
       "before": "a8172aa0d8ec3f35985afdcaf9794b70441cea51730267e4485ae4f79e15d7a1",
@@ -28,12 +28,16 @@
     },
     "package-lock.json": {
       "before": "27cab07cc9fc2a17b9343c0fd1ab54f4bcc01f8bede8de356322f8875d9bc5e9",
-      "after": "8ed93d69dd8b850a50dd2a2e0afe5ec0730c7598e3af46c0728eeb6d78960441",
-      "reason": "기존 three/Vite/Playwright 버전을 유지하고 관리자 OTP·로컬 QR 라이브러리를 고정"
+      "after": "03bfe065c4ffb7a335e9280ad26d70ec42d3891dbc490fd584b38e7f11085bd0",
+      "reason": "기존 학습/시뮬레이션 의존성을 유지하며 Google ID 토큰 검증용 MIT jose를 고정"
     }
   },
   "previousIdentityIntegration": {
     "package": "c26882a85930e70a7b57d4750227ce45a8b7bb6cb8d091e12d12e693afe3735d",
     "approvedFiles": 5
+  },
+  "previousGoogleIntegration": {
+    "package.json": "ff16303814ed2a436f9bc8cbef3fe7335c53872ca3d67841247e258b37166942",
+    "package-lock.json": "8ed93d69dd8b850a50dd2a2e0afe5ec0730c7598e3af46c0728eeb6d78960441"
   }
 }

@@ -15,7 +15,7 @@ let db, student, other, professor, attempt;
 async function call(path, { method = 'GET', body, cookie, origin = 'https://exam.test', headers = {} } = {}) {
   const response = await handleExam(new Request(`https://exam.test/api/exam${path}`, { method,
     headers: { Origin: origin, 'X-Exam-Client': '1', ...(cookie ? { Cookie: cookie } : {}), ...headers },
-    ...(!['GET','HEAD'].includes(method) ? { body: JSON.stringify(body ?? {}) } : {}) }), { db, review: true, rosterClassId: 'class-a',mfaEncryptionKey:testMfaKey });
+    ...(!['GET','HEAD'].includes(method) ? { body: JSON.stringify(body ?? {}) } : {}) }), { db, review: true, rosterClassId: 'class-a',mfaEncryptionKey:testMfaKey,studentAuthMode:'accounts' });
   return { status: response.status, body: await response.json(), cookie: response.headers.get('set-cookie') };
 }
 async function login(index) { const user = testUsers[index]; const r = await call('/login', { method:'POST', body:{ loginId:user.loginId, password:user.password } }); assert.equal(r.status,200); const cookie=r.cookie.split(';')[0];if(index===2)assert.equal((await call('/mfa/recover',{method:'POST',cookie,body:{recoveryCode:testRecoveryCode('UNIT',0)}})).status,200);return cookie; }
