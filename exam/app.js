@@ -57,7 +57,8 @@ function show(view) {
   $('accountName').title = state.user?.name ?? '';
   $('accountName').hidden = !state.user;
   $('logoutButton').hidden = !state.user || view === 'attempt';
-  $('manageButton').hidden = state.user?.role !== 'admin' || !state.user?.mfa?.verified || ['admin','password','mfa'].includes(view);
+  $('adminEntryLink').hidden=Boolean(state.session?.adminPolicy?.ownerOnly)&&!adminEntry()&&!state.user?.canManage;
+  $('manageButton').hidden = !state.user?.canManage || state.user?.role !== 'admin' || !state.user?.mfa?.verified || ['admin','password','mfa'].includes(view);
   guard.setActive(view === 'attempt' && state.attempt?.status === 'active');
 }
 function scrollTop() { window.scrollTo({ top: 0, behavior: 'auto' }); }

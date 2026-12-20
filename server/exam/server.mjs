@@ -30,7 +30,7 @@ export function createExamServer(db, options = {}) {
         for await (const chunk of req) { length += chunk.length; if (length > 150000) { res.writeHead(413); res.end(); return; } chunks.push(chunk); }
         const method = req.method || 'GET';
         const request = new Request(url, { method, headers: req.headers, ...(!['GET','HEAD'].includes(method) ? { body: Buffer.concat(chunks) } : {}) });
-        const response = await handleExam(request, { db, review: options.review ?? true, secureCookies: options.secureCookies ?? false, departureLimit: options.departureLimit ?? 3, setupToken: options.setupToken, rosterClassId: options.rosterClassId ?? 'review', allowReviewRestart: Boolean(options.allowReviewRestart), mfaEncryptionKey:options.mfaEncryptionKey, passwordIterations:options.passwordIterations,googleClientId:options.googleClientId,studentAuthMode:options.studentAuthMode,googleVerifier:options.googleVerifier,clientAddress:req.socket.remoteAddress });
+        const response = await handleExam(request, { db, review: options.review ?? true, secureCookies: options.secureCookies ?? false, departureLimit: options.departureLimit ?? 3, setupToken: options.setupToken, rosterClassId: options.rosterClassId ?? 'review', allowReviewRestart: Boolean(options.allowReviewRestart), mfaEncryptionKey:options.mfaEncryptionKey, passwordIterations:options.passwordIterations,googleClientId:options.googleClientId,studentAuthMode:options.studentAuthMode,googleVerifier:options.googleVerifier,ownerAdminId:options.ownerAdminId,restrictAdministrator:options.restrictAdministrator,clientAddress:req.socket.remoteAddress });
         res.writeHead(response.status, Object.fromEntries(response.headers)); res.end(Buffer.from(await response.arrayBuffer())); return;
       }
       if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }
@@ -55,7 +55,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     try{mfaEncryptionKey=(await readFile(keyPath,'utf8')).trim();}
     catch(error){if(error.code!=='ENOENT'||process.env.EXAM_MODE==='production')throw new Error('EXAM_MFA_ENCRYPTION_KEY 또는 비공개 mfa.key를 준비해 주세요.');mfaEncryptionKey=randomToken();await writeFile(keyPath,mfaEncryptionKey+'\n',{mode:0o600,flag:'wx'});}
   }
-  const server = createExamServer(db, { review: process.env.EXAM_MODE !== 'production', secureCookies: process.env.EXAM_SECURE_COOKIES === '1', setupToken: process.env.EXAM_SETUP_TOKEN, rosterClassId: process.env.EXAM_CLASS_ID || process.env.EXAM_ROSTER_CLASS_ID || 'review', allowReviewRestart: process.env.EXAM_ALLOW_REVIEW_RESTART === '1', mfaEncryptionKey,googleClientId:process.env.EXAM_GOOGLE_CLIENT_ID,studentAuthMode:process.env.EXAM_STUDENT_AUTH_MODE });
+  const server = createExamServer(db, { review: process.env.EXAM_MODE !== 'production', secureCookies: process.env.EXAM_SECURE_COOKIES === '1', setupToken: process.env.EXAM_SETUP_TOKEN, rosterClassId: process.env.EXAM_CLASS_ID || process.env.EXAM_ROSTER_CLASS_ID || 'review', allowReviewRestart: process.env.EXAM_ALLOW_REVIEW_RESTART === '1', mfaEncryptionKey,googleClientId:process.env.EXAM_GOOGLE_CLIENT_ID,studentAuthMode:process.env.EXAM_STUDENT_AUTH_MODE,ownerAdminId:process.env.EXAM_OWNER_ADMIN_ID,restrictAdministrator:true });
   server.listen(port, host, () => console.log(`Materials Learning exam server ready on ${host}:${port}`));
   const shutdown = () => server.close(() => { db.close(); process.exit(0); });
   process.on('SIGTERM', shutdown); process.on('SIGINT', shutdown);

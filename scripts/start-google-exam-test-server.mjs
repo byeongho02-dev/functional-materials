@@ -10,8 +10,9 @@ import {seedTestMfa,testMfaKey} from '../tests/exam/mfa-fixture.mjs';
 import {googleFixture,googleTestClientId} from '../tests/exam/google-fixture.mjs';
 const folder=mkdtempSync(join(tmpdir(),'materials-google-browser-')),db=openDatabase(join(folder,'exam.sqlite'));
 await importBank(db,testBank);const admin=await provisionUser(db,testUsers[2]);await seedTestMfa(db,admin,['GOOGLECH','GOOGLEWK']);
+await provisionUser(db,{loginId:'other-admin-test',password:'OtherAdministrator!2026',name:'다른 관리자 역할',classId:'class-a',role:'admin',mustChangePassword:false});
 await db.prepare('INSERT INTO exam_google_settings(class_id,google_client_id,updated_at,updated_by) VALUES(?,?,?,?)').bind('class-a',googleTestClientId,Date.now(),admin).run();
-const proof=await googleFixture(),server=createExamServer(db,{review:true,rosterClassId:'class-a',googleVerifier:proof.verify,mfaEncryptionKey:testMfaKey,allowReviewRestart:true});
+const proof=await googleFixture(),server=createExamServer(db,{review:true,rosterClassId:'class-a',googleVerifier:proof.verify,ownerAdminId:admin,restrictAdministrator:true,mfaEncryptionKey:testMfaKey,allowReviewRestart:true});
 const application=server.listeners('request')[0];server.removeAllListeners('request');
 server.on('request',async(req,res)=>{
   if(req.url==='/__test__/google-token'&&req.method==='POST'){

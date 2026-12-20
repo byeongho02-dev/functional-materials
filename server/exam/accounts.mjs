@@ -1,5 +1,6 @@
 import {THEMES,randomToken,digest,passwordHash,equalHash} from './domain.mjs';
 import {googlePublicSettings,studentAuthMode} from './google-settings.mjs';
+import {mayAdminister,ownerOnlyEnabled,requireOwnerAdministrator} from './owner-access.mjs';
 import {fail,json} from './http.mjs';
 import {mfaConfigured,sealSecret,openSecret,newFactor,verifyFactor,newRecoveryCodes,normalizeRecovery} from './mfa.mjs';
 
@@ -8,7 +9,7 @@ export const cleanId=value=>typeof value==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.tes
 export const cleanName=value=>typeof value==='string'&&value.normalize('NFC').trim().length>0&&value.length<=80&&!/[\u0000-\u001f\u007f]/.test(value);
 export const isAdmin=user=>user?.role==='professor'||user?.role==='admin';
 export const cookieToken=request=>request.headers.get('cookie')?.match(/(?:^|;\s*)exam_session=([a-f0-9]{64})(?:;|$)/)?.[1];
-export const safeUser=user=>user&&({id:user.id,loginId:user.login_id,name:user.display_name,studentCode:user.student_code,classId:user.class_id,role:isAdmin(user)?'admin':'student',entryMethod:user.auth_method==='google'?'google':'password',email:user.google_email??null,mustChangePassword:Boolean(user.must_change),mfa:isAdmin(user)?{required:true,enabled:Boolean(user.mfa_enabled),verified:Boolean(user.mfa_verified),configured:Boolean(user.mfa_configured)}:null});
+export const safeUser=user=>user&&({id:user.id,loginId:user.login_id,name:user.display_name,studentCode:user.student_code,classId:user.class_id,role:isAdmin(user)?'admin':'student',canManage:Boolean(user.admin_authorized),entryMethod:user.auth_method==='google'?'google':'password',email:user.google_email??null,mustChangePassword:Boolean(user.must_change),mfa:isAdmin(user)?{required:true,enabled:Boolean(user.mfa_enabled),verified:Boolean(user.mfa_verified),configured:Boolean(user.mfa_configured)}:null});
 
 export async function prepareUser(db,values,{iterations=600000,expiresAt=null}={}){
   const {loginId,name,studentCode='',classId,role='student',password,mustChangePassword=true}=values;
@@ -19,6 +20,7 @@ export async function prepareUser(db,values,{iterations=600000,expiresAt=null}={
 export async function annotate(user,db,env,now){
   if(!user)return null;
   if(isAdmin(user)){
+    user.admin_authorized=mayAdminister(user,env);
     const factor=await db.prepare('SELECT enabled_at FROM exam_admin_mfa WHERE user_id=?').bind(user.id).first();
     user.mfa_enabled=Boolean(factor?.enabled_at);user.mfa_configured=mfaConfigured(env);
     user.mfa_verified=Boolean(mfaConfigured(env)&&user.admin_verified_at&&now-user.admin_verified_at<MFA_SESSION_MS&&user.admin_verified_at<=now&&factor?.enabled_at);
@@ -28,6 +30,7 @@ export async function annotate(user,db,env,now){
 export async function authenticate(request,env,now){
   const token=cookieToken(request),tokenHash=token?await digest(token):null;
   const user=tokenHash?await env.db.prepare("SELECT u.*,s.auth_method,s.admin_verified_at,g.email AS google_email FROM exam_sessions s JOIN exam_users u ON u.id=s.user_id LEFT JOIN exam_google_identities g ON g.user_id=u.id WHERE s.token_hash=? AND s.expires_at>? AND s.auth_method IN ('password','google') AND u.is_active=1").bind(tokenHash,now).first():null;
+  if(isAdmin(user)&&!mayAdminister(user,env))return {user:null,tokenHash};
   if(user?.role==='student'&&user.auth_method==='password'&&studentAuthMode(env)==='google')return {user:null,tokenHash};
   if(user?.must_change&&user.password_expires_at&&user.password_expires_at<=now)return {user:null,tokenHash};
   return {user:await annotate(user,env.db,env,now),tokenHash};
@@ -56,6 +59,7 @@ export async function authenticationRoute(ctx){
     const found=matches.length===1?matches[0]:null;
     const hash=await passwordHash(password,found?.salt??'0'.repeat(64),found?.password_iterations??env.passwordIterations??600000);
     if(!found||!equalHash(hash,found.password_hash)){await failedAttempt(db,key,now);fail(401,'LOGIN','아이디 또는 비밀번호를 확인해 주세요.');}
+    if(isAdmin(found))requireOwnerAdministrator(found,env);
     if(found.must_change&&found.password_expires_at&&found.password_expires_at<=now)fail(401,'PASSWORD_EXPIRED','임시 비밀번호가 만료되었습니다. 관리자에게 재발급을 요청해 주세요.');
     const token=randomToken(),prior=cookieToken(request);
     const statements=[db.prepare('DELETE FROM exam_login_limits WHERE key_hash=? OR reset_at<?').bind(key,now),db.prepare('DELETE FROM exam_sessions WHERE expires_at<?').bind(now)];
@@ -63,7 +67,7 @@ export async function authenticationRoute(ctx){
     statements.push(db.prepare("INSERT INTO exam_sessions(token_hash,user_id,expires_at,auth_method) VALUES(?,?,?,'password')").bind(await digest(token),found.id,now+SESSION_MS));await db.batch(statements);
     return json({user:safeUser(await annotate(found,db,env,now))},200,{'Set-Cookie':cookie(token,SESSION_MS/1000)});
   }
-  if(path==='/session'&&request.method==='GET')return json({user:safeUser(user),review:Boolean(env.review),themes:THEMES,authMode:studentAuthMode(env),google:googlePublicSettings(env),reviewAccess:{openEntry:false,restart:Boolean(env.review&&env.allowReviewRestart)},policy:{departureLimit:env.departureLimit??3,timeLimit:null}});
+  if(path==='/session'&&request.method==='GET')return json({user:safeUser(user),review:Boolean(env.review),themes:THEMES,adminPolicy:{ownerOnly:ownerOnlyEnabled(env)},authMode:studentAuthMode(env),google:googlePublicSettings(env),reviewAccess:{openEntry:false,restart:Boolean(env.review&&env.allowReviewRestart)},policy:{departureLimit:env.departureLimit??3,timeLimit:null}});
   if(!user)return null;
   if(path==='/logout'&&request.method==='POST'){
     await db.prepare('DELETE FROM exam_sessions WHERE token_hash=?').bind(tokenHash).run();return json({loggedOut:true},200,{'Set-Cookie':cookie('',0)});
@@ -81,6 +85,7 @@ export async function authenticationRoute(ctx){
   }
   if(!path.startsWith('/mfa/'))return null;
   if(!isAdmin(user))fail(403,'FORBIDDEN','관리자만 2단계 인증을 설정할 수 있습니다.');
+  requireOwnerAdministrator(user,env);
   if(user.must_change)fail(403,'PASSWORD_CHANGE','초기 비밀번호를 먼저 변경해 주세요.');
   if(!mfaConfigured(env))fail(503,'MFA_CONFIG','관리자 인증 보호 키를 준비 중입니다. 운영자에게 문의해 주세요.');
   const key=await digest('mfa:'+user.id);await checkLimit(db,key,now);

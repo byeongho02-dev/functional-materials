@@ -1,4 +1,5 @@
 import { THEMES, validateBank, snapshotBank, publicAttempt, grade, digest, equalHash } from './domain.mjs';
+import {requireOwnerAdministrator} from './owner-access.mjs';
 import {resolveGoogleEnvironment} from './google-settings.mjs';
 import {googleAdministratorRoute} from './google-admin.mjs';
 import {googleAuthenticationRoute} from './google-identity.mjs';
@@ -82,6 +83,7 @@ export async function handleExam(request, env) {
 
     if (path.startsWith('/admin')) {
       if(!isAdmin(user))fail(403,'FORBIDDEN','관리자 계정에서만 볼 수 있습니다.');
+      requireOwnerAdministrator(user,env);
       if(!user.mfa_verified)fail(403,'MFA_REQUIRED','관리자 2단계 인증을 완료해 주세요.');
       const googleAdminResponse=await googleAdministratorRoute({request,path,user,db,env,now,body});
       if(googleAdminResponse)return googleAdminResponse;
