@@ -67,19 +67,19 @@
     </section>
     <section id="mfaView" class="narrow" hidden>
       <p class="eyebrow">ADMINISTRATOR / SECURITY</p><h1 id="mfaHeading">관리자 2단계 인증</h1><p id="mfaLead" class="muted"></p>
+      <p id="mfaError" class="field-error" role="alert" tabindex="-1" hidden></p>
       <div id="mfaSetup" class="panel" hidden>
         <p>무료 OTP 인증 앱에 설정 키를 등록해 주세요. 같은 휴대폰에서 진행 중이면 설정 키를 복사해 인증 앱에 붙여넣을 수 있습니다.</p>
         <button id="beginMfaSetup" class="primary">설정 키 받기</button>
         <div id="mfaEnrollment" hidden><img id="mfaQr" class="mfa-qr" alt="인증 앱 등록용 QR 코드"><p class="form-help">설정 키는 다른 사람에게 전달하지 마세요.</p><code id="mfaSecret" class="mfa-secret"></code><button id="copyMfaSecret">설정 키 복사</button>
-          <form id="mfaConfirmForm"><label for="mfaSetupCode">인증 앱의 6자리 코드</label><input id="mfaSetupCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required enterkeyhint="go"><button type="submit" class="primary full">코드 확인·인증 설정 완료</button></form>
+          <form id="mfaConfirmForm"><label for="mfaSetupCode">인증 앱의 6자리 코드</label><input id="mfaSetupCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required enterkeyhint="go" aria-describedby="mfaError"><button type="submit" class="primary full">코드 확인·인증 설정 완료</button></form>
         </div><button id="cancelMfaSetup" class="secondary" hidden>관리 화면으로 돌아가기</button>
       </div>
       <div id="mfaChallenge" class="panel" hidden>
-        <form id="mfaVerifyForm"><label for="mfaCode">인증 앱의 6자리 코드</label><input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required enterkeyhint="go"><button type="submit" class="primary full">인증하고 관리 화면 열기</button></form>
-        <details class="password-login-details"><summary>인증 앱 대신 복구 코드 사용</summary><form id="mfaRecoveryForm"><label for="mfaRecoveryCode">보관한 복구 코드</label><input id="mfaRecoveryCode" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="40"><button type="submit" class="full">복구 코드로 인증</button></form></details>
+        <form id="mfaVerifyForm"><label for="mfaCode">인증 앱의 6자리 코드</label><input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required enterkeyhint="go" aria-describedby="mfaError"><button type="submit" class="primary full">인증하고 관리 화면 열기</button></form>
+        <details class="password-login-details"><summary>인증 앱 대신 복구 코드 사용</summary><form id="mfaRecoveryForm"><label for="mfaRecoveryCode">보관한 복구 코드</label><input id="mfaRecoveryCode" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="40" enterkeyhint="go" aria-describedby="mfaError"><button type="submit" class="full">복구 코드로 인증</button></form></details>
       </div>
       <div id="mfaBackup" class="panel" hidden><h2>복구 코드를 보관해 주세요</h2><p>이 코드는 지금 한 번만 표시합니다. 휴대폰을 사용할 수 없을 때 코드 하나를 한 번씩 사용할 수 있습니다.</p><ul id="mfaRecoveryList" class="mfa-codes"></ul><div class="button-group"><button id="copyRecoveryCodes">복구 코드 복사</button><button id="downloadRecoveryCodes">파일로 보관</button></div><button id="finishMfaSetup" class="primary full">복구 코드를 보관하고 관리 화면 열기</button></div>
-      <p id="mfaError" class="field-error" role="alert" hidden></p>
     </section>
     <section id="overviewView" hidden>
       <div class="page-heading"><p class="eyebrow">CONCEPT CHECK / 6 THEMES</p><h1>기능성재료 개념 이해 시험</h1><p class="lead">원자와 결합에서 기공과 흡착까지, 배운 원리를 연결해 봅니다.</p></div>
@@ -125,8 +125,8 @@
         <p class="form-help">사이트 운영자가 처음 한 번 설정합니다. 응시자는 별도 설정 없이 구글 계정으로 로그인합니다.</p>
         <p class="form-help">Google Cloud의 웹 애플리케이션 클라이언트에서 승인된 JavaScript 원본에 아래 주소를 등록해 주세요.</p>
         <code id="googleSiteOrigin" class="mfa-secret"></code><button id="copyGoogleOrigin">사이트 주소 복사</button>
-        <form id="googleSettingsForm"><label for="googleClientId">구글 웹 클라이언트 ID</label><input id="googleClientId" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="250" required placeholder="…apps.googleusercontent.com"><p class="form-help">구글 로그인 앱을 식별하는 공개 ID입니다. 구글 비밀번호나 클라이언트 보안 비밀키를 입력하지 마세요.</p><button type="submit" class="primary">연결 설정 저장</button></form>
-        <p id="googleSettingsError" class="field-error" role="alert" hidden></p>
+        <form id="googleSettingsForm"><label for="googleClientId">구글 웹 클라이언트 ID</label><input id="googleClientId" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="250" required enterkeyhint="go" aria-describedby="googleClientHelp googleSettingsError" placeholder="클라이언트 ID를 붙여넣으세요"><p id="googleClientHelp" class="form-help">구글 로그인 앱을 식별하는 공개 ID입니다. 구글 비밀번호나 클라이언트 보안 비밀키를 입력하지 마세요.</p><button type="submit" class="primary">연결 설정 저장</button></form>
+        <p id="googleSettingsError" class="field-error" role="alert" tabindex="-1" hidden></p>
         <p class="form-help"><a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener noreferrer">Google Cloud에서 클라이언트 만들기</a></p>
       </details>
       <details class="panel account-management" id="accountManagement"><summary>응시자 명단·임시 비밀번호 관리</summary>
@@ -135,7 +135,7 @@
         <details class="csv-help"><summary>CSV로 여러 명 등록</summary><p>엑셀에서 <code>학번,이름</code> 두 열로 작성해 UTF-8 CSV로 저장합니다. 한 번에 최대 100명이며, 이미 등록된 ID의 비밀번호는 변경하지 않습니다.</p><button id="downloadRosterTemplate">CSV 예시 받기</button><form id="importRosterForm"><label for="rosterFile">CSV 파일</label><input id="rosterFile" type="file" accept=".csv,text/csv" required><button type="submit" class="primary">명단 등록 시작</button></form><p id="rosterProgress" role="status" aria-live="polite"></p></details>
       </details>
       <section id="issuedCredentials" class="panel issued-credentials" hidden><h2>발급된 임시 비밀번호</h2><p>이 화면을 닫거나 새로고침하면 다시 조회할 수 없습니다. 필요한 정보만 각 응시자에게 개별 전달해 주세요.</p><div id="credentialList"></div><div class="button-group"><button id="downloadCredentials">발급 정보 CSV 저장</button><button id="clearCredentials">표시 지우기</button></div></section>
-      <section class="roster-section"><div class="result-toolbar"><h2>등록된 응시자</h2><label class="search-label">응시자 검색<input id="studentSearch" type="search" placeholder="이름 또는 학번" autocomplete="off"></label></div><div id="studentAccounts"></div></section>
+      <section class="roster-section"><div class="result-toolbar"><h2>등록된 응시자</h2><label class="search-label">응시자 검색<input id="studentSearch" type="search" placeholder="이름·학번·이메일" autocomplete="off" enterkeyhint="search"></label></div><div id="studentAccounts"></div></section>
       <details class="panel account-security"><summary>관리자 인증 기기 변경</summary><p class="form-help">현재 비밀번호를 확인한 뒤 새 인증 앱을 등록합니다. 새 설정을 완료하기 전까지 기존 인증은 유지합니다.</p><form id="replaceMfaForm"><label for="mfaChangePassword">현재 비밀번호</label><input id="mfaChangePassword" type="password" autocomplete="current-password" required maxlength="128"><button type="submit">새 인증 앱 설정</button></form></details>
 
       <div class="result-toolbar"><h2>응시자별 응시 기록</h2></div>

@@ -9,7 +9,7 @@ const state = { user: null, session: null, view: 'loading', attempt: null, index
 const date = value => new Intl.DateTimeFormat('ko-KR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
 const themeName = id => state.session?.themes.find(([key]) => key === id)?.[1] ?? id;
 let credentialsTimer;
-function clearMfaSecrets(){state.mfaSetup=null;state.recoveryCodes=[];$('mfaSecret').textContent='';$('mfaQr').removeAttribute('src');$('mfaRecoveryList').replaceChildren();$('mfaError').hidden=true;for(const id of ['mfaCode','mfaSetupCode','mfaRecoveryCode','mfaChangePassword'])$(id).value='';}
+function clearMfaSecrets(){state.mfaSetup=null;state.recoveryCodes=[];$('mfaSecret').textContent='';$('mfaQr').removeAttribute('src');$('mfaRecoveryList').replaceChildren();$('mfaError').hidden=true;for(const id of ['mfaCode','mfaSetupCode','mfaRecoveryCode','mfaChangePassword']){$(id).value='';$(id).removeAttribute('aria-invalid');}}
 function clearIssued(){state.issued=[];clearTimeout(credentialsTimer);$('credentialList').replaceChildren();$('issuedCredentials').hidden=true;}
 function clearAccountSecrets(){clearMfaSecrets();clearIssued();}
 function downloadText(name,text,type='text/plain;charset=utf-8'){
@@ -48,6 +48,12 @@ async function api(path, { method = 'GET', body, keepalive = false } = {}) {
   return data;
 }
 function notice(message) { $('globalNotice').textContent = message; $('globalNotice').hidden = !message; }
+function formError(id,error,inputId){
+  const message=$(id);message.textContent=error.message;message.hidden=false;$(inputId).setAttribute('aria-invalid','true');
+  // Move away from the on-screen keyboard and expose the server error even in short landscape.
+  if(!message.closest('[hidden]')){message.focus({preventScroll:true});message.scrollIntoView({block:'center',behavior:'auto'});}
+}
+for(const [inputId,errorId]of [['mfaCode','mfaError'],['mfaSetupCode','mfaError'],['mfaRecoveryCode','mfaError'],['googleClientId','googleSettingsError']])$(inputId).addEventListener('input',()=>{$(inputId).removeAttribute('aria-invalid');$(errorId).hidden=true;});
 function show(view) {
   state.view = view; document.body.dataset.examView = view;
   for (const name of ['loading','login','password','mfa','overview','attempt','result','admin','questionReview']) $(`${name}View`).hidden = name !== view;
@@ -65,7 +71,7 @@ function scrollTop() { window.scrollTo({ top: 0, behavior: 'auto' }); }
 function clearProtectedData() {
   state.attempt = null; state.result = null; state.admin = null; state.questionBank = null; state.overview=null; clearAccountSecrets();
   for (const id of ['studentAccounts','optionList','questionNav','answerReview','scoreSummary','themeResults','departureDetails','adminStats','adminAttempts','retakeStudent','pastResultList','questionReviewList']) $(id).replaceChildren();
-  $('googleSettingsForm').reset();$('googleSettingsError').hidden=true;$('googleConnectionStatus').textContent='';
+  $('googleSettingsForm').reset();$('googleClientId').removeAttribute('aria-invalid');$('googleSettingsError').hidden=true;$('googleConnectionStatus').textContent='';
   for (const id of ['studentProfile','resultContext','questionReviewContext','questionText']) $(id).textContent = '';
   $('resultHeading').textContent = '시험 결과';
 }
@@ -324,10 +330,10 @@ $('mfaConfirmForm').addEventListener('submit',event=>{event.preventDefault();run
   try{
     const result=await api('/mfa/confirm',{method:'POST',body:{code:$('mfaSetupCode').value}});clearMfaSecrets();state.recoveryCodes=result.recoveryCodes;
     $('mfaSetup').hidden=true;$('mfaChallenge').hidden=true;$('mfaBackup').hidden=false;$('mfaRecoveryList').innerHTML=result.recoveryCodes.map(code=>`<li><code>${esc(code)}</code></li>`).join('');$('mfaHeading').textContent='2단계 인증 설정 완료';$('mfaLead').textContent='복구 코드를 안전한 곳에 보관한 뒤 관리 화면을 열어 주세요.';
-  }catch(error){$('mfaError').textContent=error.message;$('mfaError').hidden=false;}
+  }catch(error){formError('mfaError',error,'mfaSetupCode');}
 });});
 for(const [form,path,input,field]of [['mfaVerifyForm','/mfa/verify','mfaCode','code'],['mfaRecoveryForm','/mfa/recover','mfaRecoveryCode','recoveryCode']])$(form).addEventListener('submit',event=>{event.preventDefault();run(async()=>{
-  try{await api(path,{method:'POST',body:{[field]:$(input).value}});clearMfaSecrets();await session();}catch(error){$('mfaError').textContent=error.message;$('mfaError').hidden=false;}finally{$(input).value='';}
+  try{await api(path,{method:'POST',body:{[field]:$(input).value}});clearMfaSecrets();await session();}catch(error){formError('mfaError',error,input);}finally{$(input).value='';}
 });});
 $('copyRecoveryCodes').addEventListener('click',()=>copyText((state.recoveryCodes??[]).join('\n')));
 $('downloadRecoveryCodes').addEventListener('click',()=>downloadText('materials-admin-recovery.txt',(state.recoveryCodes??[]).join('\n')));
@@ -336,7 +342,7 @@ $('copyGoogleOrigin').addEventListener('click',()=>copyText(location.origin));
 $('googleSettingsForm').addEventListener('submit',event=>{event.preventDefault();run(async()=>{
   $('googleSettingsError').hidden=true;
   try{await api('/admin/google-settings',{method:'POST',body:{clientId:$('googleClientId').value.trim()}});await session();notice('클라이언트 ID를 저장했습니다. 응시자 로그인에서 구글 계정 인증을 확인해 주세요.');}
-  catch(error){if(error.code==='MFA_REQUIRED'||error.status===401)throw error;$('googleSettingsError').textContent=error.message;$('googleSettingsError').hidden=false;}
+  catch(error){if(error.code==='MFA_REQUIRED'||error.status===401)throw error;formError('googleSettingsError',error,'googleClientId');}
 });});
 $('replaceMfaForm').addEventListener('submit',event=>{event.preventDefault();run(async()=>{
   const password=$('mfaChangePassword').value;$('mfaChangePassword').value='';showEnrollment(await api('/mfa/enroll',{method:'POST',body:{password}}),true);

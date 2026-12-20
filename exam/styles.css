@@ -61,3 +61,18 @@
 
 /* The official Google button owns its branding; all surrounding UI keeps the exam theme. */
 .exam-page .google-button{width:100%;max-width:100%;min-height:44px;margin:20px 0;min-width:0;overflow:hidden}.exam-page .google-button:focus-within{outline:2px solid var(--ml-accent);outline-offset:3px}.exam-page .google-button[aria-busy=true]{pointer-events:none;opacity:.65}.exam-page .google-status{color:var(--ml-muted);font-size:16px;line-height:1.8;overflow-wrap:anywhere}.exam-page .google-account-label{color:var(--ml-muted);font-size:14px;overflow-wrap:anywhere}.exam-page #studentProfile{overflow-wrap:anywhere}.exam-page #googleSettingsForm>.primary{margin-top:20px}
+
+/* Mobile account setup follows the same touch and safe-area rules as the exam. */
+.exam-page .field-error{overflow-wrap:anywhere;scroll-margin-block:20px}
+.exam-page .field-error:focus{outline:2px solid var(--exam-error);outline-offset:5px;border-radius:3px}
+.exam-page .mfa-qr{height:auto;aspect-ratio:1}
+.exam-page #googleSettingsPanel .form-help a{display:inline-flex;align-items:center;min-height:44px;padding-block:8px}
+@media(max-width:700px),(max-width:1000px) and (pointer:coarse),(max-width:1000px) and (max-height:500px){
+  .exam-page .narrow{margin:24px auto}.exam-page #mfaView .panel,.exam-page .account-security,.exam-page .account-management{padding:20px}
+  .exam-page #mfaView button,.exam-page #googleSettingsPanel button,.exam-page .roster-form>button,.exam-page #replaceMfaForm>button{width:100%;white-space:normal}
+  .exam-page #mfaView .button-group{flex-wrap:wrap}.exam-page #mfaView .button-group>button{flex:1 1 160px}
+  .exam-page .roster-section .search-label{width:100%}.exam-page .roster-section .search-label input{display:block;width:100%;max-width:none;margin:8px 0 0}
+  .exam-page .admin-record{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:16px}
+  .exam-page .retake-panel form{display:grid;grid-template-columns:minmax(0,1fr)}
+  .exam-page footer{padding-right:max(20px,env(safe-area-inset-right,0px));padding-left:max(20px,env(safe-area-inset-left,0px))}
+}
