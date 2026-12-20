@@ -1,3 +1,7 @@
+# 현재 작업 — 응시자 계정·관리자 인증
+
+학번/응시자 ID와 개인 비밀번호, 관리자 OTP, 명단·임시 비밀번호 관리로 변경했다. 기존 학번·이름 입장과 검토용 자동 가입은 폐기했다. 상세는 [ACCOUNT-IDENTITY.md](ACCOUNT-IDENTITY.md), 검증은 ACCOUNT-VALIDATION.json, 개인 미리보기 적용 여부는 PREVIEW-SOURCE.json을 따른다. 아래는 이전 단계의 기록이다. main 병합·GitHub Pages 공개 배포는 하지 않는다.
+
 # 시험 기능 검토 작업
 
 모바일 반영 완료: 실행 소스 `625147d`, 개인 Site `1af8132` 게시 성공. 이 구현 커밋의 시험 CI와 정적 사이트 CI도 통과했다. CI는 표준 브라우저 의존성 설치로 Chromium/WebKit 검사를 실행했다. 기존 문제은행 v2와 적용 SQL은 그대로이며 main 병합·GitHub Pages 공개 배포는 하지 않았다.
