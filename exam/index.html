@@ -36,32 +36,16 @@
         <p class="login-result-note">제출한 뒤 점수와 오답 해설을 확인할 수 있습니다.</p>
       </div>
       <div class="panel login-panel">
-        <div class="entry-links"><a id="studentEntryLink" href="?view=student">학생 시험</a><a id="professorEntryLink" href="?view=professor">교수님 검토</a></div>
-        <p class="eyebrow">PARTICIPANT</p><h2 id="entryHeading">시험 입장</h2>
-        <p id="entryLead" class="muted">등록된 학번과 이름을 입력해 주세요.</p>
-        <p id="entryPath" class="entry-path">응시 정보 입력 → 시험 안내 → 15문항 풀이 → 결과 확인</p>
-        <button id="demoEntry" class="secondary full" type="button" hidden>예시 학생으로 시험 체험</button>
-        <form id="entryForm" class="entry-form">
-          <label for="studentCode">학번</label>
-          <input id="studentCode" name="student-code" autocomplete="off" required maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
-          <label for="studentName">이름</label>
-          <input id="studentName" name="student-name" autocomplete="name" required maxlength="80" autocorrect="off" spellcheck="false" enterkeyhint="go">
-          <p id="entryError" class="field-error" role="alert" hidden></p>
-          <button type="submit" class="primary full">시험 입장</button>
+        <div class="entry-links"><a id="studentEntryLink" href="?view=student">응시자 로그인</a><a id="adminEntryLink" href="?view=admin">관리자 로그인</a></div>
+        <p class="eyebrow">ACCOUNT</p><h2 id="entryHeading">응시자 로그인</h2>
+        <p id="entryLead" class="muted">등록된 학번/응시자 ID와 개인 비밀번호를 입력해 주세요.</p>
+        <p id="entryPath" class="entry-path">로그인 → 이름·ID 확인 → 시험 시작 → 결과 확인</p>
+        <form id="loginForm">
+          <label id="loginIdLabel" for="loginId">학번/응시자 ID</label><input id="loginId" name="username" autocomplete="username" required maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
+          <label for="loginPassword">비밀번호</label><div class="password-input"><input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="128" enterkeyhint="go"><button id="showPassword" type="button" aria-pressed="false" aria-label="비밀번호 표시">보기</button></div>
+          <p id="loginError" class="field-error" role="alert" hidden></p><button type="submit" class="primary full">로그인</button>
         </form>
-        <p id="entryHelp" class="form-help">학번·이름 확인은 비밀번호를 이용한 본인 인증과 다릅니다. 결과는 응시한 브라우저에서 확인할 수 있습니다.</p>
-        <details id="passwordLoginDetails" class="password-login-details">
-          <summary>교수님 검토 · 관리자 로그인</summary>
-          <form id="loginForm">
-        <p class="form-help">관리자 또는 검토용으로 발급받은 계정만 사용합니다.</p>
-        <label for="loginId">아이디</label>
-        <input id="loginId" name="username" autocomplete="username" required maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
-        <label for="loginPassword">비밀번호</label>
-        <div class="password-input"><input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="128" enterkeyhint="go"><button id="showPassword" type="button" aria-pressed="false" aria-label="비밀번호 표시">보기</button></div>
-        <p id="loginError" class="field-error" role="alert" hidden></p>
-        <button type="submit" class="primary full">로그인</button>
-          </form>
-        </details>
+        <p id="loginHelp" class="form-help">첫 로그인에는 관리자가 발급한 임시 비밀번호를 사용합니다. 이름은 등록 명단에서 불러오며, 비밀번호 분실 시 관리자에게 재발급을 요청해 주세요.</p>
       </div>
     </section>
     <section id="passwordView" class="narrow" hidden>
@@ -74,6 +58,22 @@
         <p id="passwordError" class="field-error" role="alert" hidden></p><button type="submit" class="primary">변경하고 계속</button>
       </form>
     </section>
+    <section id="mfaView" class="narrow" hidden>
+      <p class="eyebrow">ADMINISTRATOR / SECURITY</p><h1 id="mfaHeading">관리자 2단계 인증</h1><p id="mfaLead" class="muted"></p>
+      <div id="mfaSetup" class="panel" hidden>
+        <p>무료 OTP 인증 앱에 설정 키를 등록해 주세요. 같은 휴대폰에서 진행 중이면 설정 키를 복사해 인증 앱에 붙여넣을 수 있습니다.</p>
+        <button id="beginMfaSetup" class="primary">설정 키 받기</button>
+        <div id="mfaEnrollment" hidden><img id="mfaQr" class="mfa-qr" alt="인증 앱 등록용 QR 코드"><p class="form-help">설정 키는 다른 사람에게 전달하지 마세요.</p><code id="mfaSecret" class="mfa-secret"></code><button id="copyMfaSecret">설정 키 복사</button>
+          <form id="mfaConfirmForm"><label for="mfaSetupCode">인증 앱의 6자리 코드</label><input id="mfaSetupCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required enterkeyhint="go"><button type="submit" class="primary full">코드 확인·인증 설정 완료</button></form>
+        </div><button id="cancelMfaSetup" class="secondary" hidden>관리 화면으로 돌아가기</button>
+      </div>
+      <div id="mfaChallenge" class="panel" hidden>
+        <form id="mfaVerifyForm"><label for="mfaCode">인증 앱의 6자리 코드</label><input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required enterkeyhint="go"><button type="submit" class="primary full">인증하고 관리 화면 열기</button></form>
+        <details class="password-login-details"><summary>인증 앱 대신 복구 코드 사용</summary><form id="mfaRecoveryForm"><label for="mfaRecoveryCode">보관한 복구 코드</label><input id="mfaRecoveryCode" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="40"><button type="submit" class="full">복구 코드로 인증</button></form></details>
+      </div>
+      <div id="mfaBackup" class="panel" hidden><h2>복구 코드를 보관해 주세요</h2><p>이 코드는 지금 한 번만 표시합니다. 휴대폰을 사용할 수 없을 때 코드 하나를 한 번씩 사용할 수 있습니다.</p><ul id="mfaRecoveryList" class="mfa-codes"></ul><div class="button-group"><button id="copyRecoveryCodes">복구 코드 복사</button><button id="downloadRecoveryCodes">파일로 보관</button></div><button id="finishMfaSetup" class="primary full">복구 코드를 보관하고 관리 화면 열기</button></div>
+      <p id="mfaError" class="field-error" role="alert" hidden></p>
+    </section>
     <section id="overviewView" hidden>
       <div class="page-heading"><p class="eyebrow">CONCEPT CHECK / 6 THEMES</p><h1>기능성재료 개념 이해 시험</h1><p class="lead">원자와 결합에서 기공과 흡착까지, 배운 원리를 연결해 봅니다.</p></div>
       <div class="overview-layout">
@@ -84,7 +84,7 @@
           <li><strong>제출 후 점수와 해설</strong><span>선택한 답과 정답, 틀린 이유를 결과 화면에서 확인합니다.</span></li>
         </ul><h3>출제 범위</h3><div id="themeList" class="theme-tags"></div></div>
         <div class="overview-side">
-          <div class="panel"><h2>시험 입장 준비</h2><p id="studentProfile"></p><p id="examReadyNote" class="exam-ready" role="status"></p><p id="attemptAvailability" class="muted"></p><p id="startRuleSummary" class="form-help start-rule"></p><button id="startButton" class="primary full" aria-describedby="examReadyNote attemptAvailability startRuleSummary">시험 시작</button><button id="restartReview" class="secondary full review-restart" hidden>현재 검토 시험을 처음부터 다시 시작</button><p id="sessionNote" class="form-help" hidden>이 브라우저의 응시 세션에서만 답안과 결과를 열 수 있습니다. 브라우저를 바꾸거나 쿠키를 지우면 교수님께 문의해 주세요.</p></div>
+          <div class="panel"><h2>시험 입장 준비</h2><p id="studentProfile"></p><p id="examReadyNote" class="exam-ready" role="status"></p><p id="attemptAvailability" class="muted"></p><p id="startRuleSummary" class="form-help start-rule"></p><button id="startButton" class="primary full" aria-describedby="examReadyNote attemptAvailability startRuleSummary">시험 시작</button><button id="restartReview" class="secondary full review-restart" hidden>현재 검토 시험을 처음부터 다시 시작</button><p id="sessionNote" class="form-help" hidden>등록된 이름·ID를 확인한 뒤 시작해 주세요. 답안과 결과는 로그인한 본인 계정에 연결됩니다.</p></div>
           <div class="panel departure-rule"><h2>시험 중 화면 이동</h2><p id="departureRuleText"></p><p class="muted">알림 등에 의한 일시적인 포커스 손실은 구분합니다. 다른 프로그램·기기 사용을 완전히 차단하는 기능은 아닙니다.</p></div>
         </div>
       </div>
@@ -111,14 +111,23 @@
       <div id="answerReview"></div><button id="resultBack" class="secondary">시험 안내로</button>
     </section>
     <section id="adminView" hidden>
-      <div class="page-heading admin-heading"><div><p class="eyebrow">PROFESSOR / EXAM MANAGEMENT</p><h1>시험 관리</h1><p class="muted">담당 수업의 응시 결과와 화면 이탈 기록을 확인합니다.</p></div><div class="button-group"><button id="openQuestionReview" class="primary">15문항 검토</button><button id="refreshAdmin">새로고침</button></div></div>
+      <div class="page-heading admin-heading"><div><p class="eyebrow">ADMINISTRATOR / EXAM MANAGEMENT</p><h1>시험 관리</h1><p class="muted">담당 시험 그룹의 응시 결과와 화면 이탈 기록을 확인합니다.</p></div><div class="button-group"><button id="openQuestionReview" class="primary">15문항 검토</button><button id="refreshAdmin">새로고침</button></div></div>
       <div id="adminStats" class="admin-stats"></div>
-      <div class="result-toolbar"><h2>학생별 응시 기록</h2><label class="search-label">학생 검색<input id="studentSearch" type="search" placeholder="이름 또는 학번" autocomplete="off"></label></div>
+      <details class="panel account-management" id="accountManagement"><summary>응시자 명단·임시 비밀번호 관리</summary>
+        <p class="form-help">등록된 응시자만 로그인할 수 있습니다. 임시 비밀번호는 발급 직후 한 번만 표시하며 7일 안에 첫 로그인을 해야 합니다.</p>
+        <form id="addStudentForm" class="roster-form"><label for="newStudentCode">학번/응시자 ID</label><input id="newStudentCode" required maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false"><label for="newStudentName">이름</label><input id="newStudentName" required maxlength="80" autocomplete="off"><button type="submit" class="primary">응시자 등록·임시 비밀번호 발급</button></form>
+        <details class="csv-help"><summary>CSV로 여러 명 등록</summary><p>엑셀에서 <code>학번,이름</code> 두 열로 작성해 UTF-8 CSV로 저장합니다. 한 번에 최대 100명이며, 이미 등록된 ID의 비밀번호는 변경하지 않습니다.</p><button id="downloadRosterTemplate">CSV 예시 받기</button><form id="importRosterForm"><label for="rosterFile">CSV 파일</label><input id="rosterFile" type="file" accept=".csv,text/csv" required><button type="submit" class="primary">명단 등록 시작</button></form><p id="rosterProgress" role="status" aria-live="polite"></p></details>
+      </details>
+      <section id="issuedCredentials" class="panel issued-credentials" hidden><h2>발급된 임시 비밀번호</h2><p>이 화면을 닫거나 새로고침하면 다시 조회할 수 없습니다. 필요한 정보만 각 응시자에게 개별 전달해 주세요.</p><div id="credentialList"></div><div class="button-group"><button id="downloadCredentials">발급 정보 CSV 저장</button><button id="clearCredentials">표시 지우기</button></div></section>
+      <section class="roster-section"><div class="result-toolbar"><h2>등록된 응시자</h2><label class="search-label">응시자 검색<input id="studentSearch" type="search" placeholder="이름 또는 학번" autocomplete="off"></label></div><div id="studentAccounts"></div></section>
+      <details class="panel account-security"><summary>관리자 인증 기기 변경</summary><p class="form-help">현재 비밀번호를 확인한 뒤 새 인증 앱을 등록합니다. 새 설정을 완료하기 전까지 기존 인증은 유지합니다.</p><form id="replaceMfaForm"><label for="mfaChangePassword">현재 비밀번호</label><input id="mfaChangePassword" type="password" autocomplete="current-password" required maxlength="128"><button type="submit">새 인증 앱 설정</button></form></details>
+
+      <div class="result-toolbar"><h2>응시자별 응시 기록</h2></div>
       <div id="adminAttempts" class="admin-attempts"></div>
-      <details class="retake-panel"><summary>재응시 허용</summary><p class="muted">진행 중인 시험이 있다면 저장된 답안으로 종료하고, 기록을 보존한 채 새 응시 기회를 1회 추가합니다.</p><form id="retakeForm"><label for="retakeStudent">학생</label><select id="retakeStudent" required></select><button type="submit">새 응시 1회 허용</button></form></details>
+      <details class="retake-panel"><summary>재응시 허용</summary><p class="muted">진행 중인 시험이 있다면 저장된 답안으로 종료하고, 기록을 보존한 채 새 응시 기회를 1회 추가합니다.</p><form id="retakeForm"><label for="retakeStudent">응시자</label><select id="retakeStudent" required></select><button type="submit">새 응시 1회 허용</button></form></details>
     </section>
     <section id="questionReviewView" hidden>
-      <div class="page-heading"><p class="eyebrow">PROFESSOR / QUESTION REVIEW</p><h1>시험 문항 검토</h1><p id="questionReviewContext" class="muted"></p></div>
+      <div class="page-heading"><p class="eyebrow">ADMINISTRATOR / QUESTION REVIEW</p><h1>시험 문항 검토</h1><p id="questionReviewContext" class="muted"></p></div>
       <div class="result-toolbar"><p class="muted">문항은행 순서입니다. 실제 응시에서는 문항·보기 순서가 섞입니다.</p><div class="button-group"><button id="toggleQuestionAnswers" aria-pressed="false">정답·해설 보기</button><button id="questionReviewBack">시험 관리로</button></div></div>
       <div id="questionReviewList"></div>
     </section>

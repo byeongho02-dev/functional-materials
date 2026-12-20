@@ -5,8 +5,15 @@ const fits=async page=>{
   expect(width.document).toBeLessThanOrEqual(size.width+1);expect(width.layout).toBeLessThanOrEqual(size.width+1);
 };
 async function api(page,path,method='GET',body){return page.evaluate(async({path,method,body})=>{const response=await fetch('/api/exam'+path,{method,headers:{'X-Exam-Client':'1','Content-Type':'application/json'},...(method==='GET'?{}:{body:JSON.stringify(body??{})})});return {status:response.status,body:await response.json()};},{path,method,body});}
+let apiRecovery=0,uiRecovery=0;
+const recovery=(scope,index)=>scope.padEnd(8,'X')+index.toString(16).toUpperCase().padStart(12,'0');
+async function createStudent(page,info,name){
+  const context=await page.context().browser().newContext(),request=context.request,base='http://127.0.0.1:4182';
+  const post=async(path,data)=>{const response=await request.post(base+'/api/exam'+path,{headers:{Origin:base,'X-Exam-Client':'1'},data});expect(response.status()).toBeLessThan(300);return response.json();};
+  try{await post('/login',{loginId:'professor-test',password:'TeacherTest!2026',audience:'admin'});await post('/mfa/recover',{recoveryCode:recovery(info.project.name==='iphone-webkit'?'MOBIPHAP':'MOBANDAP',apiRecovery++)});const id=`M-${info.project.name}-${++serial}`,result=await post('/admin/students',{studentCode:id,name});return {id,password:result.temporaryPassword};}finally{await context.close();}
+}
 async function enter(page,info,name='모바일 검증'){
-  await page.goto('/exam/?view=student');await page.locator('#studentCode').tap();await page.locator('#studentCode').fill(`M-${info.project.name}-${++serial}`);await page.locator('#studentName').fill(name);await page.getByRole('button',{name:'시험 입장',exact:true}).tap();await expect(page.locator('#overviewView')).toBeVisible();
+  const user=await createStudent(page,info,name);await page.goto('http://127.0.0.1:4182/exam/?view=student');await page.locator('#loginId').fill(user.id);await page.locator('#loginPassword').fill(user.password);await page.locator('#loginForm button[type=submit]').click();await expect(page.locator('#passwordView')).toBeVisible();await page.locator('#currentPassword').fill(user.password);await page.locator('#newPassword').fill('MobileChanged!2026');await page.locator('#confirmPassword').fill('MobileChanged!2026');await page.locator('#passwordForm button').click();await expect(page.locator('#overviewView')).toBeVisible();
 }
 async function start(page,info){await enter(page,info);await page.locator('#startButton').tap();await expect(page.locator('#attemptView')).toBeVisible();}
 async function toolbarFits(page){
@@ -17,13 +24,13 @@ async function toolbarFits(page){
   }
 }
 
-test('mobile entrance puts the form first and the keyboard Next key moves to the name',async({page},info)=>{
-  await page.goto('/exam/?view=student');await expect(page.locator('#loginView')).toBeVisible();
+test('mobile entrance puts the form first and the keyboard Next key moves to the password',async({page},info)=>{
+  const user=await createStudent(page,info,'키보드 확인');await page.goto('/exam/?view=student');await expect(page.locator('#loginView')).toBeVisible();
   const panel=await page.locator('.login-panel').boundingBox(),story=await page.locator('.login-story').boundingBox();expect(panel.y).toBeLessThan(story.y);
-  expect(await page.locator('#studentCode').evaluate(node=>parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(16);
-  await page.locator('#studentCode').tap();await page.locator('#studentCode').fill(`M-${info.project.name}-${++serial}`);await page.locator('#studentCode').press('Enter');await expect(page.locator('#studentName')).toBeFocused();await expect(page.locator('#overviewView')).toBeHidden();
-  await page.locator('#studentName').fill('키보드 확인');await page.locator('#studentName').press('Enter');await expect(page.locator('#overviewView')).toBeVisible();
-  const button=await page.locator('#startButton').boundingBox(),instructions=await page.locator('.rule-list').boundingBox();expect(button.y).toBeLessThan(instructions.y);await expect(page.locator('#startRuleSummary')).toContainText('3회');await fits(page);
+  expect(await page.locator('#loginId').evaluate(node=>parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(16);
+  await page.locator('#loginId').tap();await page.locator('#loginId').fill(user.id);await page.locator('#loginId').press('Enter');await expect(page.locator('#loginPassword')).toBeFocused();await expect(page.locator('#overviewView')).toBeHidden();await page.locator('#loginPassword').fill(user.password);await page.locator('#loginPassword').press('Enter');await expect(page.locator('#passwordView')).toBeVisible();
+  await page.locator('#currentPassword').fill(user.password);await page.locator('#currentPassword').press('Enter');await expect(page.locator('#newPassword')).toBeFocused();await page.locator('#newPassword').fill('MobileChanged!2026');await page.locator('#newPassword').press('Enter');await expect(page.locator('#confirmPassword')).toBeFocused();await page.locator('#confirmPassword').fill('MobileChanged!2026');await page.locator('#confirmPassword').press('Enter');await expect(page.locator('#overviewView')).toBeVisible();
+  await expect(page.locator('#studentProfile')).toContainText('키보드 확인');const button=await page.locator('#startButton').boundingBox(),instructions=await page.locator('.rule-list').boundingBox();expect(button.y).toBeLessThan(instructions.y);await expect(page.locator('#startRuleSummary')).toContainText('3회');await fits(page);
 });
 
 test('320px, long participant names and larger text remain readable',async({page},info)=>{
@@ -59,7 +66,7 @@ test('a short landscape screen can scroll the submission dialog and reach its bu
   await page.locator('#resultBack').tap();await expect(page.locator('#overviewView')).toBeVisible();expect(await page.evaluate(()=>scrollY)).toBe(0);
 });
 
-test('an 86.7-point result, explanations and professor review fit a small touch screen',async({page},info)=>{
+test('an 86.7-point result, explanations and administrator review fit a small touch screen',async({page},info)=>{
   await start(page,info);const bank=(await import('../fixture.mjs')).testBank;
   const overview=(await api(page,'/overview')).body,row=(await api(page,'/attempts/'+overview.current)).body;
   for(let index=0;index<14;index++){
@@ -69,7 +76,7 @@ test('an 86.7-point result, explanations and professor review fit a small touch 
   }
   await expect(page.locator('#saveStatus')).toHaveText('저장됨');await page.locator('#questionOverviewButton').tap();await page.locator('#submitButton').tap();await expect(page.locator('#dialogMessage')).toContainText('1문항');await page.locator('#dialogConfirm').tap();await expect(page.locator('#resultView')).toBeVisible();
   await page.setViewportSize({width:320,height:568});await expect(page.locator('#scoreSummary .score-item strong').first()).toHaveText('86.7');await fits(page);await page.locator('#allAnswers').tap();await expect(page.locator('#answerReview .review-question')).toHaveCount(15);
-  await page.locator('#logoutButton').tap();await page.goto('/exam/?view=professor');await page.locator('#loginId').fill('professor-test');await page.locator('#loginId').press('Enter');await expect(page.locator('#loginPassword')).toBeFocused();await page.locator('#loginPassword').fill('TeacherTest!2026');await page.locator('#loginPassword').press('Enter');await expect(page.locator('#adminView')).toBeVisible();await fits(page);
+  await page.locator('#logoutButton').tap();await page.goto('/exam/?view=admin');await page.locator('#loginId').fill('professor-test');await page.locator('#loginId').press('Enter');await expect(page.locator('#loginPassword')).toBeFocused();await page.locator('#loginPassword').fill('TeacherTest!2026');await page.locator('#loginPassword').press('Enter');await expect(page.locator('#mfaChallenge')).toBeVisible();await fits(page);await page.locator('#mfaChallenge details summary').tap();await page.locator('#mfaRecoveryCode').fill(recovery(info.project.name==='iphone-webkit'?'MOBIPHUI':'MOBANDUI',uiRecovery++));await page.locator('#mfaRecoveryForm button').tap();await expect(page.locator('#adminView')).toBeVisible();await fits(page);
   await page.locator('#openQuestionReview').tap();await page.locator('#toggleQuestionAnswers').tap();await expect(page.locator('#questionReviewList .feedback')).toHaveCount(15);await fits(page);
 });
 
@@ -84,7 +91,7 @@ test('reconnecting after a revision conflict still requires an explicit answer r
 test('a short landscape viewport with a fine pointer retains the exam controls',async({browser},info)=>{
   const context=await browser.newContext({viewport:{width:932,height:320},isMobile:false,hasTouch:false}),page=await context.newPage();
   try{
-    await page.goto('http://127.0.0.1:4182/exam/?view=student');await page.locator('#studentCode').fill(`FINE-${info.project.name}`);await page.locator('#studentName').fill('가로 화면 검증');await page.getByRole('button',{name:'시험 입장',exact:true}).click();await page.locator('#startButton').click();await expect(page.locator('#attemptView')).toBeVisible();
+    await enter(page,info,'가로 화면 검증');await page.locator('#startButton').click();await expect(page.locator('#attemptView')).toBeVisible();
     expect(await page.evaluate(()=>matchMedia('(pointer:coarse)').matches)).toBe(false);await toolbarFits(page);await fits(page);await page.locator('#nextButton').click();await expect(page.locator('#questionPosition')).toHaveText('02 / 15');
   }finally{await context.close();}
 });
