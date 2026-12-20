@@ -1,0 +1,84 @@
+{
+  "runtime_commit": "b8ec957abf73e21610e42f4e29218138b6317fb9",
+  "unit": {
+    "passed": 65,
+    "failed": 0
+  },
+  "final_google_unit_focus": {
+    "passed": 12,
+    "failed": 0
+  },
+  "google_browser": {
+    "passed": 18,
+    "failed": 0,
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "provider": "synthetic SDK and jose-signed fixture ID tokens"
+  },
+  "final_google_ui_focus": {
+    "passed": 8,
+    "failed": 0
+  },
+  "legacy_browser": {
+    "passed": 23,
+    "failed": 0
+  },
+  "legacy_mobile": {
+    "passed": 16,
+    "failed": 0,
+    "engines": [
+      "chromium",
+      "webkit"
+    ]
+  },
+  "fab_model": {
+    "passed": 74,
+    "failed": 0
+  },
+  "learning_model_command": "passed",
+  "worker": {
+    "compiledWorker": true,
+    "privateMigrationUpgrade": true,
+    "existingBankAndUserIdsPreserved": true,
+    "ownerMfaProtectedSetup": true,
+    "googleModeActivatedFromAdmin": true,
+    "fixedGoogleJwksEndpoint": true,
+    "fixturePublicKeysFetched": 1,
+    "syntheticSignedGoogleTokenOnly": true,
+    "realGoogleAccountVerified": false,
+    "privateBankVersion": "concept-preview-2",
+    "questions": 15,
+    "grade": {
+      "correct": 12,
+      "incorrect": 1,
+      "unanswered": 2,
+      "score": 80
+    },
+    "studentCannotReadKeys": true,
+    "noPasswordIssuedForGoogleAccounts": true,
+    "cspAndPopupPolicy": true
+  },
+  "core_baseline_files": 424,
+  "exact_reviewed_integration_exceptions": 6,
+  "actual_google_client_id_provided": false,
+  "actual_google_account_verified": false,
+  "native_oauth_configuration_pending": true,
+  "physical_device_verified": false,
+  "hosted_browser_login_verified": false,
+  "private_preview_scope": "owner only; pending Google screen and MFA-protected setup; legacy demo kept until owner configures Google",
+  "public_pages_deployed": false,
+  "main_merged": false,
+  "library": {
+    "name": "jose",
+    "version": "6.3.1",
+    "license": "MIT"
+  },
+  "limitations": [
+    "The owner must create their own Google web client and register the exact preview origin.",
+    "Google login proves control of a Google account, not a legal name/student ID or one person per account.",
+    "Synthetic provider test keys/routes are excluded from application/Worker bundles.",
+    "Live authenticated browser QA remains separate from local Node and compiled Worker checks."
+  ]
+}

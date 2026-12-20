@@ -1,3 +1,7 @@
+# 현재 작업 — 응시자 Google 인증
+
+Google Identity Services·jose를 연결하고 관리자는 기존 비밀번호·OTP를 유지한다. 관리자 화면에서 웹 클라이언트 ID를 저장하면 응시자 Google 모드가 활성화되도록 구현했다. Google Cloud의 실제 클라이언트 ID는 아직 없으므로 실제 Google 로그인 성공은 검증하지 않았다. 상세와 설정 안내는 [GOOGLE-SIGNIN.md](GOOGLE-SIGNIN.md), 검증은 GOOGLE-VALIDATION.json, 미리보기 적용 상태는 PREVIEW-SOURCE.json을 따른다. 아래는 이전 작업 기록이며 main 병합·공개 Pages 배포는 보류한다.
+
 # 현재 작업 — 응시자 계정·관리자 인증
 
 학번/응시자 ID와 개인 비밀번호, 관리자 OTP, 명단·임시 비밀번호 관리로 변경했다. 기존 학번·이름 입장과 검토용 자동 가입은 폐기했다. 상세는 [ACCOUNT-IDENTITY.md](ACCOUNT-IDENTITY.md), 검증은 ACCOUNT-VALIDATION.json, 개인 미리보기 적용 여부는 PREVIEW-SOURCE.json을 따른다. 아래는 이전 단계의 기록이다. main 병합·GitHub Pages 공개 배포는 하지 않는다.
