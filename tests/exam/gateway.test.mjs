@@ -64,7 +64,7 @@ test('only an authenticated gateway can supply the visitor address used for rate
 test('real exam service through the gateway retains Google, owner MFA, one attempt and result authorization',async()=>{
  const db=openDatabase(':memory:'),proof=await googleFixture();await importBank(db,testBank);
  const owner=await provisionUser(db,{loginId:'owner',name:'Owner',password:'GatewayFixture!2026',classId:'class-a',role:'admin',mustChangePassword:false});await seedTestMfa(db,owner);
- const options=operatingExamOptions({db,rosterClassId:'class-a',ownerAdminId:owner,mfaEncryptionKey:testMfaKey,googleClientId:googleTestClientId,googleVerifier:proof.verify});
+ const options=operatingExamOptions({db,rosterClassId:'class-a',ownerAdminId:owner,mfaEncryptionKey:testMfaKey,googleClientId:googleTestClientId,googleVerifier:proof.verify},{attempts:'limited'});
  const forward=r=>handleExam(r,options);
  const call=async(path,{method='GET',cookie,body}={})=>{const r=await proxyExam(request(path,{method,headers:cookie?{Cookie:cookie}:{},body:JSON.stringify(body??{})}),env,forward);return {status:r.status,body:await r.json(),cookies:r.headers.getSetCookie()};};
  try{

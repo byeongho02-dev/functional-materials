@@ -149,16 +149,20 @@ async function session(){
 async function overview() {
   const data = await api('/overview');
   state.overview = data;
-  const needsRestart = data.reviewRestartAvailable && (data.blocked || (!data.current && data.remaining < 1));
+  const needsRestart = !data.unlimited&&data.reviewRestartAvailable && (data.blocked || (!data.current && data.remaining < 1));
   $('studentProfile').textContent = `${state.user.name} · ${state.user.email||state.user.studentCode||state.user.loginId}`;
-  $('examReadyNote').textContent = data.exam ? `${data.exam.questionCount}문항 준비 완료 · 초급 ${data.exam.beginner} · 중급 ${data.exam.intermediate}` : '시험 문제를 준비 중입니다. 잠시 후 다시 확인해 주세요.';
-  $('themeList').innerHTML = (data.exam?.themes ?? state.session.themes.map(([id,name]) => ({id,name}))).map(theme => `<span>${esc(theme.name)}${theme.count === undefined ? '' : `<small>${theme.count}문항</small>`}</span>`).join('');
+  $('examReadyNote').textContent = data.exam ? `${data.exam.questionCount}문항 준비 완료 · 초급 ${data.exam.beginner} · 중급 ${data.exam.intermediate}${data.exam.poolSize>data.exam.questionCount?` · 문제은행 ${data.exam.poolSize}문항 중 추첨`:''}` : '시험 문제를 준비 중입니다. 잠시 후 다시 확인해 주세요.';
+  $('themeList').innerHTML = (data.exam?.themes ?? state.session.themes.map(([id,name]) => ({id,name}))).map(theme => `<span>${esc(theme.name)}${theme.countMin===undefined?(theme.count===undefined?'':`<small>${theme.count}문항</small>`):`<small>${theme.countMin}~${theme.countMax}문항</small>`}</span>`).join('');
   $('sessionNote').hidden = false;
+  $('questionPoolRule').hidden=!(data.exam?.poolSize>data.exam?.questionCount);
+  $('questionPoolText').textContent=data.exam?`문제은행 ${data.exam.poolSize}문항에서 6개 테마를 고르게 뽑습니다. 직전 시험 문항을 우선 제외하며, 예전에 풀었던 문항은 나중에 다시 나올 수 있습니다.`:'';
   $('attemptPolicyRule').hidden=Boolean(state.session.review);
-  $('attemptAvailability').textContent = data.blocked ? data.reviewRestartAvailable ? '다른 브라우저의 검토 시험이 있습니다. 새 검토 시험으로 다시 시작할 수 있습니다.' : '다른 브라우저에 진행 중인 시험이 있습니다. 처음 응시한 브라우저를 사용하거나 관리자에게 문의해 주세요.' : data.current ? '진행 중인 시험이 있습니다. 저장된 답안으로 이어갑니다.' : data.remaining > 0 ? `남은 응시 기회 ${data.remaining}회` : data.reviewRestartAvailable ? '이전 기록은 보존돼 있습니다. 새 검토 시험으로 다시 확인하세요.' : '응시 기회를 사용했습니다. 재응시는 관리자가 허용할 수 있습니다.';
+  $('attemptPolicyRule').querySelector('strong').textContent=data.unlimited?'응시 횟수 제한 없음 · 매회 15문항':'계정당 기본 1회 응시 · 재응시는 관리자 승인';
+  $('attemptPolicyRule').querySelector('span').textContent=data.unlimited?'제출한 시험의 답안·점수는 남기고, 새 문제 조합으로 다시 응시할 수 있습니다.':'재응시가 필요하면 관리자에게 요청하세요. 이전 답안과 점수는 보존합니다.';
+  $('attemptAvailability').textContent = data.blocked ? data.reviewRestartAvailable ? '다른 브라우저의 검토 시험이 있습니다. 새 검토 시험으로 다시 시작할 수 있습니다.' : '다른 브라우저에 진행 중인 시험이 있습니다. 처음 응시한 브라우저를 사용하거나 관리자에게 문의해 주세요.' : data.current ? '진행 중인 시험이 있습니다. 저장된 답안으로 이어갑니다.' : data.unlimited?'응시 횟수 제한 없음 · 완료 후 새 15문항으로 다시 시작할 수 있습니다.':data.remaining > 0 ? `남은 응시 기회 ${data.remaining}회` : data.reviewRestartAvailable ? '이전 기록은 보존돼 있습니다. 새 검토 시험으로 다시 확인하세요.' : '응시 기회를 사용했습니다. 재응시는 관리자가 허용할 수 있습니다.';
   $('restartReview').hidden = !data.reviewRestartAvailable || !data.current; $('restartReview').disabled = !data.ready;
-  $('startButton').textContent = needsRestart ? '새 검토 시험 시작' : data.current ? '진행 중인 시험 이어하기' : '시험 시작';
-  $('startButton').disabled = !data.ready || (!needsRestart && (data.blocked || (!data.current && data.remaining < 1)));
+  $('startButton').textContent = needsRestart ? '새 검토 시험 시작' : data.current ? '진행 중인 시험 이어하기' :data.unlimited&&data.results.length?'새 문제로 다시 응시':'시험 시작';
+  $('startButton').disabled = !data.ready || (!needsRestart && (data.blocked || (!data.current && !data.unlimited&&data.remaining < 1)));
   $('startRuleSummary').textContent = `시험 중 탭·앱·창을 벗어난 기록이 ${state.session.policy.departureLimit}회 누적되면 저장된 답안으로 자동 종료됩니다.`;
   $('departureRuleText').textContent = `탭 전환·창 이동 등으로 시험 화면을 벗어나면 경고합니다. ${state.session.policy.departureLimit}회 누적 시 저장된 답안으로 자동 제출하고 종료합니다.${state.session.review ? ' 현재 검토용 기준이며 정식 운영 전 조정할 수 있습니다.' : ''}`;
   $('pastResults').hidden = !data.results.length;
@@ -276,6 +280,7 @@ async function openAdmin() {
   if(!googleConnection.editable)$('googleConnectionStatus').textContent+=' 이 ID는 서버 운영 설정에서 관리합니다.';
   $('adminStats').innerHTML = [['등록', state.admin.students.length], ['종료', completed.length], ['진행', state.admin.attempts.length - completed.length]].map(([label, value]) => `<div class="panel"><span>${label}</span><strong>${value}</strong></div>`).join('');
   $('accountManagement').hidden=state.session.authMode==='google';
+  document.querySelector('.retake-panel').hidden=Boolean(state.session.policy.unlimitedAttempts);
   const candidates=state.admin.students.filter(s=>s.is_active&&(state.session.authMode!=='google'||s.account_type==='google')&&(!state.session.registration?.registeredAccountsOnly||s.self_registered_at||s.account_type==='google'));
   $('retakeStudent').innerHTML = candidates.map(s => `<option value="${esc(s.id)}">${esc(s.display_name)}${s.google_email||s.student_code ? ` · ${esc(s.google_email||s.student_code)}` : ''}</option>`).join('');
   $('retakeForm').querySelector('button').disabled = !candidates.length;

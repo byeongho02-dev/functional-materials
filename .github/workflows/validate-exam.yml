@@ -15,6 +15,8 @@ on:
       - 'scripts/start-google-exam-test-server.mjs'
       - 'scripts/start-registration-exam-test-server.mjs'
       - 'playwright.exam.registration.config.cjs'
+      - 'scripts/start-random-exam-test-server.mjs'
+      - 'playwright.exam.random.config.cjs'
       - 'docs/exam/**'
       - 'index.html'
       - 'package*.json'
@@ -36,6 +38,7 @@ jobs:
       - run: npm run test:exam:browser
       - run: npm run test:exam:google
       - run: npx playwright test --config playwright.exam.registration.config.cjs
+      - run: npx playwright test --config playwright.exam.random.config.cjs
       - run: npx playwright test --config playwright.exam.mobile.config.cjs
       - uses: actions/upload-artifact@v4
         if: always()

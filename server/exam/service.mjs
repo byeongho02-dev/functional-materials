@@ -1,4 +1,4 @@
-import { THEMES, validateBank, snapshotBank, publicAttempt, grade, digest, equalHash } from './domain.mjs';
+import { validateBank,bankInventory,snapshotBank,publicAttempt,grade,digest,equalHash } from './domain.mjs';
 import {requireOwnerAdministrator} from './owner-access.mjs';
 import {resolveGoogleEnvironment} from './google-settings.mjs';
 import {googleAdministratorRoute} from './google-admin.mjs';
@@ -9,6 +9,12 @@ import {registrationRoute} from './registration.mjs';
 
 const API = '/api/exam';
 const SESSION_MS = 8 * 60 * 60 * 1000;
+async function publishedBank(env){
+  // A host-supplied immutable bank stays in the private backend, never the client.
+  if(env.questionBank)return validateBank(env.questionBank);
+  const row=await env.db.prepare('SELECT bank_json FROM exam_banks WHERE active=1').first();
+  return row?validateBank(JSON.parse(row.bank_json)):null;
+}
 export async function provisionUser(db,values){
   const prepared=await prepareUser(db,values);await prepared.statement.run();return prepared.id;
 }
@@ -93,9 +99,8 @@ export async function handleExam(request, env) {
       const accountResponse=await administratorAccountRoute({request,path,user,db,env,now,body});
       if(accountResponse)return accountResponse;
       if (path === '/admin/questions' && request.method === 'GET') {
-        const row = await db.prepare('SELECT bank_json FROM exam_banks WHERE active=1').first();
-        if (!row) fail(503, 'NO_EXAM', '시험 문제를 준비 중입니다.');
-        const bank = validateBank(JSON.parse(row.bank_json));
+        const bank=await publishedBank(env);
+        if (!bank) fail(503, 'NO_EXAM', '시험 문제를 준비 중입니다.');
         return json({ version: bank.version, questions: bank.questions.map(({id,theme,level,concept,prompt,options,correctId,explanation,feedback}) => ({id,theme,level,concept,prompt,options,correctId,explanation,feedback})) });
       }
       if (path === '/admin/overview' && request.method === 'GET') {
@@ -113,6 +118,7 @@ export async function handleExam(request, env) {
       }
       const retakeMatch = path.match(/^\/admin\/students\/([a-f0-9-]+)\/retake$/);
       if (retakeMatch && request.method === 'POST') {
+        if(env.unlimitedAttempts)return json({granted:false,unlimited:true});
         const student = await db.prepare("SELECT id FROM exam_users WHERE id=? AND class_id=? AND role='student'").bind(retakeMatch[1], user.class_id).first();
         if (!student) fail(404, 'NOT_FOUND', '학생을 찾을 수 없습니다.');
         const changes=await db.batch([
@@ -136,14 +142,9 @@ export async function handleExam(request, env) {
     }
     if (path === '/overview' && request.method === 'GET') {
       const { results: rows } = await db.prepare('SELECT * FROM exam_attempts WHERE user_id=? ORDER BY started_at DESC').bind(user.id).all();
-      const active = await db.prepare('SELECT version,bank_json FROM exam_banks WHERE active=1').first();
-      const bank = active ? validateBank(JSON.parse(active.bank_json)) : null;
-      const exam = bank ? { version: bank.version, questionCount: bank.questions.length,
-        beginner: bank.questions.filter(q => q.level === 'beginner').length,
-        intermediate: bank.questions.filter(q => q.level === 'intermediate').length,
-        themes: THEMES.map(([id,name]) => ({ id,name,count:bank.questions.filter(q => q.theme === id).length })) } : null;
+      const bank=await publishedBank(env),exam=bank?bankInventory(bank):null;
       const visible = rows;
-      return json({ ready: Boolean(bank), exam, remaining: Math.max(0, user.allowance - rows.length), reviewRestartAvailable: Boolean(env.review && env.allowReviewRestart && user.class_id === env.rosterClassId),
+      return json({ ready: Boolean(bank), exam,unlimited:Boolean(env.unlimitedAttempts),remaining:env.unlimitedAttempts?null:Math.max(0, user.allowance - rows.length), reviewRestartAvailable: Boolean(env.review && env.allowReviewRestart && user.class_id === env.rosterClassId),
         current: visible.find(r => r.status === 'active')?.id ?? null,
         blocked: false,
         results: visible.filter(r => r.status !== 'active').map(r => ({ id: r.id, closedAt: r.closed_at, score: grade(r).score, status: r.status, reason: r.reason })) });
@@ -153,12 +154,14 @@ export async function handleExam(request, env) {
       if (current) {
         return json(publicAttempt(current));
       }
-      const bankRow = await db.prepare('SELECT * FROM exam_banks WHERE active=1').first();
-      if (!bankRow) fail(503, 'NO_EXAM', '시험 문제를 준비 중입니다.');
-      const bank = snapshotBank(validateBank(JSON.parse(bankRow.bank_json))), id = crypto.randomUUID();
+      const source=await publishedBank(env);
+      if (!source) fail(503, 'NO_EXAM', '시험 문제를 준비 중입니다.');
+      const previous=await db.prepare("SELECT bank_json FROM exam_attempts WHERE user_id=? AND status<>'active' ORDER BY closed_at DESC,rowid DESC LIMIT 1").bind(user.id).first();
+      const excluded=previous?JSON.parse(previous.bank_json).questions.map(q=>q.id):[];
+      const bank = snapshotBank(source,{excludeQuestionIds:excluded}), id = crypto.randomUUID();
       // Conditional INSERT is atomic, including when two windows start at the same time.
-      const inserted = await db.prepare("INSERT OR IGNORE INTO exam_attempts(id,user_id,version,bank_json,started_at,departure_limit,access_session_hash,participant_json,identity_confirmed_at) SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM exam_attempts WHERE user_id=?) < (SELECT allowance FROM exam_users WHERE id=?)")
-        .bind(id, user.id, bank.version, JSON.stringify(bank), now, env.departureLimit ?? 3, null, JSON.stringify({name:user.display_name,studentCode:user.student_code,email:user.google_email??null,entryMethod:user.auth_method,loginId:user.login_id,classId:user.class_id}), now, user.id, user.id).run();
+      const inserted = await db.prepare("INSERT OR IGNORE INTO exam_attempts(id,user_id,version,bank_json,started_at,departure_limit,access_session_hash,participant_json,identity_confirmed_at) SELECT ?,?,?,?,?,?,?,?,? WHERE ?=1 OR (SELECT COUNT(*) FROM exam_attempts WHERE user_id=?) < (SELECT allowance FROM exam_users WHERE id=?)")
+        .bind(id, user.id, bank.version, JSON.stringify(bank), now, env.departureLimit ?? 3, null, JSON.stringify({name:user.display_name,studentCode:user.student_code,email:user.google_email??null,entryMethod:user.auth_method,loginId:user.login_id,classId:user.class_id}), now, Number(Boolean(env.unlimitedAttempts)),user.id, user.id).run();
       const row = await db.prepare("SELECT * FROM exam_attempts WHERE user_id=? AND status='active'").bind(user.id).first();
       if (!inserted.meta.changes && !row) fail(409, 'ATTEMPT_LIMIT', '응시 가능 횟수를 사용했습니다. 관리자에게 재응시를 요청하세요.');
       return json(publicAttempt(row), 201);

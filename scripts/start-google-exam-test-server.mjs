@@ -14,7 +14,7 @@ await importBank(db,testBank);const admin=await provisionUser(db,testUsers[2]);a
 await provisionUser(db,testUsers[0]);
 await provisionUser(db,{loginId:'other-admin-test',password:'OtherAdministrator!2026',name:'다른 관리자 역할',classId:'class-a',role:'admin',mustChangePassword:false});
 await db.prepare('INSERT INTO exam_google_settings(class_id,google_client_id,updated_at,updated_by) VALUES(?,?,?,?)').bind('class-a',googleTestClientId,Date.now(),admin).run();
-const proof=await googleFixture(),server=createExamServer(db,operatingExamOptions({rosterClassId:'class-a',googleVerifier:proof.verify,ownerAdminId:admin,mfaEncryptionKey:testMfaKey},{entry:'google'}));
+const proof=await googleFixture(),server=createExamServer(db,operatingExamOptions({rosterClassId:'class-a',googleVerifier:proof.verify,ownerAdminId:admin,mfaEncryptionKey:testMfaKey},{entry:'google',attempts:'limited'}));
 const application=server.listeners('request')[0];server.removeAllListeners('request');
 server.on('request',async(req,res)=>{
   if(req.url==='/__test__/google-token'&&req.method==='POST'){
