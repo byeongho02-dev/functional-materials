@@ -106,7 +106,8 @@
           <li><strong>통합 15문항 · 4지선다</strong><span>각 문항에서 가장 적절한 답 하나를 선택합니다.</span></li>
           <li><strong>초급~중급 개념 중심</strong><span>복잡한 계산보다 구조·과정·원인과 결과를 묻습니다.</span></li>
           <li><strong>제출 전 답 수정 가능</strong><span>문항 번호로 이동하며 미응답을 확인할 수 있습니다. 시간 제한은 없습니다.</span></li>
-          <li id="attemptPolicyRule" hidden><strong>계정당 기본 1회 응시 · 재응시는 관리자 승인</strong><span>제출하거나 이탈 기준으로 종료되면 같은 계정으로 다시 시작할 수 없습니다. 진행 중인 시험은 저장된 답안으로 이어갑니다.</span></li>
+          <li id="attemptPolicyRule" hidden><strong>응시 횟수 제한 없음 · 매회 15문항</strong><span>제출한 시험의 답안과 점수를 남기고 다시 응시할 수 있습니다.</span></li>
+          <li id="questionPoolRule" hidden><strong>문항 자체를 새로 추첨합니다</strong><span id="questionPoolText"></span></li>
           <li><strong>제출 후 점수와 해설</strong><span>선택한 답과 정답, 틀린 이유를 결과 화면에서 확인합니다.</span></li>
         </ul><h3>출제 범위</h3><div id="themeList" class="theme-tags"></div></div>
         <div class="overview-side">
@@ -137,7 +138,7 @@
       <div id="answerReview"></div><button id="resultBack" class="secondary">시험 안내로</button>
     </section>
     <section id="adminView" hidden>
-      <div class="page-heading admin-heading"><div><p class="eyebrow">ADMINISTRATOR / EXAM MANAGEMENT</p><h1>시험 관리</h1><p class="muted">담당 시험 그룹의 응시 결과와 화면 이탈 기록을 확인합니다.</p></div><div class="button-group"><button id="openQuestionReview" class="primary">15문항 검토</button><button id="refreshAdmin">새로고침</button></div></div>
+      <div class="page-heading admin-heading"><div><p class="eyebrow">ADMINISTRATOR / EXAM MANAGEMENT</p><h1>시험 관리</h1><p class="muted">담당 시험 그룹의 응시 결과와 화면 이탈 기록을 확인합니다.</p></div><div class="button-group"><button id="openQuestionReview" class="primary">문제은행 검토</button><button id="refreshAdmin">새로고침</button></div></div>
       <div id="adminStats" class="admin-stats"></div>
       <details class="panel account-security" id="googleSettingsPanel"><summary>응시자 구글 로그인 연결</summary>
         <p id="googleConnectionStatus" class="form-help"></p>
@@ -168,7 +169,7 @@
     </section>
     <section id="questionReviewView" hidden>
       <div class="page-heading"><p class="eyebrow">ADMINISTRATOR / QUESTION REVIEW</p><h1>시험 문항 검토</h1><p id="questionReviewContext" class="muted"></p></div>
-      <div class="result-toolbar"><p class="muted">문항은행 순서입니다. 실제 응시에서는 문항·보기 순서가 섞입니다.</p><div class="button-group"><button id="toggleQuestionAnswers" aria-pressed="false">정답·해설 보기</button><button id="questionReviewBack">시험 관리로</button></div></div>
+      <div class="result-toolbar"><p class="muted">전체 문제은행을 보여줍니다. 실제 시험은 15문항을 추첨하고 문항·보기 순서를 섞습니다.</p><div class="button-group"><button id="toggleQuestionAnswers" aria-pressed="false">정답·해설 보기</button><button id="questionReviewBack">시험 관리로</button></div></div>
       <div id="questionReviewList"></div>
     </section>
     <noscript><p class="notice">시험을 보려면 JavaScript가 필요합니다. 학습 테마는 상단 링크에서 열 수 있습니다.</p></noscript>

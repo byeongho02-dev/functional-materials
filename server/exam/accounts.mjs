@@ -72,7 +72,7 @@ export async function authenticationRoute(ctx){
     statements.push(db.prepare("INSERT INTO exam_sessions(token_hash,user_id,expires_at,auth_method) VALUES(?,?,?,'password')").bind(await digest(token),found.id,now+SESSION_MS));await db.batch(statements);
     return json({user:safeUser(await annotate(found,db,env,now))},200,{'Set-Cookie':cookie(token,SESSION_MS/1000)});
   }
-  if(path==='/session'&&request.method==='GET')return json({user:safeUser(user),review:Boolean(env.review),themes:THEMES,adminPolicy:{ownerOnly:ownerOnlyEnabled(env)},authMode:studentAuthMode(env),registration:{open:registrationOpen(env),registeredAccountsOnly:Boolean(env.requireSelfRegistration)},google:googlePublicSettings(env),reviewAccess:{openEntry:false,restart:Boolean(env.review&&env.allowReviewRestart)},policy:{departureLimit:env.departureLimit??3,timeLimit:null}});
+  if(path==='/session'&&request.method==='GET')return json({user:safeUser(user),review:Boolean(env.review),themes:THEMES,adminPolicy:{ownerOnly:ownerOnlyEnabled(env)},authMode:studentAuthMode(env),registration:{open:registrationOpen(env),registeredAccountsOnly:Boolean(env.requireSelfRegistration)},google:googlePublicSettings(env),reviewAccess:{openEntry:false,restart:Boolean(env.review&&env.allowReviewRestart)},policy:{departureLimit:env.departureLimit??3,timeLimit:null,unlimitedAttempts:Boolean(env.unlimitedAttempts)}});
   if(!user)return null;
   if(path==='/logout'&&request.method==='POST'){
     await db.prepare('DELETE FROM exam_sessions WHERE token_hash=?').bind(tokenHash).run();return json({loggedOut:true},200,{'Set-Cookie':cookie('',0)});
