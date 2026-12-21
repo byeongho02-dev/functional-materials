@@ -1,0 +1,90 @@
+{
+  "runtime_commit": "0c6cc63958dc88026d08f8c9777d25de1d1496da",
+  "exam_unit": {
+    "passed": 53,
+    "failed": 0
+  },
+  "desktop_browser": {
+    "passed": 23,
+    "failed": 0
+  },
+  "final_admin_focus": {
+    "passed": 4,
+    "failed": 0
+  },
+  "mobile_engines": {
+    "passed": 16,
+    "failed": 0,
+    "projects": [
+      "android-chromium",
+      "iphone-webkit"
+    ]
+  },
+  "actual_private_bank": {
+    "version": "concept-preview-2",
+    "question_layouts": 120,
+    "all_layouts": 148,
+    "page_errors": 0,
+    "engines": [
+      "chromium",
+      "webkit"
+    ]
+  },
+  "worker": {
+    "compiledWorker": true,
+    "orderedUpgrade": true,
+    "oldAppliedMigrationsUnchanged": true,
+    "weakSessionsRevoked": true,
+    "userIdsPreserved": true,
+    "priorBankSnapshotPreserved": true,
+    "studentPasswordChange": true,
+    "administratorMfaEnrollment": true,
+    "localQR": true,
+    "oneUseRecoveryCodes": 10,
+    "rosterCreateAndReset": true,
+    "privateBankVersion": "concept-preview-2",
+    "questions": 15,
+    "grade": {
+      "correct": 12,
+      "incorrect": 1,
+      "unanswered": 2,
+      "score": 80
+    },
+    "studentKeyDenied": true
+  },
+  "fab_model": {
+    "passed": 74,
+    "failed": 0
+  },
+  "learning_model_command": "passed",
+  "baseline_files": 424,
+  "exact_integration_exceptions": 6,
+  "physical_phone_tested": false,
+  "hosted_browser_login_verified": false,
+  "hosted_browser_limit": "Existing managed gateway browser-signature rejection; no bypass attempted. Local browsers and the compiled Worker are tested separately.",
+  "free_dependencies": [
+    {
+      "name": "otpauth",
+      "version": "9.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "qrcode-generator",
+      "version": "2.0.4",
+      "license": "MIT"
+    }
+  ],
+  "sample_credentials_in_public_source": false,
+  "main_merged": false,
+  "github_pages_deployed": false,
+  "private_preview": {
+    "succeeded": true,
+    "version": 20,
+    "source_commit": "91d4b7ce1cd3d1db3cf5679be4d0c69262c24bea",
+    "environment_secret_revision": 1,
+    "owner_only_access_verified": true,
+    "live_migrations_verified": true,
+    "administrator_factor_rows": 0,
+    "student_demo_must_change": true
+  }
+}

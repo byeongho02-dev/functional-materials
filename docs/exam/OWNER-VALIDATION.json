@@ -1,0 +1,64 @@
+{
+  "runtime_commit": "9072a4b5576ac0fdc8b5b81b4d595f6099856018",
+  "unit": {
+    "passed": 70,
+    "failed": 0
+  },
+  "owner_policy_unit": {
+    "passed": 5,
+    "failed": 0
+  },
+  "google_and_owner_browser": {
+    "passed": 20,
+    "failed": 0,
+    "engines": [
+      "chromium",
+      "webkit"
+    ]
+  },
+  "owner_admin_configured_in_runtime_secret": true,
+  "server_requires_password_and_mfa": true,
+  "nonowner_admin_valid_password_denied": true,
+  "old_nonowner_mfa_sessions_denied": true,
+  "student_request_owner_override_denied": true,
+  "unconfigured_strict_mode_fails_closed": true,
+  "student_admin_navigation_hidden": true,
+  "owner_uuid_in_public_configuration": false,
+  "database_migrations_changed": false,
+  "site_audience": "owner only",
+  "google_client_id_pending": true,
+  "actual_hosted_browser_login_verified": false,
+  "public_pages_deployed": false,
+  "main_merged": false,
+  "compiled_worker": {
+    "compiledWorker": true,
+    "ownerAccountPinned": true,
+    "otherAdministratorDenied": true,
+    "privateMigrationUpgrade": true,
+    "existingBankAndUserIdsPreserved": true,
+    "ownerMfaProtectedSetup": true,
+    "googleModeActivatedFromAdmin": true,
+    "fixedGoogleJwksEndpoint": true,
+    "fixturePublicKeysFetched": 1,
+    "syntheticSignedGoogleTokenOnly": true,
+    "realGoogleAccountVerified": false,
+    "privateBankVersion": "concept-preview-2",
+    "questions": 15,
+    "grade": {
+      "correct": 12,
+      "incorrect": 1,
+      "unanswered": 2,
+      "score": 80
+    },
+    "studentCannotReadKeys": true,
+    "noPasswordIssuedForGoogleAccounts": true,
+    "cspAndPopupPolicy": true
+  },
+  "private_preview": {
+    "version": 22,
+    "source_commit": "c841d7ae9563d5d1fe63aba9b62d00895899492f",
+    "succeeded": true,
+    "environment_secret_revision": 2,
+    "site_audience_unchanged": "owner only"
+  }
+}

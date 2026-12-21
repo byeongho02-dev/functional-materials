@@ -1,0 +1,42 @@
+name: Validate exam module
+on:
+  pull_request:
+    paths:
+      - 'exam/**'
+      - 'server/exam/**'
+      - 'tests/exam/**'
+      - 'tests/approved-exam.cjs'
+      - 'tests/approved-research-foundation.cjs'
+      - 'tests/fab3d/preservation.test.mjs'
+      - 'scripts/start-exam-test-server.mjs'
+      - 'playwright.exam.config.cjs'
+      - 'playwright.exam.mobile.config.cjs'
+      - 'playwright.exam.google.config.cjs'
+      - 'scripts/start-google-exam-test-server.mjs'
+      - 'docs/exam/**'
+      - 'index.html'
+      - 'package*.json'
+      - '.github/workflows/validate-exam.yml'
+permissions:
+  contents: read
+jobs:
+  exam:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:exam
+      - run: npm run test:exam:browser
+      - run: npm run test:exam:google
+      - run: npx playwright test --config playwright.exam.mobile.config.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exam-browser-evidence
+          path: test-results/
+          retention-days: 14

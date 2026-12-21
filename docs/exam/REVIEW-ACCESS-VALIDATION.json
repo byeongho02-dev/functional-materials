@@ -1,0 +1,120 @@
+{
+  "runtime_commit": "df2040697cb330070b881bca15d96ef422b448b6",
+  "site_source_commit": "5d1de6ab4914a4c2f1661d49a4e65da45100b6b3",
+  "tests": {
+    "model": {
+      "passed": 38,
+      "failed": 0
+    },
+    "browser": {
+      "passed": 20,
+      "failed": 0
+    },
+    "actual_private_bank_browser": {
+      "checks": [
+        {
+          "view": "student-entry",
+          "width": 1440,
+          "fits": true
+        },
+        {
+          "view": "professor-entry",
+          "width": 1440,
+          "fits": true
+        },
+        {
+          "view": "student-entry",
+          "width": 390,
+          "fits": true
+        },
+        {
+          "view": "professor-entry",
+          "width": 390,
+          "fits": true
+        },
+        {
+          "view": "student-entry",
+          "width": 360,
+          "fits": true
+        },
+        {
+          "view": "professor-entry",
+          "width": 360,
+          "fits": true
+        },
+        {
+          "view": "professor-questions",
+          "width": 1440,
+          "fits": true
+        },
+        {
+          "view": "professor-questions",
+          "width": 390,
+          "fits": true
+        },
+        {
+          "view": "professor-questions",
+          "width": 360,
+          "fits": true
+        },
+        {
+          "view": "actual-attempt",
+          "width": 1440,
+          "fits": true
+        },
+        {
+          "view": "actual-attempt",
+          "width": 390,
+          "fits": true
+        },
+        {
+          "view": "actual-attempt",
+          "width": 360,
+          "fits": true
+        },
+        {
+          "view": "actual-result",
+          "width": 1440,
+          "fits": true
+        },
+        {
+          "view": "actual-result",
+          "width": 390,
+          "fits": true
+        },
+        {
+          "view": "actual-result",
+          "width": 360,
+          "fits": true
+        }
+      ],
+      "pageErrors": [],
+      "actualPrivateBank": true,
+      "professorReviewQuestions": 15,
+      "professorLogin": true,
+      "logoutCleared": true,
+      "studentDemoEntry": true,
+      "reviewRestart": true,
+      "submitted": true
+    }
+  },
+  "preservation": {
+    "baseline_files": 424,
+    "learning_models_changed": false,
+    "ale_changed": false,
+    "applied_migrations_changed": false
+  },
+  "private_publication": {
+    "id": "appgdep_6b265e2872648191a5a594093761d584",
+    "status": "succeeded",
+    "audience": "owner-only"
+  },
+  "hosted_validation": {
+    "prior_student_entry_status": 200,
+    "prior_professor_login_status": 200,
+    "authenticated_automated_get": "blocked by gateway browser_signature_banned (1010); no bypass attempted",
+    "full_hosted_browser_flow_claimed": false
+  },
+  "public_github_pages_deployed": false,
+  "main_merged": false
+}
