@@ -20,7 +20,7 @@ test('home keeps exactly six themes and opens the exam entrance at upper left',a
   await link.click();await expect(page.locator('#loginView')).toBeVisible();await noOverflow(page);
 });
 test('GitHub Pages opens the existing exam server without requesting an unavailable Pages API',async({page})=>{
-  const pages='https://byeongho02-dev.github.io/functional-materials',host='https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site';let pagesApiCalls=0;
+  const pages='https://byeongho02-dev.github.io/functional-materials',host='https://materials-exam-live-bh02.elatedbroth4.chatgpt.site';let pagesApiCalls=0;
   await page.route('https://byeongho02-dev.github.io/**',async route=>{
     const pathname=new URL(route.request().url()).pathname;
     if(pathname.startsWith('/api/exam'))pagesApiCalls++;

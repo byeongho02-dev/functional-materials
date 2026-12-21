@@ -7,7 +7,7 @@
 1. Google Cloud에서 프로젝트를 선택하고 Google Auth Platform의 브랜딩·대상을 설정한다. 개인 Gmail로 검토할 경우 외부 앱으로 설정하고 필요한 테스트 사용자를 등록한다.
 2. 클라이언트 종류를 **웹 애플리케이션**으로 선택한다. 승인된 JavaScript 원본에 아래 주소를 등록한다. `/exam/` 경로는 넣지 않는다.
 
-   `https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site`
+   `https://materials-exam-live-bh02.elatedbroth4.chatgpt.site`
 
 3. 관리자 입구 `/exam/?view=admin&setup=google`에서 비밀번호와 OTP로 인증한다. **응시자 구글 로그인 연결**에 발급된 `.apps.googleusercontent.com` 클라이언트 ID를 붙여넣고 저장한다.
 4. 응시자 입구 `/exam/?view=student`에서 실제 Google 계정 인증을 확인한다. 해당 브라우저의 로그인 계정이 전환되므로 관리자 검토를 계속하려면 응시자 테스트를 별도 브라우저 프로필/시크릿 창에서 진행할 수 있다.

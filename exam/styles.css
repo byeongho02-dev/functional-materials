@@ -61,9 +61,11 @@
 
 /* The official Google button owns its branding; all surrounding UI keeps the exam theme. */
 .exam-page .google-button{width:100%;max-width:100%;min-height:44px;margin:20px 0;min-width:0;overflow:hidden}.exam-page .google-button:focus-within{outline:2px solid var(--ml-accent);outline-offset:3px}.exam-page .google-button[aria-busy=true]{pointer-events:none;opacity:.65}.exam-page .google-status{color:var(--ml-muted);font-size:16px;line-height:1.8;overflow-wrap:anywhere}.exam-page .google-account-label{color:var(--ml-muted);font-size:14px;overflow-wrap:anywhere}.exam-page #studentProfile{overflow-wrap:anywhere}.exam-page #googleSettingsForm>.primary{margin-top:20px}
+.exam-page .registration-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0}.exam-page .registration-actions button{min-height:44px;white-space:normal;font-size:15px}.exam-page .registration-actions [aria-pressed=true]{border-color:var(--ml-accent);color:var(--ml-accent)}.exam-page .registration-confirm{min-height:44px;display:flex;align-items:flex-start;gap:10px;margin:20px 0;font-size:14px;line-height:1.7;cursor:pointer}.exam-page .registration-confirm input{width:20px;height:20px;flex:0 0 20px;margin-top:3px;accent-color:var(--ml-accent)}.exam-page #registrationForm .form-help{margin-top:8px}.exam-page #registrationForm .primary{margin-top:16px}.exam-page #registrationError{margin-bottom:16px}
 
 /* Mobile account setup follows the same touch and safe-area rules as the exam. */
 .exam-page .field-error{overflow-wrap:anywhere;scroll-margin-block:20px}
+.exam-page .google-setup-steps{padding-left:22px;color:var(--ml-muted);font-size:14px;line-height:1.9}.exam-page .google-setup-steps li{margin:12px 0;overflow-wrap:anywhere}.exam-page .google-setup-steps strong{color:var(--ml-text)}
 .exam-page .field-error:focus{outline:2px solid var(--exam-error);outline-offset:5px;border-radius:3px}
 .exam-page .mfa-qr{height:auto;aspect-ratio:1}
 .exam-page #googleSettingsPanel .form-help a{display:inline-flex;align-items:center;min-height:44px;padding-block:8px}

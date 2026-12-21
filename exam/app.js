@@ -5,7 +5,7 @@ import {parseRosterCSV,credentialsCSV} from './roster.js';
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
 const API = document.querySelector('meta[name=exam-api-base]').content.replace(/\/$/, '');
-const state = { user: null, session: null, view: 'loading', attempt: null, index: 0, result: null, wrongOnly: true, saveQueue: Promise.resolve(), editVersion: 0, savedVersion: 0, saveError: false, admin: null, inFlight: false };
+const state = { user: null, session: null, view: 'loading', registrationMode:'register',attempt: null, index: 0, result: null, wrongOnly: true, saveQueue: Promise.resolve(), editVersion: 0, savedVersion: 0, saveError: false, admin: null, inFlight: false };
 const date = value => new Intl.DateTimeFormat('ko-KR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
 const themeName = id => state.session?.themes.find(([key]) => key === id)?.[1] ?? id;
 let credentialsTimer;
@@ -78,13 +78,15 @@ function clearProtectedData() {
 function adminEntry(){return ['admin','professor'].includes(new URL(location.href).searchParams.get('view'));}
 const googleSignIn=new GoogleSignIn({root:$('googleButton'),status:$('googleLoginStatus'),error:$('googleLoginError'),retry:$('retryGoogleLogin'),api,onAuthenticated:session});
 function loginView(){
-  const admin=adminEntry(),google=!admin&&(state.session?.authMode==='google'||new URL(location.href).searchParams.get('view')==='google');
-  $('entryHeading').textContent=admin?'관리자 로그인':'응시자 로그인';
-  $('entryLead').textContent=admin?'관리자 ID와 비밀번호로 로그인한 뒤 2단계 인증을 진행합니다.':google?'구글 계정으로 로그인하고 개념 이해 시험을 시작하세요.':'등록된 학번/응시자 ID와 개인 비밀번호를 입력해 주세요.';
+  const admin=adminEntry(),selfRegistration=!admin&&Boolean(state.session?.registration?.open),google=!admin&&(state.session?.authMode==='google'||new URL(location.href).searchParams.get('view')==='google'&&(!selfRegistration||state.session?.google?.configured));
+  const registering=selfRegistration&&!google&&state.registrationMode==='register';
+  $('entryHeading').textContent=admin?'관리자 로그인':registering?'가입하고 시험 보기':'응시자 로그인';
+  $('entryLead').textContent=admin?'관리자 ID와 비밀번호로 로그인한 뒤 2단계 인증을 진행합니다.':google?'구글 계정으로 로그인하고 개념 이해 시험을 시작하세요.':registering?'아래 정보를 등록하면 바로 시험 안내 화면으로 이동합니다.':selfRegistration?'가입할 때 입력한 학번/응시자 ID와 비밀번호로 로그인하세요.':'등록된 학번/응시자 ID와 개인 비밀번호를 입력해 주세요.';
   $('loginIdLabel').textContent=admin?'관리자 ID':'학번/응시자 ID';$('entryPath').hidden=admin;
-  $('entryPath').textContent=google?'구글 계정 확인 → 시험 시작 → 결과 확인':'로그인 → 이름·ID 확인 → 시험 시작 → 결과 확인';
-  $('loginForm').hidden=google;$('googleLoginPanel').hidden=!google;
-  $('loginHelp').textContent=admin?'최초 로그인에는 무료 OTP 인증 앱을 등록합니다. 관리 화면은 인증을 마친 계정만 열 수 있습니다.':google?'구글 계정으로 확인한 이름과 이메일을 응시 기록에 연결합니다. 학번이나 실제 응시자의 신원까지 자동으로 확인하는 기능은 아닙니다.':'첫 로그인에는 관리자가 발급한 임시 비밀번호를 사용합니다. 이름은 등록 명단에서 불러오며, 비밀번호 분실 시 관리자에게 재발급을 요청해 주세요.';
+  $('entryPath').textContent=google?'구글 계정 확인 → 시험 시작 → 결과 확인':registering?'이름·학번 등록 → 응시 정보 확인 → 시험 시작':'로그인 → 이름·ID 확인 → 시험 시작 → 결과 확인';
+  $('loginForm').hidden=google||registering;$('googleLoginPanel').hidden=!google;$('registrationForm').hidden=!registering;$('registrationActions').hidden=!selfRegistration||google;
+  $('chooseRegistration').setAttribute('aria-pressed',String(registering));$('chooseAccountLogin').setAttribute('aria-pressed',String(!registering));
+  $('loginHelp').textContent=admin?'최초 로그인에는 무료 OTP 인증 앱을 등록합니다. 관리 화면은 인증을 마친 계정만 열 수 있습니다.':google?'구글 계정으로 확인한 이름과 이메일을 응시 기록에 연결합니다. 학번이나 실제 응시자의 신원까지 자동으로 확인하는 기능은 아닙니다.':selfRegistration?'입력한 이름과 학번/ID로 응시 기록을 남깁니다. 학교 명단과 자동 대조하는 본인 인증은 아닙니다. 비밀번호를 잊었다면 관리자에게 재발급을 요청하세요.':'첫 로그인에는 관리자가 발급한 임시 비밀번호를 사용합니다. 이름은 등록 명단에서 불러오며, 비밀번호 분실 시 관리자에게 재발급을 요청해 주세요.';
   $('studentEntryLink').setAttribute('aria-current',admin?'false':'page');$('adminEntryLink').setAttribute('aria-current',admin?'page':'false');show('login');
   if(google)googleSignIn.show(state.session.google);else googleSignIn.hide();
 }
@@ -137,7 +139,7 @@ async function session(){
   $('reviewBanner').hidden=!state.session.review;$('reviewBanner').textContent='개인 검토용 시험 · 등록 계정으로 기능을 확인하며 정식 성적에 반영하지 않습니다.';
   $('themeList').innerHTML=state.session.themes.map(([,name])=>`<span>${esc(name)}</span>`).join('');
   const mode=new URL(location.href).searchParams.get('view');
-  if(!state.user||(mode==='google'&&state.user.entryMethod!=='google')||(adminEntry()&&state.user.role!=='admin')||(['student','google'].includes(mode)&&state.user.role==='admin')){clearProtectedData();loginView();return;}
+  if(!state.user||(mode==='google'&&(!state.session.registration?.open||state.session.google?.configured)&&state.user.entryMethod!=='google')||(adminEntry()&&state.user.role!=='admin')||(['student','google'].includes(mode)&&state.user.role==='admin')){clearProtectedData();loginView();return;}
   if(state.user.mustChangePassword){show('password');scrollTop();return;}
   if(state.user.role==='admin'){
     if(!state.user.mfa?.verified){showMfa();return;}
@@ -152,6 +154,7 @@ async function overview() {
   $('examReadyNote').textContent = data.exam ? `${data.exam.questionCount}문항 준비 완료 · 초급 ${data.exam.beginner} · 중급 ${data.exam.intermediate}` : '시험 문제를 준비 중입니다. 잠시 후 다시 확인해 주세요.';
   $('themeList').innerHTML = (data.exam?.themes ?? state.session.themes.map(([id,name]) => ({id,name}))).map(theme => `<span>${esc(theme.name)}${theme.count === undefined ? '' : `<small>${theme.count}문항</small>`}</span>`).join('');
   $('sessionNote').hidden = false;
+  $('attemptPolicyRule').hidden=Boolean(state.session.review);
   $('attemptAvailability').textContent = data.blocked ? data.reviewRestartAvailable ? '다른 브라우저의 검토 시험이 있습니다. 새 검토 시험으로 다시 시작할 수 있습니다.' : '다른 브라우저에 진행 중인 시험이 있습니다. 처음 응시한 브라우저를 사용하거나 관리자에게 문의해 주세요.' : data.current ? '진행 중인 시험이 있습니다. 저장된 답안으로 이어갑니다.' : data.remaining > 0 ? `남은 응시 기회 ${data.remaining}회` : data.reviewRestartAvailable ? '이전 기록은 보존돼 있습니다. 새 검토 시험으로 다시 확인하세요.' : '응시 기회를 사용했습니다. 재응시는 관리자가 허용할 수 있습니다.';
   $('restartReview').hidden = !data.reviewRestartAvailable || !data.current; $('restartReview').disabled = !data.ready;
   $('startButton').textContent = needsRestart ? '새 검토 시험 시작' : data.current ? '진행 중인 시험 이어하기' : '시험 시작';
@@ -266,21 +269,24 @@ async function openAdmin() {
   state.admin = await api('/admin/overview');
   const completed = state.admin.attempts.filter(a => a.status !== 'active');
   const googleConnection=await api('/admin/google-settings');
-  $('googleSettingsPanel').open=!googleConnection.configured||new URL(location.href).searchParams.get('setup')==='google';
-  $('googleConnectionStatus').textContent=googleConnection.configured?'클라이언트 ID가 등록되어 있습니다. Google Cloud의 허용 사이트 설정을 마친 뒤 응시자 로그인에서 인증을 확인해 주세요.':'구글 클라이언트 ID를 등록하면 응시자 구글 로그인을 사용할 수 있습니다.';
+  $('googleSettingsPanel').open=(!state.session.registration?.open&&!googleConnection.configured)||new URL(location.href).searchParams.get('setup')==='google';
+  $('googleConnectionStatus').textContent=state.session.registration?.open?'현재 이 화면에서 가입하고 응시할 수 있습니다. Google 연결은 선택 사항이며 가입·응시에 필요하지 않습니다.':googleConnection.configured?'클라이언트 ID가 등록되어 있습니다. Google Cloud의 허용 사이트 설정을 마친 뒤 응시자 로그인에서 인증을 확인해 주세요.':'구글 클라이언트 ID를 등록하면 응시자 구글 로그인을 사용할 수 있습니다.';
   $('googleSiteOrigin').textContent=location.origin;$('googleClientId').value=googleConnection.clientId;
   $('googleClientId').disabled=!googleConnection.editable;$('googleSettingsForm').querySelector('button').disabled=!googleConnection.editable;
   if(!googleConnection.editable)$('googleConnectionStatus').textContent+=' 이 ID는 서버 운영 설정에서 관리합니다.';
   $('adminStats').innerHTML = [['등록', state.admin.students.length], ['종료', completed.length], ['진행', state.admin.attempts.length - completed.length]].map(([label, value]) => `<div class="panel"><span>${label}</span><strong>${value}</strong></div>`).join('');
   $('accountManagement').hidden=state.session.authMode==='google';
-  $('retakeStudent').innerHTML = state.admin.students.map(s => `<option value="${esc(s.id)}">${esc(s.display_name)}${s.google_email||s.student_code ? ` · ${esc(s.google_email||s.student_code)}` : ''}</option>`).join('');
-  $('retakeForm').querySelector('button').disabled = !state.admin.students.length;
+  const candidates=state.admin.students.filter(s=>s.is_active&&(state.session.authMode!=='google'||s.account_type==='google')&&(!state.session.registration?.registeredAccountsOnly||s.self_registered_at||s.account_type==='google'));
+  $('retakeStudent').innerHTML = candidates.map(s => `<option value="${esc(s.id)}">${esc(s.display_name)}${s.google_email||s.student_code ? ` · ${esc(s.google_email||s.student_code)}` : ''}</option>`).join('');
+  $('retakeForm').querySelector('button').disabled = !candidates.length;
   paintAdmin(); show('admin'); scrollTop();
 }
 function paintAdmin() {
   const accountQuery=$('studentSearch').value.trim().toLowerCase();
   const accounts=state.admin.students.filter(person=>`${person.display_name} ${person.student_code} ${person.google_email??''} ${person.login_id}`.toLowerCase().includes(accountQuery));
-  $('studentAccounts').innerHTML=accounts.length?accounts.map(person=>`<article class="roster-row"><div><strong>${esc(person.display_name)}</strong><small>${esc(person.google_email||person.student_code||person.login_id)}</small><small>${!person.is_active?'사용 중지':person.account_type==='google'?'Google 로그인':person.password_expires_at&&person.password_expires_at<Date.now()&&person.must_change?'임시 비밀번호 만료':person.must_change?'첫 로그인 후 비밀번호 변경 필요':'사용 중'}</small></div>${person.account_type==='google'?'<span class="google-account-label">구글에서 비밀번호 관리</span>':state.session.authMode==='google'?'<span class="google-account-label">기존 검토 기록 보존</span>':`<button data-reset-password="${esc(person.id)}">임시 비밀번호 재발급</button>`}</article>`).join(''):'<p class="muted">등록된 응시자가 없습니다.</p>';
+  const archived=person=>person.account_type!=='google'&&(state.session.authMode==='google'||state.session.registration?.registeredAccountsOnly&&!person.self_registered_at);
+  const accountStatus=person=>!person.is_active?'사용 중지':person.account_type==='google'?'Google 로그인':archived(person)?'이전 검토 계정 · 비밀번호 입장 종료':person.password_expires_at&&person.password_expires_at<Date.now()&&person.must_change?'임시 비밀번호 만료':person.must_change?'첫 로그인 후 비밀번호 변경 필요':person.self_registered_at?'가입 완료 · 사용 중':'사용 중';
+  $('studentAccounts').innerHTML=accounts.length?accounts.map(person=>`<article class="roster-row"><div><strong>${esc(person.display_name)}</strong><small>${esc(person.google_email||person.student_code||person.login_id)}</small><small>${accountStatus(person)}</small></div>${person.account_type==='google'?'<span class="google-account-label">구글에서 비밀번호 관리</span>':archived(person)?state.session.registration?.open?`<button data-reset-password="${esc(person.id)}">새 비밀번호로 활성화</button>`:'<span class="google-account-label">기존 검토 기록 보존</span>':`<button data-reset-password="${esc(person.id)}">임시 비밀번호 재발급</button>`}</article>`).join(''):'<p class="muted">등록된 응시자가 없습니다.</p>';
   const query = $('studentSearch').value.trim().toLowerCase();
   const rows = state.admin.attempts.filter(a => `${a.name} ${a.studentCode} ${a.email??''}`.toLowerCase().includes(query));
   $('adminAttempts').innerHTML = rows.length ? rows.map(a => `<button class="admin-record" data-admin-result="${esc(a.id)}" ${a.status === 'active' ? 'disabled' : ''}><span><strong>${esc(a.name)}</strong><small>${esc(a.email||a.studentCode)}</small></span><span>시작 ${esc(date(a.startedAt))}${a.closedAt?`<small>제출 ${esc(date(a.closedAt))}</small>`:''}<small>${a.status === 'active' ? '진행 중' : a.status === 'terminated' ? a.reason === 'departure_limit' ? '이탈 기준 종료' : '관리자 처리로 종료' : '제출 완료'}</small></span><span>${a.status === 'active' ? '채점 전' : `${a.score}점 · ${a.correct}/15`}<small>화면 이탈 ${a.departureCount}회</small></span><span>${a.status === 'active' ? '응시 중' : '상세 보기'}</span></button>`).join('') : '<p class="panel muted">표시할 응시 기록이 없습니다.</p>';
@@ -311,6 +317,17 @@ $('loginForm').addEventListener('submit', event => { event.preventDefault(); run
   try { await api('/login', { method: 'POST', body: { loginId: $('loginId').value.trim(), password: $('loginPassword').value, audience: adminEntry()?'admin':'student' } }); $('loginPassword').value = ''; await session(); }
   catch (err) { $('loginError').textContent = err.message; $('loginError').hidden = false; } finally { button.disabled = false; }
 }); });
+$('chooseRegistration').addEventListener('click',()=>{state.registrationMode='register';$('loginPassword').value='';loginView();$('registerName').focus();});
+$('chooseAccountLogin').addEventListener('click',()=>{state.registrationMode='login';$('registerPassword').value='';$('registerPasswordConfirm').value='';loginView();$('loginId').focus();});
+$('registrationForm').addEventListener('submit',event=>{event.preventDefault();run(async()=>{
+ const button=$('registrationForm').querySelector('button[type=submit]');button.disabled=true;$('registrationError').hidden=true;
+ try{
+  await api('/register',{method:'POST',body:{name:$('registerName').value.trim(),studentCode:$('registerStudentCode').value.trim(),password:$('registerPassword').value,confirmPassword:$('registerPasswordConfirm').value,confirmIdentity:$('registerIdentity').checked}});
+  $('registrationForm').reset();state.registrationMode='login';await session();notice('가입이 완료됐습니다. 응시 정보와 시험 안내를 확인한 뒤 시작하세요.');
+ }catch(error){const input=error.code==='PASSWORD_CONFIRM'?'registerPasswordConfirm':error.code==='PASSWORD'?'registerPassword':'registerStudentCode';formError('registrationError',error,input);}
+ finally{button.disabled=false;}
+});});
+for(const id of ['registerName','registerStudentCode','registerPassword','registerPasswordConfirm'])$(id).addEventListener('input',()=>{$(id).removeAttribute('aria-invalid');$('registrationError').hidden=true;});
 $('showPassword').addEventListener('click', () => { const show = $('loginPassword').type === 'password'; $('loginPassword').type = show ? 'text' : 'password'; $('showPassword').textContent = show ? '숨기기' : '보기'; $('showPassword').setAttribute('aria-pressed', String(show)); $('showPassword').setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 표시'); });
 for (const [from,to] of [['loginId','loginPassword'],['currentPassword','newPassword'],['newPassword','confirmPassword']]) $(from).addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
@@ -405,7 +422,7 @@ $('adminAttempts').addEventListener('click', event => { const id = event.target.
 $('retakeForm').addEventListener('submit', event => { event.preventDefault(); run(async () => {
   const selected = $('retakeStudent').selectedOptions[0];
   if (!selected || !await dialog('새 응시 기회를 추가할까요?', `${selected.textContent} 학생의 진행 중인 시험은 저장된 답안으로 종료하고, 기록을 보존한 채 새 응시 1회를 허용합니다.`, '1회 허용', '취소')) return;
-  await api(`/admin/students/${selected.value}/retake`, { method: 'POST', body: {} }); await openAdmin(); notice('새 응시 1회를 허용했습니다.');
+  const result=await api(`/admin/students/${selected.value}/retake`, { method: 'POST', body: {} }); await openAdmin(); notice(result.granted?'새 응시 1회를 허용했습니다.':'사용하지 않은 응시 기회가 있어 중복 추가하지 않았습니다.');
 }); });
 document.querySelectorAll('[data-leave]').forEach(link => link.addEventListener('click', event => {
   if (state.view !== 'attempt') return;

@@ -5,6 +5,7 @@ import {googleAdministratorRoute} from './google-admin.mjs';
 import {googleAuthenticationRoute} from './google-identity.mjs';
 import {fail,json} from './http.mjs';
 import {prepareUser,authenticate,authenticationRoute,administratorAccountRoute,isAdmin,cleanId} from './accounts.mjs';
+import {registrationRoute} from './registration.mjs';
 
 const API = '/api/exam';
 const SESSION_MS = 8 * 60 * 60 * 1000;
@@ -76,6 +77,8 @@ export async function handleExam(request, env) {
     const googleResponse=await googleAuthenticationRoute({request,path,env,db,now,body,cookie});
     if(googleResponse)return googleResponse;
     ({user,tokenHash}=await authenticate(request,env,now));
+    const registrationResponse=await registrationRoute({request,path,env,db,now,body,user,cookie});
+    if(registrationResponse)return registrationResponse;
     const accountResponse=await authenticationRoute({request,path,env,db,now,body,user,tokenHash,cookie});
     if(accountResponse)return accountResponse;
     if(!user)fail(401,'AUTH_REQUIRED','로그인이 필요합니다.');
@@ -96,7 +99,7 @@ export async function handleExam(request, env) {
         return json({ version: bank.version, questions: bank.questions.map(({id,theme,level,concept,prompt,options,correctId,explanation,feedback}) => ({id,theme,level,concept,prompt,options,correctId,explanation,feedback})) });
       }
       if (path === '/admin/overview' && request.method === 'GET') {
-        const { results: students } = await db.prepare("SELECT u.id,u.login_id,u.display_name,u.student_code,u.allowance,u.must_change,u.password_expires_at,u.is_active,g.email AS google_email,CASE WHEN g.subject IS NULL THEN 'password' ELSE 'google' END AS account_type FROM exam_users u LEFT JOIN exam_google_identities g ON g.user_id=u.id WHERE u.class_id=? AND u.role='student' ORDER BY u.display_name").bind(user.class_id).all();
+        const { results: students } = await db.prepare("SELECT u.id,u.login_id,u.display_name,u.student_code,u.allowance,u.must_change,u.password_expires_at,u.is_active,u.self_registered_at,g.email AS google_email,CASE WHEN g.subject IS NULL THEN 'password' ELSE 'google' END AS account_type FROM exam_users u LEFT JOIN exam_google_identities g ON g.user_id=u.id WHERE u.class_id=? AND u.role='student' ORDER BY u.display_name").bind(user.class_id).all();
         const { results: rows } = await db.prepare('SELECT a.*,u.display_name,u.student_code,g.email AS google_email FROM exam_attempts a JOIN exam_users u ON u.id=a.user_id LEFT JOIN exam_google_identities g ON g.user_id=u.id WHERE u.class_id=? ORDER BY a.started_at DESC').bind(user.class_id).all();
         return json({ students, attempts: rows.map(row => ({ id: row.id, userId: row.user_id, name: identity(row).name, studentCode: identity(row).studentCode, email:identity(row).email??row.google_email??null, startedAt: row.started_at, closedAt: row.closed_at, status: row.status, reason: row.reason, departureCount: row.departure_count,
           ...(row.status === 'active' ? {} : { score: grade(row).score, correct: grade(row).correct }) })) });
@@ -112,12 +115,12 @@ export async function handleExam(request, env) {
       if (retakeMatch && request.method === 'POST') {
         const student = await db.prepare("SELECT id FROM exam_users WHERE id=? AND class_id=? AND role='student'").bind(retakeMatch[1], user.class_id).first();
         if (!student) fail(404, 'NOT_FOUND', '학생을 찾을 수 없습니다.');
-        await db.batch([
+        const changes=await db.batch([
           db.prepare("UPDATE exam_attempts SET status='terminated',reason='professor_retake',closed_at=? WHERE user_id=? AND status='active'").bind(now, student.id),
-          db.prepare('UPDATE exam_users SET allowance=allowance+1 WHERE id=?').bind(student.id),
-          db.prepare("INSERT INTO exam_audit(id,actor_id,subject_id,action,created_at) VALUES(?,?,?,'retake_granted',?)").bind(crypto.randomUUID(), user.id, student.id, now),
+          db.prepare('UPDATE exam_users SET allowance=(SELECT COUNT(*)+1 FROM exam_attempts WHERE user_id=?) WHERE id=? AND allowance<=(SELECT COUNT(*) FROM exam_attempts WHERE user_id=?)').bind(student.id,student.id,student.id),
+          db.prepare("INSERT INTO exam_audit(id,actor_id,subject_id,action,created_at) SELECT ?,?,?,'retake_granted',? WHERE changes()>0").bind(crypto.randomUUID(), user.id, student.id, now),
         ]);
-        return json({ granted: true });
+        return json({ granted: Boolean(changes[1].meta.changes) });
       }
       fail(404, 'NOT_FOUND', '요청을 찾을 수 없습니다.');
     }

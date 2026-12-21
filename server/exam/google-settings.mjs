@@ -5,5 +5,5 @@ export const googlePublicSettings=env=>({configured:googleConfigured(env),client
 export async function resolveGoogleEnvironment(env){
   if(env.googleClientId)return {...env,googleConfigSource:'runtime'};
   const saved=await env.db.prepare('SELECT google_client_id FROM exam_google_settings WHERE class_id=?').bind(env.rosterClassId??'').first();
-  return saved?{...env,googleClientId:saved.google_client_id,googleConfigSource:'admin',studentAuthMode:'google'}:{...env,googleConfigSource:'none'};
+  return saved?{...env,googleClientId:saved.google_client_id,googleConfigSource:'admin',studentAuthMode:env.allowSelfRegistration?'accounts':'google'}:{...env,googleConfigSource:'none'};
 }

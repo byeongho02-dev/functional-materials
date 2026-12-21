@@ -1,5 +1,7 @@
 # 시험 서버
 
+> 응시자 운영 전환은 [STUDENT-ACCESS.md](../../docs/exam/STUDENT-ACCESS.md)를 따른다. 운영 Worker는 Google 인증 필수·본인 관리자+OTP·검토 재시작 금지로 고정하며 기본 1회 응시와 관리자 승인 재응시를 적용한다. Google 클라이언트 ID 미등록 시 로그인 화면은 대기 상태를 표시한다. 아래의 예시 계정 발급과 검토 재시작은 이전 로컬 검토 모드의 기록이다.
+
 > 관리자 접근은 [OWNER-ACCESS.md](../../docs/exam/OWNER-ACCESS.md)에 따라 본인 계정 UUID 하나로 제한한다. Node/Worker 실행 환경에 `EXAM_OWNER_ADMIN_ID`를 설정해야 하며, 없으면 관리자 접근을 차단한다. `admin.mjs add-user`가 출력하는 관리자 계정 UUID를 사용하고 실제 값은 공개 소스에 넣지 않는다. 비밀번호·OTP 요구는 유지한다.
 
 > 최신 Google 모드·최초 연결은 [GOOGLE-SIGNIN.md](../../docs/exam/GOOGLE-SIGNIN.md)를 따른다. 응시자는 Google 인증으로 계정을 만들며 관리자는 기존 비밀번호·OTP를 유지한다. 관리자 화면에 웹 클라이언트 ID를 저장하면 즉시 적용된다. 실제 Google 계정 검증은 소유자 Google Cloud 설정 후 필요하다. 아래 개인 비밀번호 발급은 기존 예시 계정 호환 모드의 설명이다.
@@ -94,3 +96,6 @@ git diff --check
 ```
 
 검사에는 정답 비공개, 권한·수업 분리, 임의 점수 무시, 보기 섞기 뒤 채점, 저장 경합, 제출 멱등성, 재시작 후 결과/제재 유지, 비밀번호 변경, 이탈 중복, 네트워크 재시도와 모바일 배치를 포함한다. 브라우저가 별도 경로에 있으면 기존 검사 방식과 같이 `FAB_CHROMIUM_PATH`를 지정한다.
+# 화면 내 직접 가입
+
+운영 기본 입구는 이름·학번/응시자 ID·개인 비밀번호 등록이다. Google 연결 없이 같은 화면에서 가입하고 시험 안내로 이동한다. 운영 정책·한계·검사는 `docs/exam/SELF-REGISTRATION.md`를 따른다. 기존 Google 전용 회귀 모드는 서버의 `operatingExamOptions(options,{entry:'google'})`로 명시한다. 학생이 URL이나 폼으로 모드를 선택하지 못한다. 새 nullable `self_registered_at` 컬럼을 마이그레이션하며 이전 검토 학생은 자동 활성화하지 않는다.
