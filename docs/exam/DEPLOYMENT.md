@@ -1,5 +1,7 @@
 # GitHub Pages 배포 범위
 
+> 아래는 PR #25의 첫 홈페이지 배포 당시 기록이다. 이후 사용자가 요청한 시험 로그인 페이지 공개와 운영 정책 전환은 [STUDENT-ACCESS.md](STUDENT-ACCESS.md)를 따른다. Google의 실제 클라이언트 ID 최초 연결 여부는 별도로 확인한다.
+
 사용자가 현재 검토본의 배포를 요청하여 PR #25를 검수 후 main에 반영한다. 이전 보고서의 main 병합·공개 배포 보류는 당시 상태의 기록이다.
 
 - 공개 학습 홈페이지: `https://byeongho02-dev.github.io/functional-materials/`

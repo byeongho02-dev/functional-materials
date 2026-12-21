@@ -1,5 +1,7 @@
 # 시험 서버
 
+> 응시자 운영 전환은 [STUDENT-ACCESS.md](../../docs/exam/STUDENT-ACCESS.md)를 따른다. 운영 Worker는 Google 인증 필수·본인 관리자+OTP·검토 재시작 금지로 고정하며 기본 1회 응시와 관리자 승인 재응시를 적용한다. Google 클라이언트 ID 미등록 시 로그인 화면은 대기 상태를 표시한다. 아래의 예시 계정 발급과 검토 재시작은 이전 로컬 검토 모드의 기록이다.
+
 > 관리자 접근은 [OWNER-ACCESS.md](../../docs/exam/OWNER-ACCESS.md)에 따라 본인 계정 UUID 하나로 제한한다. Node/Worker 실행 환경에 `EXAM_OWNER_ADMIN_ID`를 설정해야 하며, 없으면 관리자 접근을 차단한다. `admin.mjs add-user`가 출력하는 관리자 계정 UUID를 사용하고 실제 값은 공개 소스에 넣지 않는다. 비밀번호·OTP 요구는 유지한다.
 
 > 최신 Google 모드·최초 연결은 [GOOGLE-SIGNIN.md](../../docs/exam/GOOGLE-SIGNIN.md)를 따른다. 응시자는 Google 인증으로 계정을 만들며 관리자는 기존 비밀번호·OTP를 유지한다. 관리자 화면에 웹 클라이언트 ID를 저장하면 즉시 적용된다. 실제 Google 계정 검증은 소유자 Google Cloud 설정 후 필요하다. 아래 개인 비밀번호 발급은 기존 예시 계정 호환 모드의 설명이다.

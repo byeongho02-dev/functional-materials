@@ -152,6 +152,7 @@ async function overview() {
   $('examReadyNote').textContent = data.exam ? `${data.exam.questionCount}문항 준비 완료 · 초급 ${data.exam.beginner} · 중급 ${data.exam.intermediate}` : '시험 문제를 준비 중입니다. 잠시 후 다시 확인해 주세요.';
   $('themeList').innerHTML = (data.exam?.themes ?? state.session.themes.map(([id,name]) => ({id,name}))).map(theme => `<span>${esc(theme.name)}${theme.count === undefined ? '' : `<small>${theme.count}문항</small>`}</span>`).join('');
   $('sessionNote').hidden = false;
+  $('attemptPolicyRule').hidden=Boolean(state.session.review);
   $('attemptAvailability').textContent = data.blocked ? data.reviewRestartAvailable ? '다른 브라우저의 검토 시험이 있습니다. 새 검토 시험으로 다시 시작할 수 있습니다.' : '다른 브라우저에 진행 중인 시험이 있습니다. 처음 응시한 브라우저를 사용하거나 관리자에게 문의해 주세요.' : data.current ? '진행 중인 시험이 있습니다. 저장된 답안으로 이어갑니다.' : data.remaining > 0 ? `남은 응시 기회 ${data.remaining}회` : data.reviewRestartAvailable ? '이전 기록은 보존돼 있습니다. 새 검토 시험으로 다시 확인하세요.' : '응시 기회를 사용했습니다. 재응시는 관리자가 허용할 수 있습니다.';
   $('restartReview').hidden = !data.reviewRestartAvailable || !data.current; $('restartReview').disabled = !data.ready;
   $('startButton').textContent = needsRestart ? '새 검토 시험 시작' : data.current ? '진행 중인 시험 이어하기' : '시험 시작';
@@ -273,14 +274,16 @@ async function openAdmin() {
   if(!googleConnection.editable)$('googleConnectionStatus').textContent+=' 이 ID는 서버 운영 설정에서 관리합니다.';
   $('adminStats').innerHTML = [['등록', state.admin.students.length], ['종료', completed.length], ['진행', state.admin.attempts.length - completed.length]].map(([label, value]) => `<div class="panel"><span>${label}</span><strong>${value}</strong></div>`).join('');
   $('accountManagement').hidden=state.session.authMode==='google';
-  $('retakeStudent').innerHTML = state.admin.students.map(s => `<option value="${esc(s.id)}">${esc(s.display_name)}${s.google_email||s.student_code ? ` · ${esc(s.google_email||s.student_code)}` : ''}</option>`).join('');
-  $('retakeForm').querySelector('button').disabled = !state.admin.students.length;
+  const candidates=state.admin.students.filter(s=>s.is_active&&(state.session.authMode!=='google'||s.account_type==='google'));
+  $('retakeStudent').innerHTML = candidates.map(s => `<option value="${esc(s.id)}">${esc(s.display_name)}${s.google_email||s.student_code ? ` · ${esc(s.google_email||s.student_code)}` : ''}</option>`).join('');
+  $('retakeForm').querySelector('button').disabled = !candidates.length;
   paintAdmin(); show('admin'); scrollTop();
 }
 function paintAdmin() {
   const accountQuery=$('studentSearch').value.trim().toLowerCase();
   const accounts=state.admin.students.filter(person=>`${person.display_name} ${person.student_code} ${person.google_email??''} ${person.login_id}`.toLowerCase().includes(accountQuery));
-  $('studentAccounts').innerHTML=accounts.length?accounts.map(person=>`<article class="roster-row"><div><strong>${esc(person.display_name)}</strong><small>${esc(person.google_email||person.student_code||person.login_id)}</small><small>${!person.is_active?'사용 중지':person.account_type==='google'?'Google 로그인':person.password_expires_at&&person.password_expires_at<Date.now()&&person.must_change?'임시 비밀번호 만료':person.must_change?'첫 로그인 후 비밀번호 변경 필요':'사용 중'}</small></div>${person.account_type==='google'?'<span class="google-account-label">구글에서 비밀번호 관리</span>':state.session.authMode==='google'?'<span class="google-account-label">기존 검토 기록 보존</span>':`<button data-reset-password="${esc(person.id)}">임시 비밀번호 재발급</button>`}</article>`).join(''):'<p class="muted">등록된 응시자가 없습니다.</p>';
+  const accountStatus=person=>!person.is_active?'사용 중지':person.account_type==='google'?'Google 로그인':state.session.authMode==='google'?'이전 검토 계정 · 비밀번호 입장 종료':person.password_expires_at&&person.password_expires_at<Date.now()&&person.must_change?'임시 비밀번호 만료':person.must_change?'첫 로그인 후 비밀번호 변경 필요':'사용 중';
+  $('studentAccounts').innerHTML=accounts.length?accounts.map(person=>`<article class="roster-row"><div><strong>${esc(person.display_name)}</strong><small>${esc(person.google_email||person.student_code||person.login_id)}</small><small>${accountStatus(person)}</small></div>${person.account_type==='google'?'<span class="google-account-label">구글에서 비밀번호 관리</span>':state.session.authMode==='google'?'<span class="google-account-label">기존 검토 기록 보존</span>':`<button data-reset-password="${esc(person.id)}">임시 비밀번호 재발급</button>`}</article>`).join(''):'<p class="muted">등록된 응시자가 없습니다.</p>';
   const query = $('studentSearch').value.trim().toLowerCase();
   const rows = state.admin.attempts.filter(a => `${a.name} ${a.studentCode} ${a.email??''}`.toLowerCase().includes(query));
   $('adminAttempts').innerHTML = rows.length ? rows.map(a => `<button class="admin-record" data-admin-result="${esc(a.id)}" ${a.status === 'active' ? 'disabled' : ''}><span><strong>${esc(a.name)}</strong><small>${esc(a.email||a.studentCode)}</small></span><span>시작 ${esc(date(a.startedAt))}${a.closedAt?`<small>제출 ${esc(date(a.closedAt))}</small>`:''}<small>${a.status === 'active' ? '진행 중' : a.status === 'terminated' ? a.reason === 'departure_limit' ? '이탈 기준 종료' : '관리자 처리로 종료' : '제출 완료'}</small></span><span>${a.status === 'active' ? '채점 전' : `${a.score}점 · ${a.correct}/15`}<small>화면 이탈 ${a.departureCount}회</small></span><span>${a.status === 'active' ? '응시 중' : '상세 보기'}</span></button>`).join('') : '<p class="panel muted">표시할 응시 기록이 없습니다.</p>';
@@ -405,7 +408,7 @@ $('adminAttempts').addEventListener('click', event => { const id = event.target.
 $('retakeForm').addEventListener('submit', event => { event.preventDefault(); run(async () => {
   const selected = $('retakeStudent').selectedOptions[0];
   if (!selected || !await dialog('새 응시 기회를 추가할까요?', `${selected.textContent} 학생의 진행 중인 시험은 저장된 답안으로 종료하고, 기록을 보존한 채 새 응시 1회를 허용합니다.`, '1회 허용', '취소')) return;
-  await api(`/admin/students/${selected.value}/retake`, { method: 'POST', body: {} }); await openAdmin(); notice('새 응시 1회를 허용했습니다.');
+  const result=await api(`/admin/students/${selected.value}/retake`, { method: 'POST', body: {} }); await openAdmin(); notice(result.granted?'새 응시 1회를 허용했습니다.':'사용하지 않은 응시 기회가 있어 중복 추가하지 않았습니다.');
 }); });
 document.querySelectorAll('[data-leave]').forEach(link => link.addEventListener('click', event => {
   if (state.view !== 'attempt') return;

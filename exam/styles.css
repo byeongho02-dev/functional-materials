@@ -64,6 +64,7 @@
 
 /* Mobile account setup follows the same touch and safe-area rules as the exam. */
 .exam-page .field-error{overflow-wrap:anywhere;scroll-margin-block:20px}
+.exam-page .google-setup-steps{padding-left:22px;color:var(--ml-muted);font-size:14px;line-height:1.9}.exam-page .google-setup-steps li{margin:12px 0;overflow-wrap:anywhere}.exam-page .google-setup-steps strong{color:var(--ml-text)}
 .exam-page .field-error:focus{outline:2px solid var(--exam-error);outline-offset:5px;border-radius:3px}
 .exam-page .mfa-qr{height:auto;aspect-ratio:1}
 .exam-page #googleSettingsPanel .form-help a{display:inline-flex;align-items:center;min-height:44px;padding-block:8px}

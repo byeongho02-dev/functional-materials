@@ -8,7 +8,7 @@ if(onPages){
   target.searchParams.set('view',['student','admin','professor','google'].includes(view)?view:'student');
   if(query.get('setup')==='google')target.searchParams.set('setup','google');
   const panel=document.getElementById('loadingView');
-  panel.querySelector('p').textContent='현재 소유자 전용 시험 서버로 연결합니다. 구글 로그인은 최초 연결 설정 후 사용할 수 있습니다.';
+  panel.querySelector('p').textContent='시험 로그인 화면으로 연결합니다. 응시자는 구글 계정으로 로그인합니다.';
   const link=document.createElement('a');link.href=target.href;link.textContent='시험 서버에서 로그인';panel.append(link);
   location.replace(target.href);
 }else{

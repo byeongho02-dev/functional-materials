@@ -112,12 +112,12 @@ export async function handleExam(request, env) {
       if (retakeMatch && request.method === 'POST') {
         const student = await db.prepare("SELECT id FROM exam_users WHERE id=? AND class_id=? AND role='student'").bind(retakeMatch[1], user.class_id).first();
         if (!student) fail(404, 'NOT_FOUND', '학생을 찾을 수 없습니다.');
-        await db.batch([
+        const changes=await db.batch([
           db.prepare("UPDATE exam_attempts SET status='terminated',reason='professor_retake',closed_at=? WHERE user_id=? AND status='active'").bind(now, student.id),
-          db.prepare('UPDATE exam_users SET allowance=allowance+1 WHERE id=?').bind(student.id),
-          db.prepare("INSERT INTO exam_audit(id,actor_id,subject_id,action,created_at) VALUES(?,?,?,'retake_granted',?)").bind(crypto.randomUUID(), user.id, student.id, now),
+          db.prepare('UPDATE exam_users SET allowance=(SELECT COUNT(*)+1 FROM exam_attempts WHERE user_id=?) WHERE id=? AND allowance<=(SELECT COUNT(*) FROM exam_attempts WHERE user_id=?)').bind(student.id,student.id,student.id),
+          db.prepare("INSERT INTO exam_audit(id,actor_id,subject_id,action,created_at) SELECT ?,?,?,'retake_granted',? WHERE changes()>0").bind(crypto.randomUUID(), user.id, student.id, now),
         ]);
-        return json({ granted: true });
+        return json({ granted: Boolean(changes[1].meta.changes) });
       }
       fail(404, 'NOT_FOUND', '요청을 찾을 수 없습니다.');
     }

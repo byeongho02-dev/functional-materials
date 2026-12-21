@@ -6,6 +6,7 @@ import { openDatabase } from './sqlite.mjs';
 import { handleExam } from './service.mjs';
 import {examSecurityHeaders} from './security-headers.mjs';
 import {randomToken} from './domain.mjs';
+import {operatingExamOptions} from './operating-policy.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export function privateDatabasePath() {
@@ -55,7 +56,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     try{mfaEncryptionKey=(await readFile(keyPath,'utf8')).trim();}
     catch(error){if(error.code!=='ENOENT'||process.env.EXAM_MODE==='production')throw new Error('EXAM_MFA_ENCRYPTION_KEY 또는 비공개 mfa.key를 준비해 주세요.');mfaEncryptionKey=randomToken();await writeFile(keyPath,mfaEncryptionKey+'\n',{mode:0o600,flag:'wx'});}
   }
-  const server = createExamServer(db, { review: process.env.EXAM_MODE !== 'production', secureCookies: process.env.EXAM_SECURE_COOKIES === '1', setupToken: process.env.EXAM_SETUP_TOKEN, rosterClassId: process.env.EXAM_CLASS_ID || process.env.EXAM_ROSTER_CLASS_ID || 'review', allowReviewRestart: process.env.EXAM_ALLOW_REVIEW_RESTART === '1', mfaEncryptionKey,googleClientId:process.env.EXAM_GOOGLE_CLIENT_ID,studentAuthMode:process.env.EXAM_STUDENT_AUTH_MODE,ownerAdminId:process.env.EXAM_OWNER_ADMIN_ID,restrictAdministrator:true });
+  const options={ review: process.env.EXAM_MODE !== 'production', secureCookies: process.env.EXAM_SECURE_COOKIES === '1', setupToken: process.env.EXAM_SETUP_TOKEN, rosterClassId: process.env.EXAM_CLASS_ID || process.env.EXAM_ROSTER_CLASS_ID || 'review', allowReviewRestart: process.env.EXAM_ALLOW_REVIEW_RESTART === '1', mfaEncryptionKey,googleClientId:process.env.EXAM_GOOGLE_CLIENT_ID,studentAuthMode:process.env.EXAM_STUDENT_AUTH_MODE,ownerAdminId:process.env.EXAM_OWNER_ADMIN_ID,restrictAdministrator:true };
+  const server = createExamServer(db,process.env.EXAM_MODE==='production'?operatingExamOptions(options):options);
   server.listen(port, host, () => console.log(`Materials Learning exam server ready on ${host}:${port}`));
   const shutdown = () => server.close(() => { db.close(); process.exit(0); });
   process.on('SIGTERM', shutdown); process.on('SIGINT', shutdown);
