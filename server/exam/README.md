@@ -96,3 +96,6 @@ git diff --check
 ```
 
 검사에는 정답 비공개, 권한·수업 분리, 임의 점수 무시, 보기 섞기 뒤 채점, 저장 경합, 제출 멱등성, 재시작 후 결과/제재 유지, 비밀번호 변경, 이탈 중복, 네트워크 재시도와 모바일 배치를 포함한다. 브라우저가 별도 경로에 있으면 기존 검사 방식과 같이 `FAB_CHROMIUM_PATH`를 지정한다.
+# 화면 내 직접 가입
+
+운영 기본 입구는 이름·학번/응시자 ID·개인 비밀번호 등록이다. Google 연결 없이 같은 화면에서 가입하고 시험 안내로 이동한다. 운영 정책·한계·검사는 `docs/exam/SELF-REGISTRATION.md`를 따른다. 기존 Google 전용 회귀 모드는 서버의 `operatingExamOptions(options,{entry:'google'})`로 명시한다. 학생이 URL이나 폼으로 모드를 선택하지 못한다. 새 nullable `self_registered_at` 컬럼을 마이그레이션하며 이전 검토 학생은 자동 활성화하지 않는다.

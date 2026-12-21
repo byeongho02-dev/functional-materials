@@ -47,6 +47,24 @@
           <button id="retryGoogleLogin" class="full" hidden>구글 로그인 다시 시도</button>
           <p class="form-help">처음 로그인하면 응시자 계정이 만들어집니다. 이후 같은 구글 계정으로 답안과 결과를 이어 볼 수 있습니다.</p>
         </div>
+        <div id="registrationActions" class="registration-actions" role="group" aria-label="응시자 입장 방식" hidden>
+          <button type="button" id="chooseRegistration" aria-pressed="true">처음 응시 · 가입</button>
+          <button type="button" id="chooseAccountLogin" aria-pressed="false">기존 계정 로그인</button>
+        </div>
+        <form id="registrationForm" hidden>
+          <label for="registerName">이름</label>
+          <input id="registerName" name="name" autocomplete="name" maxlength="80" required>
+          <label for="registerStudentCode">학번 / 응시자 ID</label>
+          <input id="registerStudentCode" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_-]{1,80}" maxlength="80" aria-describedby="registerIdHelp" required>
+          <p id="registerIdHelp" class="form-help">학번이 없다면 사용할 ID를 입력하세요. 영문·숫자·하이픈·밑줄을 사용할 수 있습니다.</p>
+          <label for="registerPassword">비밀번호 · 12자 이상</label>
+          <input id="registerPassword" type="password" name="new-password" autocomplete="new-password" minlength="12" maxlength="128" required>
+          <label for="registerPasswordConfirm">비밀번호 확인</label>
+          <input id="registerPasswordConfirm" type="password" name="confirm-password" autocomplete="new-password" minlength="12" maxlength="128" required>
+          <label class="registration-confirm" for="registerIdentity"><input id="registerIdentity" type="checkbox" required><span>입력한 이름과 학번/응시자 ID가 본인 정보임을 확인했습니다.</span></label>
+          <p id="registrationError" class="field-error" role="alert" tabindex="-1" hidden></p>
+          <button type="submit" class="primary full">가입하고 시험 보기</button>
+        </form>
         <form id="loginForm">
           <label id="loginIdLabel" for="loginId">학번/응시자 ID</label><input id="loginId" name="username" autocomplete="username" required maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
           <label for="loginPassword">비밀번호</label><div class="password-input"><input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="128" enterkeyhint="go"><button id="showPassword" type="button" aria-pressed="false" aria-label="비밀번호 표시">보기</button></div>
@@ -88,7 +106,7 @@
           <li><strong>통합 15문항 · 4지선다</strong><span>각 문항에서 가장 적절한 답 하나를 선택합니다.</span></li>
           <li><strong>초급~중급 개념 중심</strong><span>복잡한 계산보다 구조·과정·원인과 결과를 묻습니다.</span></li>
           <li><strong>제출 전 답 수정 가능</strong><span>문항 번호로 이동하며 미응답을 확인할 수 있습니다. 시간 제한은 없습니다.</span></li>
-          <li id="attemptPolicyRule" hidden><strong>기본 1회 응시 · 재응시는 관리자 승인</strong><span>제출하거나 이탈 기준으로 종료되면 같은 계정으로 다시 시작할 수 없습니다. 진행 중인 시험은 저장된 답안으로 이어갑니다.</span></li>
+          <li id="attemptPolicyRule" hidden><strong>계정당 기본 1회 응시 · 재응시는 관리자 승인</strong><span>제출하거나 이탈 기준으로 종료되면 같은 계정으로 다시 시작할 수 없습니다. 진행 중인 시험은 저장된 답안으로 이어갑니다.</span></li>
           <li><strong>제출 후 점수와 해설</strong><span>선택한 답과 정답, 틀린 이유를 결과 화면에서 확인합니다.</span></li>
         </ul><h3>출제 범위</h3><div id="themeList" class="theme-tags"></div></div>
         <div class="overview-side">

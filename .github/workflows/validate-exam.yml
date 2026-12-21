@@ -13,6 +13,8 @@ on:
       - 'playwright.exam.mobile.config.cjs'
       - 'playwright.exam.google.config.cjs'
       - 'scripts/start-google-exam-test-server.mjs'
+      - 'scripts/start-registration-exam-test-server.mjs'
+      - 'playwright.exam.registration.config.cjs'
       - 'docs/exam/**'
       - 'index.html'
       - 'package*.json'
@@ -33,6 +35,7 @@ jobs:
       - run: npm run test:exam
       - run: npm run test:exam:browser
       - run: npm run test:exam:google
+      - run: npx playwright test --config playwright.exam.registration.config.cjs
       - run: npx playwright test --config playwright.exam.mobile.config.cjs
       - uses: actions/upload-artifact@v4
         if: always()

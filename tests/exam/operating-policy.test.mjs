@@ -15,7 +15,7 @@ async function fixture(run){
  }
  const base={db,rosterClassId:'class-a',ownerAdminId:ids.owner,mfaEncryptionKey:testMfaKey,googleClientId:googleTestClientId,googleVerifier:proof.verify};
  const call=async(path,{method='GET',cookie,body,options={},operating=true}={})=>{
-  const env={...base,...options},r=await handleExam(new Request('https://exam.test/api/exam'+path,{method,headers:{Origin:'https://exam.test','X-Exam-Client':'1',...(cookie?{Cookie:cookie}:{})},...(method==='GET'?{}:{body:JSON.stringify(body??{})})}),operating?operatingExamOptions(env):env);
+  const env={...base,...options},r=await handleExam(new Request('https://exam.test/api/exam'+path,{method,headers:{Origin:'https://exam.test','X-Exam-Client':'1',...(cookie?{Cookie:cookie}:{})},...(method==='GET'?{}:{body:JSON.stringify(body??{})})}),operating?operatingExamOptions(env,{entry:'google'}):env);
   return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};
  };
  const google=async(sub='operating-student')=>{const challenge=await call('/google/challenge',{method:'POST'});assert.equal(challenge.status,200);return call('/google/login',{method:'POST',cookie:challenge.cookie,body:{credential:await proof.sign(challenge.body.nonce,{sub})}});};

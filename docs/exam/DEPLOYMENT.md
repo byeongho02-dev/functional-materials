@@ -1,5 +1,7 @@
 # 현재 운영 전환
 
+> 후속 운영 기본값은 [SELF-REGISTRATION.md](SELF-REGISTRATION.md)의 직접 가입이다. Google 클라이언트 ID가 없는 상태에서도 화면에서 등록하고 응시하며, main 병합과 홈페이지 연결은 별도 승인 대기다. 아래 Google 필수 전환 내용은 이전 단계의 기록이다.
+
 공개 학습 홈페이지와 6테마·3D·ALE는 유지한다. 홈페이지 `/exam/`은 새 공개 입구 `https://materials-exam-live-bh02.elatedbroth4.chatgpt.site/exam/`으로 연결한다. 브라우저는 이 출처에서만 로그인·답안 저장을 요청하고, 입구 서버가 기존 소유자 전용 채점 서버로 제한된 API 요청을 전달한다. 기존 채점 서버의 공유 정책·D1·적용 SQL·기록은 그대로다.
 
 [STUDENT-ACCESS.md](STUDENT-ACCESS.md)의 Google 필수·본인 관리자+OTP·기본 1회·중복 없는 승인 재응시를 적용한다. 실제 Google 클라이언트 ID의 최초 등록 전에는 응시자 입장을 닫아 두고 연결 대기를 표시한다. 운영자의 실제 ID 없이 Google 인증 완료로 보고하지 않는다.
