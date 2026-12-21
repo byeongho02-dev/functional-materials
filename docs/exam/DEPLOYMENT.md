@@ -1,4 +1,14 @@
-# GitHub Pages 배포 범위
+# 현재 운영 전환
+
+공개 학습 홈페이지와 6테마·3D·ALE는 유지한다. 홈페이지 `/exam/`은 새 공개 입구 `https://materials-exam-live-bh02.elatedbroth4.chatgpt.site/exam/`으로 연결한다. 브라우저는 이 출처에서만 로그인·답안 저장을 요청하고, 입구 서버가 기존 소유자 전용 채점 서버로 제한된 API 요청을 전달한다. 기존 채점 서버의 공유 정책·D1·적용 SQL·기록은 그대로다.
+
+[STUDENT-ACCESS.md](STUDENT-ACCESS.md)의 Google 필수·본인 관리자+OTP·기본 1회·중복 없는 승인 재응시를 적용한다. 실제 Google 클라이언트 ID의 최초 등록 전에는 응시자 입장을 닫아 두고 연결 대기를 표시한다. 운영자의 실제 ID 없이 Google 인증 완료로 보고하지 않는다.
+
+공개 입구 빌드: `node scripts/build-exam-gateway.mjs <별도 Site 소스 경로> <해당 Site ID>`. 공개된 화면 자산·중계 모듈만 빌드하며 문제은행·SQL·계정·저장소 바인딩을 포함하지 않는다. `EXAM_BACKEND_BEARER`는 공개 입구의 native secret, 같은 값의 `EXAM_GATEWAY_TOKEN`은 기존 채점 서버의 native secret으로만 설정한다. 값은 Git·클라이언트·빌드 인자에 넣지 않는다. 적용 SQL을 정리한다는 이유로 재작성하지 않는다.
+
+## 이전 PR #25 홈페이지 배포 당시 기록
+
+### GitHub Pages 배포 범위
 
 > 아래는 PR #25의 첫 홈페이지 배포 당시 기록이다. 이후 사용자가 요청한 시험 로그인 페이지 공개와 운영 정책 전환은 [STUDENT-ACCESS.md](STUDENT-ACCESS.md)를 따른다. Google의 실제 클라이언트 ID 최초 연결 여부는 별도로 확인한다.
 

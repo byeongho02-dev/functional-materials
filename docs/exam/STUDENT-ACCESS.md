@@ -4,9 +4,11 @@
 
 ## 공개 범위와 권한
 
-시험 로그인 페이지의 Site 접근을 공개로 전환한다. 공개 범위 변경은 새 운영 Worker를 먼저 검증·게시한 뒤 적용한다. 로그인 화면을 여는 권한과 시험·관리 API를 사용하는 권한은 별개다.
+공개 응시 입구와 기존 비공개 채점 서버를 분리한다. 새 `materials-exam-live-bh02` Site에는 이미 공개된 화면·API 중계 코드만 넣고 DB·문항·계정·적용 SQL을 복사하지 않는다. 기존 `materials-six-themes-review-bh02` Site는 소유자 전용을 유지하며 기존 D1과 모든 기록을 보존한다. 과거 SQL에 비공개 문항·검토 계정 해시가 포함돼 있으므로 이 서버를 공개하거나 복제 가능한 공개 소스로 전환하지 않는다.
 
-공개 전 Site의 **Remix/복제 허용을 해제**해야 한다. 과거의 적용 SQL에는 문제 데이터와 검토 계정 해시가 포함돼 있어, 소스 복제가 허용되면 복사될 수 있다. 적용 이력을 임의 삭제하거나 SQL을 재작성하지 않는다. `get_site.remix_enabled`가 `false`인지 확인하기 전에는 공개 전환하지 않는다. 현재 제공되는 관리 도구에는 이 플래그를 바꾸는 기능이 없어, 소유자가 사이트 설정에서 해제해야 한다.
+공개 입구는 공식 Sites 서비스 인증을 서버 전용 비밀값으로 사용해 정해진 채점 서버의 `/api/exam/`에만 연결한다. 서비스 인증은 응시자나 관리자 신원을 부여하지 않는다. 백엔드가 Google 토큰·앱 세션·본인 관리자 UUID·비밀번호·OTP를 매번 별도 확인한다. 비밀값은 브라우저·소스·로그·공개 문서로 내보내지 않는다. 공개 입구의 복제본에는 실행 비밀값이나 기존 D1 내용이 복사되지 않으며, 설정이 없으면 API가 닫힌다.
+
+공개 입구에서 동일 출처·CSRF·요청 크기를 먼저 검사한 뒤 고정 채점 서버로 전달한다. 앱 쿠키 두 종류만 `HttpOnly; Secure; SameSite=Strict` 범위로 전달하며, 외부 리다이렉트·HTML 오류·임의 목적지·초기화 API는 중계하지 않는다. 플랫폼이 관측한 방문자 주소는 서버 비밀값을 검증한 경우에만 Google 요청 제한용으로 사용하고 학생 신원이나 권한으로 사용하지 않는다.
 
 - 응시자: Google Identity Services의 인증을 서버에서 검증한 계정만 입장한다.
 - 관리자: 기존 `EXAM_OWNER_ADMIN_ID`와 일치하는 관리자 한 명이 비밀번호·OTP를 완료해야 한다. Google 로그인으로 관리자 권한을 얻을 수 없다.
@@ -31,9 +33,9 @@
 2. 클라이언트 만들기에서 **웹 애플리케이션**을 선택한다.
 3. **승인된 JavaScript 원본**에 아래 주소를 등록한다. `/exam/` 경로나 마지막 슬래시는 붙이지 않는다. 로그인 버튼이 이 출처에서 동작하므로 학습 홈페이지의 GitHub Pages 주소를 대신 입력하지 않는다.
 
-   `https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site`
+   `https://materials-exam-live-bh02.elatedbroth4.chatgpt.site`
 
-4. [관리자 연결 설정](https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site/exam/?view=admin&setup=google)에 기존 관리자 ID·비밀번호와 OTP로 들어가 `.apps.googleusercontent.com`으로 끝나는 **클라이언트 ID**만 저장한다. 최초 관리자 로그인에는 무료 OTP 앱 등록이 필요하다.
+4. [관리자 연결 설정](https://materials-exam-live-bh02.elatedbroth4.chatgpt.site/exam/?view=admin&setup=google)에 기존 관리자 ID·비밀번호와 OTP로 들어가 `.apps.googleusercontent.com`으로 끝나는 **클라이언트 ID**만 저장한다. 최초 관리자 로그인에는 무료 OTP 앱 등록이 필요하다.
 5. 응시자 로그인에서 실제 Google 계정으로 확인한다. Google 앱이 테스트 상태라면 등록된 테스트 사용자만 인증할 수 있으므로 일반 응시자용 사용 가능 상태도 Google Cloud에서 확인한다.
 
 Google 비밀번호·클라이언트 비밀키는 입력하거나 전달하지 않는다. 실제 Google 계정 성공은 ID 설정 후 따로 검증해야 한다. 자동 검사는 로컬 합성 SDK와 서명된 fixture 토큰을 사용하며 배포 서버에는 테스트 제공자·서명 키·토큰 발급 경로를 넣지 않는다.

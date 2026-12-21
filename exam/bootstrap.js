@@ -3,7 +3,7 @@ const pagesOrigin='https://byeongho02-dev.github.io';
 const pagesPath='/functional-materials/exam';
 const onPages=location.origin===pagesOrigin&&(location.pathname===pagesPath||location.pathname.startsWith(pagesPath+'/'));
 if(onPages){
-  const target=new URL('/exam/','https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site');
+  const target=new URL('/exam/','https://materials-exam-live-bh02.elatedbroth4.chatgpt.site');
   const query=new URL(location.href).searchParams,view=query.get('view');
   target.searchParams.set('view',['student','admin','professor','google'].includes(view)?view:'student');
   if(query.get('setup')==='google')target.searchParams.set('setup','google');
