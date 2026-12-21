@@ -19,6 +19,19 @@ test('home keeps exactly six themes and opens the exam entrance at upper left',a
   const a=await link.boundingBox(),b=await page.locator('#themeGrid').boundingBox();expect(a.y).toBeLessThan(b.y);expect(a.x).toBeLessThan(200);
   await link.click();await expect(page.locator('#loginView')).toBeVisible();await noOverflow(page);
 });
+test('GitHub Pages opens the existing exam server without requesting an unavailable Pages API',async({page})=>{
+  const pages='https://byeongho02-dev.github.io/functional-materials',host='https://materials-six-themes-review-bh02.elatedbroth4.chatgpt.site';let pagesApiCalls=0;
+  await page.route('https://byeongho02-dev.github.io/**',async route=>{
+    const pathname=new URL(route.request().url()).pathname;
+    if(pathname.startsWith('/api/exam'))pagesApiCalls++;
+    const path=pathname.startsWith('/functional-materials/')?pathname.slice('/functional-materials'.length):pathname;
+    const response=await page.request.get('http://127.0.0.1:4182'+path);await route.fulfill({response});
+  });
+  await page.route(host+'/**',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="ko"><title>시험 서버 연결 확인</title><h1>소유자 전용 시험 서버</h1></html>'}));
+  await page.goto(pages+'/index.html#learning');await page.getByRole('link',{name:'시험 보기',exact:true}).click();await expect(page).toHaveURL(host+'/exam/?view=student');
+  await page.goto(pages+'/exam/?view=admin&setup=google&redirect=https://example.test');await expect(page).toHaveURL(host+'/exam/?view=admin&setup=google');
+  expect(pagesApiCalls).toBe(0);
+});
 test('login handles wrong password, toggle, keyboard and real student session',async({page})=>{
   await page.goto('/exam/');await page.locator('#loginId').fill(student.id);await page.getByLabel('비밀번호',{exact:true}).fill('wrong');
   await page.getByRole('button',{name:'비밀번호 표시'}).click();await expect(page.locator('#loginPassword')).toHaveAttribute('type','text');

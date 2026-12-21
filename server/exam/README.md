@@ -6,7 +6,7 @@
 
 > 현재 입구는 **응시자 학번/ID·개인 비밀번호**, **관리자 비밀번호·OTP 2단계 인증**이다. 학번·이름만으로의 입장과 검토용 자동 가입은 폐기했다. 조작법은 [ACCOUNT-IDENTITY.md](../../docs/exam/ACCOUNT-IDENTITY.md), 보안 범위는 [SECURITY.md](../../docs/exam/SECURITY.md)를 따른다.
 
-GitHub Pages의 학습 자료를 보존하면서 별도 시험 화면과 실제 인증·채점을 추가한 검토 구현이다. **이 브랜치는 main 병합이나 GitHub Pages 배포를 수행하지 않는다.**
+GitHub Pages의 학습 자료를 보존하면서 별도 시험 화면과 실제 인증·채점을 추가한 구현이다. 사용자의 배포 승인에 따라 검수 후 main에 반영한다. Pages의 시험 입구는 기존 소유자 전용 시험 서버로 연결하며, 서버의 공개 범위와 Google 설정은 별도로 유지한다. 범위와 검증은 [DEPLOYMENT.md](../../docs/exam/DEPLOYMENT.md)를 따른다.
 
 최신 시험 입장·문제 적용은 [EXAM-ENTRY-QUESTIONS.md](../../docs/exam/EXAM-ENTRY-QUESTIONS.md)를 따른다. 안내 화면의 단원별 수량과 난이도는 서버의 실제 활성 문제은행 요약이다. 개인 미리보기에서 응시를 마쳤을 때는 주 버튼으로 새 검토 시험을 시작하고, 진행 중에는 이어하기/명시적 초기화를 구분한다. 실제 비공개 v2 문항 데이터와 개인 Site의 데이터 마이그레이션은 공개 저장소에 포함하지 않는다.
 

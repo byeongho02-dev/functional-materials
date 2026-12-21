@@ -18,7 +18,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 export function publicPath(path) {
   if (path.split('/').some(part => part.startsWith('.')) || path.includes('\\')) return false;
   if (/^\/(?:assets|vendor|learning-shared|learning-scenes|learning-electromagnetic|learning-hydrogen|learning-mof|data)\//.test(path)) return Boolean(types[extname(path)]);
-  if (/^\/exam\/(?:index\.html|app\.js|guard\.js|roster\.js|google-signin\.js|styles\.css|entry\.css)$/.test(path)) return true;
+  if (/^\/exam\/(?:index\.html|bootstrap\.js|app\.js|guard\.js|roster\.js|google-signin\.js|styles\.css|entry\.css)$/.test(path)) return true;
   return /^\/(?:index|ale(?:-v092-fab|-v092-fab-preview)?|learning-(?:lecture[123]|hcp))\.html$/.test(path) || /^\/(?:app|sim-model|chamber-view|surface-v041)\.js$/.test(path) || path === '/styles.css';
 }
 export function createExamServer(db, options = {}) {
