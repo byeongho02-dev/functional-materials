@@ -1,0 +1,121 @@
+{
+  "runtime_commit": "35b80fc6180c8103ced496aa346c4f4349908594",
+  "checked_at": "2026-12-21T03:57:53Z",
+  "unit_and_service": {
+    "command": "npm run test:exam",
+    "passed": 82,
+    "failed": 0
+  },
+  "existing_exam_browser": {
+    "command": "npm run test:exam:browser",
+    "passed": 24,
+    "failed": 0
+  },
+  "google_owner_mobile_browser": {
+    "command": "npm run test:exam:google",
+    "engines": [
+      "Chromium",
+      "WebKit"
+    ],
+    "passed": 30,
+    "failed": 0,
+    "identity_provider": "signed local fixtures; no real Google account"
+  },
+  "compiled_backend": {
+    "compiledWorker": true,
+    "anonymousLoginStatus": true,
+    "noReviewAccountSeed": true,
+    "noChatGPTIdentityRequiredByApplication": true,
+    "googlePendingFailsClosed": true,
+    "studentPasswordsBlocked": true,
+    "otherAdministratorBlocked": true,
+    "ownerMfaRequired": true,
+    "oneAttemptAcrossSessions": true,
+    "directRestartBlocked": true,
+    "concurrentRetakeApprovalsAddOne": true,
+    "legacySnapshotPreserved": true,
+    "bankVersion": "concept-preview-2",
+    "questions": 15,
+    "grade": {
+      "correct": 12,
+      "incorrect": 1,
+      "unanswered": 2,
+      "score": 80
+    },
+    "fixedGoogleJwksRequests": 1,
+    "syntheticGoogleOnly": true,
+    "realGoogleAccountVerified": false
+  },
+  "compiled_gateway": {
+    "compiledGateway": true,
+    "compiledPrivateBackend": true,
+    "assetsExact": 10,
+    "nativeGatewayHasNoStorage": true,
+    "noPrivateDataFiles": true,
+    "anonymousLoginPublic": true,
+    "googlePendingFailsClosed": true,
+    "anonymousProtectedApiDenied": true,
+    "reviewRestartOff": true,
+    "publicOriginCsrfEnforced": true,
+    "privateFileRequests404": true,
+    "applicationIdentityNotGrantedByTransport": true,
+    "realGoogleAccountVerified": false,
+    "calls": 4
+  },
+  "live_anonymous_http": [
+    {
+      "path": "/exam/",
+      "status": 200
+    },
+    {
+      "path": "/api/exam/session",
+      "status": 200,
+      "auth_mode": "google",
+      "review": false,
+      "restart": false,
+      "google_configured": false
+    },
+    {
+      "path": "/api/exam/overview",
+      "status": 401
+    },
+    {
+      "path": "/api/exam/admin/questions",
+      "status": 401
+    }
+  ],
+  "hosting": {
+    "public_gateway_access": "public",
+    "private_backend_access": "owner-only",
+    "public_gateway_storage_bindings": 0,
+    "backend_users_preserved": 3,
+    "backend_attempts_preserved": 4,
+    "applied_migrations_changed": false,
+    "password_hashes_changed": false,
+    "secrets_in_public_source": false
+  },
+  "ci": [
+    {
+      "id": 50724050369,
+      "name": "Validate static site",
+      "conclusion": "success"
+    },
+    {
+      "id": 50724050390,
+      "name": "Validate exam module",
+      "conclusion": "success"
+    }
+  ],
+  "visual_review": {
+    "native_platform_desktop_screenshot": "reviewed",
+    "width": 1200,
+    "pending_google_setup_displayed": true,
+    "hosted_interactive_browser_qa": "not available: managed desktop controller absent",
+    "mobile": "repository Chromium/WebKit tests; no physical device"
+  },
+  "remaining": [
+    "Owner must register a real Google OAuth web client for the new public origin and save the client ID in the existing owner-MFA setup screen.",
+    "Live Google account login must be checked after configuration.",
+    "Owner must enroll their own OTP authenticator; no factor was enrolled on their behalf."
+  ]
+}
