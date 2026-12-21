@@ -1,0 +1,241 @@
+{
+  "runtime_commit": "56e4b7ebd33866c30b0626f660227d8e2bd23bc1",
+  "question_pool": {
+    "version": "concept-pool-3",
+    "questionCount": 105,
+    "originalQuestionsPreserved": 15,
+    "newQuestions": 90,
+    "beginner": 70,
+    "intermediate": 35,
+    "originalSha256": "b1ce6898d4976d147d5711e436f8951e43de0a2e4142a74af158967d16be939b",
+    "sha256": "5a71c7cedfdba0c48eda66460a3a23a11957ad13125c2f0dfd39f3069b6ade98",
+    "bytes": 188241,
+    "themes": [
+      {
+        "id": "fundamentals",
+        "name": "재료과학 기초와 금속재료",
+        "total": 18,
+        "beginner": 13,
+        "intermediate": 5
+      },
+      {
+        "id": "biomaterials",
+        "name": "생체재료",
+        "total": 17,
+        "beginner": 11,
+        "intermediate": 6
+      },
+      {
+        "id": "sma",
+        "name": "형상기억합금",
+        "total": 17,
+        "beginner": 12,
+        "intermediate": 5
+      },
+      {
+        "id": "hydrogen",
+        "name": "수소저장합금",
+        "total": 18,
+        "beginner": 11,
+        "intermediate": 7
+      },
+      {
+        "id": "nano",
+        "name": "전자기 기능성 재료",
+        "total": 18,
+        "beginner": 12,
+        "intermediate": 6
+      },
+      {
+        "id": "mof",
+        "name": "MOF · 금속–유기 골격체",
+        "total": 17,
+        "beginner": 11,
+        "intermediate": 6
+      }
+    ],
+    "authoredFromExistingLessons": true,
+    "newPerformanceNumbersIntroduced": false,
+    "privateQuestionBank": true
+  },
+  "unit_tests": {
+    "passed": 96,
+    "failed": 0
+  },
+  "ci_browser_tests": {
+    "existing": 24,
+    "google": 30,
+    "registration": 8,
+    "random_pool": 6,
+    "mobile": 16,
+    "total": 84,
+    "failed": 0
+  },
+  "ci": [
+    {
+      "id": 50843782003,
+      "name": "Validate static site",
+      "conclusion": "success"
+    },
+    {
+      "id": 50843781925,
+      "name": "Validate exam module",
+      "conclusion": "success"
+    }
+  ],
+  "compiled_workers": {
+    "compiledGateway": true,
+    "compiledPrivateBackend": true,
+    "assetsExact": 10,
+    "questionPoolSize": 105,
+    "newQuestions": 90,
+    "oldQuestionsUnchanged": 15,
+    "levelCounts": {
+      "beginner": 70,
+      "intermediate": 35
+    },
+    "actualConsecutiveDrawsChecked": 100,
+    "actualLegacyV1V2ExclusionsChecked": true,
+    "questionsPerExam": 15,
+    "levelsPerExam": {
+      "beginner": 10,
+      "intermediate": 5
+    },
+    "themesPerExam": 6,
+    "themeQuestionRange": [
+      2,
+      3
+    ],
+    "unlimitedAfterZeroAllowance": true,
+    "completedAttemptsBeforeRelogin": 6,
+    "resumeDoesNotRedraw": true,
+    "consecutiveSetsDisjoint": true,
+    "firstSavedResultUnchanged": true,
+    "firstGrade": {
+      "correct": 12,
+      "incorrect": 1,
+      "unanswered": 2,
+      "score": 80
+    },
+    "legacyActiveExamResumes": true,
+    "oldBankRowUnchanged": true,
+    "legacyPasswordsBlocked": true,
+    "ownerMfaRequired": true,
+    "poolNotInPublicAssets": true,
+    "oldMigrationFilesChanged": 0,
+    "productionAccountsCreated": 0,
+    "productionAttemptsCreated": 0,
+    "privateBankSha256": "5a71c7cedfdba0c48eda66460a3a23a11957ad13125c2f0dfd39f3069b6ade98"
+  },
+  "actual_question_browser": {
+    "results": [
+      {
+        "browser": "desktop-chromium",
+        "actualPoolReviewQuestions": 105,
+        "actualChoices": 420,
+        "actualExplanations": 105,
+        "reviewWidths": [
+          1440,
+          768,
+          390,
+          320
+        ],
+        "noHorizontalOverflow": true,
+        "studentExamQuestions": 15,
+        "studentFeedbackQuestions": 15,
+        "repeatEnabled": true,
+        "pageErrors": 0,
+        "productionDataWritten": false
+      },
+      {
+        "browser": "mobile-webkit",
+        "actualPoolReviewQuestions": 105,
+        "actualChoices": 420,
+        "actualExplanations": 105,
+        "reviewWidths": [
+          1440,
+          768,
+          390,
+          320
+        ],
+        "noHorizontalOverflow": true,
+        "studentExamQuestions": 15,
+        "studentFeedbackQuestions": 15,
+        "repeatEnabled": true,
+        "pageErrors": 0,
+        "productionDataWritten": false
+      }
+    ],
+    "ephemeralDatabase": true
+  },
+  "live": {
+    "checkedAt": "2026-12-21T16:27:10.980235+00:00",
+    "results": [
+      {
+        "path": "/exam/index.html",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "sourceBytesExact": true
+      },
+      {
+        "path": "/exam/app.js",
+        "status": 200,
+        "contentType": "text/javascript; charset=utf-8",
+        "sourceBytesExact": true
+      },
+      {
+        "path": "/api/exam/session",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "authMode": "accounts",
+        "registrationOpen": true,
+        "unlimited": true,
+        "review": false,
+        "reviewRestart": false,
+        "anonymous": true
+      },
+      {
+        "path": "/api/exam/overview",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "path": "/api/exam/admin/questions",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "path": "/worker/private-question-pool-v3.json",
+        "status": 404,
+        "contentType": "text/plain;charset=UTF-8"
+      }
+    ],
+    "productionAccountsCreated": 0,
+    "productionAttemptsCreated": 0,
+    "productionBankContentWrittenByRequests": false
+  },
+  "preservation": {
+    "users": 4,
+    "attempts": 5,
+    "historical_db_banks": 2,
+    "visible_rows_and_hashes_unchanged": true,
+    "bank_snapshot_projection": "Native table reader truncates large bank JSON; complete immutability is covered by source/unit/compiled checks.",
+    "old_sql_files_unchanged": 7,
+    "new_schema_migrations": 0,
+    "password_parameters_changed": false,
+    "owner_mfa_changed": false,
+    "backend_audience": "owner-only",
+    "public_gateway_has_question_bank": false,
+    "native_environment_revisions": {
+      "backend": 3,
+      "gateway": 1
+    }
+  },
+  "test_environment_note": "The private WebKit content probe did not navigate on local port 4190. The same fixture was served on the existing test HTTP port 4188 and both engines passed, without TLS bypass, browser policy changes or application changes.",
+  "remaining": [
+    "Names and academic IDs remain self-entered, not school identity verification.",
+    "Older questions may return after later attempts because the pool is finite.",
+    "Instructor/item-difficulty validation and physical handset testing have not been performed.",
+    "PR27 is the source review; no main merge was performed for this change."
+  ]
+}
