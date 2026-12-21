@@ -2,6 +2,9 @@
 
 사용자가 별도 Google Cloud 설정 안내 대신 이 화면에서 등록하고 바로 응시하도록 요청했다. [SELF-REGISTRATION.md](SELF-REGISTRATION.md)를 현재 기준으로 한다. 이름·학번/응시자 ID·개인 비밀번호 가입, 즉시 앱 세션, 기존 계정 로그인, 기존 답안·점수와 계정당 1회·관리자 OTP 승인을 유지한다. 기존 검토용 비밀번호·이전 세션은 자동 재활성화하지 않는다. Google 전용 구현과 테스트는 보존하며 직접 가입에는 Google 클라이언트 ID가 필요 없다. main 병합 재시도는 하지 않는다.
 
+
+반영 완료: 실행 `c0d8b82`, 비공개 채점 Site v26(`fc0e8c7`), 공개 입구 v2(`b2b40f3`) 게시 성공. 실제 응답에서 `authMode:accounts`, `registration.open:true`, `review:false`, `restart:false`와 화면 자산 일치를 확인했다. 새 컬럼은 적용됐으며 기존 3계정·4응시와 비밀번호 해시·이전 SQL 6개를 보존했다. 운영 DB에 QA 가입/응시를 생성하지 않았다. 서버 89/89, CI 브라우저 78/78(기존 24·Google 30·가입 8·모바일 16) 통과. `SELF-REGISTRATION-VALIDATION.json`을 따른다. main 병합/기존 홈페이지 시험 버튼 변경은 여전히 승인 대기다.
+
 # 이전 작업 — 응시자 공개 입장과 운영 전환
 
 사용자가 일반 응시자 접근·Google 연결·검토 재시작 세 항목의 수정을 요청했다. [STUDENT-ACCESS.md](STUDENT-ACCESS.md)에 따라 운영 Worker를 Google 필수·본인 관리자+OTP·기본 1회·관리자 승인 재응시로 고정하고, 검증된 Worker 게시 후 새 공개 입구를 연결한다. 기존 채점 Site는 소유자 전용을 유지하고, 공개 입구에 비공개 SQL·문항·DB를 복사하지 않는다. 실제 Google 클라이언트 ID는 운영자 발급·등록이 남아 있으며 임의 ID나 체험 비밀번호로 대체하지 않는다. 기존 계정·결과·적용 SQL과 학습 자료는 보존한다. 아래는 이전 배포 단계의 기록이다.

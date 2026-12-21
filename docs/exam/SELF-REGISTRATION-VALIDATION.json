@@ -1,0 +1,161 @@
+{
+  "runtime_commit": "c0d8b82cf382657e98497ae88397dce09f408b2f",
+  "public_source_commit": "b2b40f3c48f6776b4cad3dfd518f2b7f3be28318",
+  "backend_source_commit": "fc0e8c748819b1aa1b2d7cbad2903de0f57c723d",
+  "unit_service": {
+    "passed": 89,
+    "failed": 0
+  },
+  "browser": {
+    "existing_exam": 24,
+    "google_regression": 30,
+    "new_registration": 8,
+    "mobile_regression": 16,
+    "total_ci_passed": 78,
+    "failed": 0,
+    "engines": [
+      "Chromium",
+      "WebKit"
+    ],
+    "physical_device": false
+  },
+  "github_ci": [
+    {
+      "id": 50827435049,
+      "name": "Validate static site",
+      "conclusion": "success"
+    },
+    {
+      "id": 50827435138,
+      "name": "Validate exam module",
+      "conclusion": "success"
+    }
+  ],
+  "compiled_workers": {
+    "compiledPublicGateway": true,
+    "compiledPrivateBackend": true,
+    "assetsExact": 10,
+    "noGoogleRequired": true,
+    "registeredStudentOnly": true,
+    "roleClassAllowanceSpoofingRejected": true,
+    "legacyPasswordsRemainBlocked": true,
+    "existingPasswordsPreserved": true,
+    "passwordIterationPolicyUnchanged": true,
+    "actualQuestionBank": "concept-preview-2",
+    "questions": 15,
+    "grade": {
+      "correct": 12,
+      "incorrect": 1,
+      "unanswered": 2,
+      "score": 80
+    },
+    "duplicateIdsRejected": true,
+    "ownerMfaRequired": true,
+    "oneRetakePerApproval": true,
+    "oneAttemptAcrossLogins": true,
+    "savedResultsPreserved": true,
+    "otherStudentResultDenied": true,
+    "oldMigrationSqlUnchanged": 6,
+    "publicSourceContainsPrivateData": false,
+    "productionAccountsCreatedByTests": 0
+  },
+  "live": {
+    "results": [
+      {
+        "path": "/exam/index.html",
+        "status": 200,
+        "type": "text/html; charset=utf-8",
+        "sourceBytesExact": true
+      },
+      {
+        "path": "/exam/app.js",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "sourceBytesExact": true
+      },
+      {
+        "path": "/api/exam/session",
+        "status": 200,
+        "type": "application/json; charset=utf-8",
+        "authMode": "accounts",
+        "registration": {
+          "open": true,
+          "registeredAccountsOnly": true
+        },
+        "review": false,
+        "googleConfigured": false,
+        "anonymous": true,
+        "restart": false
+      },
+      {
+        "path": "/api/exam/overview",
+        "status": 401,
+        "type": "application/json; charset=utf-8",
+        "code": "AUTH_REQUIRED"
+      },
+      {
+        "path": "/api/exam/admin/questions",
+        "status": 401,
+        "type": "application/json; charset=utf-8",
+        "code": "AUTH_REQUIRED"
+      },
+      {
+        "path": "/api/exam/register",
+        "status": 400,
+        "type": "application/json; charset=utf-8",
+        "code": "REGISTRATION"
+      },
+      {
+        "path": "/api/exam/login",
+        "status": 401,
+        "type": "application/json; charset=utf-8",
+        "code": "LOGIN"
+      }
+    ],
+    "productionAccountsCreated": 0,
+    "productionAttemptsCreated": 0,
+    "nativePasswordPathWorking": true,
+    "realHostedRegistrationNotSubmitted": true
+  },
+  "data_preservation": {
+    "existing_users": 3,
+    "existing_attempts": 4,
+    "old_account_fields_and_hashes_unchanged": true,
+    "old_attempt_fields_unchanged": true,
+    "existing_bank_snapshots": "D1 row view truncates these values; preserved in source and migration/unit/compiled checks",
+    "old_user_registration_markers": null,
+    "old_sql_files_unchanged": 6,
+    "old_migration_journal_entries_unchanged": 6,
+    "new_nullable_column": true,
+    "private_backend_owner_only": true,
+    "public_gateway_database_bindings": 0,
+    "native_secret_revisions": {
+      "backend": 3,
+      "gateway": 1
+    },
+    "owner_mfa_enrolled_by_tests": false
+  },
+  "visual_checks": {
+    "mobile_registration_screenshot_reviewed": true,
+    "horizontal_overflow": false,
+    "widths": [
+      320,
+      390,
+      740,
+      768,
+      1440
+    ],
+    "large_font": "125%",
+    "hosted_interactive_browser": "unavailable managed desktop controller; repository browsers and compiled Worker used"
+  },
+  "resolved_test_findings": [
+    "The rate-budget fixture now uses its controlled clock consistently, without changing the production rate limit.",
+    "Canonical case-insensitive IDs are tested with uppercase expected IDs.",
+    "The Google reload test acknowledges the actual departure-warning dialog before continuing; enforcement is unchanged."
+  ],
+  "remaining": [
+    "Self-entered name and academic ID are not school identity verification.",
+    "The current production database was not populated with automated signup or exam accounts.",
+    "GitHub main merge is pending explicit approval; no merge retry was made."
+  ]
+}
