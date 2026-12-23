@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-literature-candidates",
+  "referenceId": "kang2025",
+  "doi": "10.5757/asct.2025.34.3.115",
+  "title": "Atomic Layer Etching of SiO2 Utilizing a Radical Generation Module with C4H2F6 Gas",
+  "authors": [
+    "Eunchong Kang",
+    "Hongjun Kim",
+    "Min Koo",
+    "Kyongnam Kim"
+  ],
+  "runtimeConnected": false,
+  "predictionEnabled": false,
+  "recipes": [
+    {
+      "id": "kang2025-fig4-deposition-time",
+      "referenceId": "kang2025",
+      "material": "SiO2",
+      "gasChemistry": [
+        "C4H2F6 (isomer unspecified)",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4",
+        "table": null,
+        "page": 117
+      },
+      "processVariant": "full-cycle",
+      "conditions": [
+        {
+          "quantity": "source_power",
+          "value": 40,
+          "unit": "W",
+          "stage": "adsorption",
+          "channel": "radical module",
+          "sourceLocation": "Methods p.116"
+        },
+        {
+          "quantity": "C4H2F6_pressure",
+          "value": 2,
+          "unit": "mTorr",
+          "stage": "adsorption",
+          "channel": null,
+          "sourceLocation": "Methods p.116"
+        },
+        {
+          "quantity": "Ar_pressure",
+          "value": 3,
+          "unit": "mTorr",
+          "stage": "adsorption",
+          "channel": null,
+          "sourceLocation": "Methods p.116"
+        },
+        {
+          "quantity": "purge_time",
+          "value": 10,
+          "unit": "s",
+          "stage": "purge-1",
+          "channel": null,
+          "sourceLocation": "Methods p.116"
+        },
+        {
+          "quantity": "source_power",
+          "value": 300,
+          "unit": "W",
+          "stage": "activation",
+          "channel": "main",
+          "sourceLocation": "Methods p.116"
+        },
+        {
+          "quantity": "bias_voltage",
+          "value": 21,
+          "unit": "V",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "Methods p.116; paper symbol P_bias has voltage unit"
+        },
+        {
+          "quantity": "activation_time",
+          "value": 20,
+          "unit": "s",
+          "stage": "activation",
+          "channel": null,
+          "sourceLocation": "Methods p.116"
+        },
+        {
+          "quantity": "pump_time",
+          "value": 10,
+          "unit": "s",
+          "stage": "purge-2",
+          "channel": null,
+          "sourceLocation": "Methods p.116"
+        },
+        {
+          "quantity": "cycle_count",
+          "value": 30,
+          "unit": "cycle",
+          "stage": "full-cycle",
+          "channel": null,
+          "sourceLocation": "Results p.117"
+        },
+        {
+          "quantity": "substrate_temperature",
+          "value": 20,
+          "unit": "°C",
+          "stage": "all",
+          "channel": null,
+          "sourceLocation": "Methods p.115"
+        },
+        {
+          "quantity": "wall_gas_temperature",
+          "value": 60,
+          "unit": "°C",
+          "stage": "all",
+          "channel": null,
+          "sourceLocation": "Methods p.115"
+        }
+      ],
+      "unknownConditions": {
+        "radicalFlux": null,
+        "ionFlux": null,
+        "ionFluence": null,
+        "initialSurfaceCoverage": null,
+        "measurementUncertaintyDefinition": null,
+        "gasFlowSccm": null,
+        "biasPowerW": null,
+        "meanIonEnergyEv": null,
+        "numericalIEDF": null,
+        "pulseRepetitionFrequencyHz": null,
+        "gasIsomer": null,
+        "gasCAS": null,
+        "residualPolymerThicknessNm": null
+      },
+      "notes": [
+        "C4H2F6 isomer/CAS not specified. The 2 and 3 mTorr values are pressures, not flow rates. EPC is reported for a 30-cycle process."
+      ]
+    },
+    {
+      "id": "kang2025-fig5-xps",
+      "referenceId": "kang2025",
+      "material": "SiO2",
+      "gasChemistry": [
+        "C4H2F6 (isomer unspecified)",
+        "Ar"
+      ],
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 117
+      },
+      "processVariant": "surface-analysis",
+      "conditions": [],
+      "unknownConditions": {
+        "radicalFlux": null,
+        "ionFlux": null,
+        "ionFluence": null,
+        "initialSurfaceCoverage": null,
+        "measurementUncertaintyDefinition": null,
+        "gasFlowSccm": null,
+        "biasPowerW": null,
+        "meanIonEnergyEv": null,
+        "numericalIEDF": null,
+        "pulseRepetitionFrequencyHz": null,
+        "gasIsomer": null,
+        "gasCAS": null,
+        "residualPolymerThicknessNm": null
+      },
+      "notes": [
+        "Surface analysis before exposure and after radical exposure/ALE at 5–20 s. No measured polymer nm, calibrated coverage or XPS depth attenuation model is provided. Do not assign Fig.4 numeric EPC rows as XPS thickness measurements."
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "kang2025-fig4-t5",
+      "referenceId": "kang2025",
+      "material": "SiO2",
+      "gasChemistry": [
+        "C4H2F6 (isomer unspecified)",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4",
+        "table": null,
+        "page": 117
+      },
+      "recipeId": "kang2025-fig4-deposition-time",
+      "independentVariable": {
+        "quantity": "adsorption_deposition_time",
+        "value": 5,
+        "unit": "s"
+      },
+      "quantity": "epc",
+      "measuredValue": 4.24,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5757/asct.2025.34.3.115",
+        "sourceURL": "https://pdf.medrang.co.kr/ASCT/2025/034/ASCT034-03-115.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "kang2025-fig4-t5",
+        "splitGroupId": "kang2025",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "restricted-review-needed",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "scope": "Reported numeric facts and own summaries only. No graph digitization/redrawn figures. Permission for model/dataset reuse needs review; not inferred from open access.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Numeric value directly printed in p.117 Results for this time; not digitized and not a model output."
+      ]
+    },
+    {
+      "id": "kang2025-fig4-t10",
+      "referenceId": "kang2025",
+      "material": "SiO2",
+      "gasChemistry": [
+        "C4H2F6 (isomer unspecified)",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4",
+        "table": null,
+        "page": 117
+      },
+      "recipeId": "kang2025-fig4-deposition-time",
+      "independentVariable": {
+        "quantity": "adsorption_deposition_time",
+        "value": 10,
+        "unit": "s"
+      },
+      "quantity": "epc",
+      "measuredValue": 5.46,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5757/asct.2025.34.3.115",
+        "sourceURL": "https://pdf.medrang.co.kr/ASCT/2025/034/ASCT034-03-115.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "kang2025-fig4-t10",
+        "splitGroupId": "kang2025",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "restricted-review-needed",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "scope": "Reported numeric facts and own summaries only. No graph digitization/redrawn figures. Permission for model/dataset reuse needs review; not inferred from open access.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Numeric value directly printed in p.117 Results for this time; not digitized and not a model output."
+      ]
+    },
+    {
+      "id": "kang2025-fig4-t15",
+      "referenceId": "kang2025",
+      "material": "SiO2",
+      "gasChemistry": [
+        "C4H2F6 (isomer unspecified)",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4",
+        "table": null,
+        "page": 117
+      },
+      "recipeId": "kang2025-fig4-deposition-time",
+      "independentVariable": {
+        "quantity": "adsorption_deposition_time",
+        "value": 15,
+        "unit": "s"
+      },
+      "quantity": "epc",
+      "measuredValue": 6.86,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5757/asct.2025.34.3.115",
+        "sourceURL": "https://pdf.medrang.co.kr/ASCT/2025/034/ASCT034-03-115.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "kang2025-fig4-t15",
+        "splitGroupId": "kang2025",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "restricted-review-needed",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "scope": "Reported numeric facts and own summaries only. No graph digitization/redrawn figures. Permission for model/dataset reuse needs review; not inferred from open access.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Numeric value directly printed in p.117 Results for this time; not digitized and not a model output."
+      ]
+    },
+    {
+      "id": "kang2025-fig4-t20",
+      "referenceId": "kang2025",
+      "material": "SiO2",
+      "gasChemistry": [
+        "C4H2F6 (isomer unspecified)",
+        "Ar"
+      ],
+      "location": {
+        "figure": "4",
+        "table": null,
+        "page": 117
+      },
+      "recipeId": "kang2025-fig4-deposition-time",
+      "independentVariable": {
+        "quantity": "adsorption_deposition_time",
+        "value": 20,
+        "unit": "s"
+      },
+      "quantity": "epc",
+      "measuredValue": 7.69,
+      "extractedValue": null,
+      "derivedValue": null,
+      "unit": "Å/cycle",
+      "measurementUncertainty": null,
+      "extractionMethod": "manual transcription of article text",
+      "dataProvenance": {
+        "kind": "Article-reported value",
+        "evidenceOrigin": "published experiment",
+        "doi": "10.5757/asct.2025.34.3.115",
+        "sourceURL": "https://pdf.medrang.co.kr/ASCT/2025/034/ASCT034-03-115.pdf",
+        "sourceVersion": "reviewed public version; see source-review.json",
+        "approximate": true,
+        "observationGroupId": "kang2025-fig4-t20",
+        "splitGroupId": "kang2025",
+        "parentRecordIds": []
+      },
+      "calibrationEligibility": {
+        "eligible": false,
+        "target": "quantitative physical-model parameter identification",
+        "reasonCodes": [
+          "NO_IDENTIFIED_PHYSICAL_COEFFICIENT",
+          "MISSING_FLUX_OR_FLUENCE",
+          "UNKNOWN_MEASUREMENT_UNCERTAINTY"
+        ]
+      },
+      "validationEligibility": {
+        "eligible": false,
+        "target": "independent physical-model prediction validation",
+        "reasonCodes": [
+          "NO_HELD_OUT_ASSIGNMENT",
+          "UNKNOWN_RAW_EXPERIMENT_IDS",
+          "INCOMPLETE_CONDITION_MATCH"
+        ]
+      },
+      "dataReusePermission": {
+        "status": "restricted-review-needed",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "scope": "Reported numeric facts and own summaries only. No graph digitization/redrawn figures. Permission for model/dataset reuse needs review; not inferred from open access.",
+        "originalFiguresRedistributed": false
+      },
+      "datasetAssignment": null,
+      "allowedUse": "Recipe-aware literature comparison / readiness assessment; not an active prediction/calibration dataset",
+      "notes": [
+        "Numeric value directly printed in p.117 Results for this time; not digitized and not a model output."
+      ]
+    }
+  ],
+  "qualitativeObservations": [
+    {
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 117
+      },
+      "observation": "With longer adsorption/deposition, post-process surface C and F increase and O/Si decreases. At 0 s the paper reports no detected F, not a numerical zero concentration with known detection limit."
+    },
+    {
+      "location": {
+        "figure": "5",
+        "table": null,
+        "page": 117
+      },
+      "observation": "Residual C/F is evidence of surface fluorocarbon species, not a calibrated residual-polymer thickness or unique surface coverage."
+    },
+    {
+      "location": {
+        "figure": "4",
+        "table": null,
+        "page": 117
+      },
+      "observation": "EPC keeps increasing over 5–20 s. These points do not establish a self-limiting Langmuir coverage plateau or transferable Si/Cl2 k_ads."
+    },
+    {
+      "location": {
+        "figure": "3",
+        "page": 116,
+        "table": null
+      },
+      "observation": "The body gives Ar-only about 0.7 Å/cycle and cyclic 4.24, while its stated difference is 3.74. No synergy is calculated without matched raw half-cycle data and clarification."
+    }
+  ],
+  "missingData": [
+    "C4H2F6 isomer/CAS and gas purity, absolute radical/ion flux and fluence, gas flows",
+    "Calibrated FC deposited/residual thickness, per-cycle memory states, XPS raw spectra/atomic ratios with sensitivity factors and uncertainty",
+    "Matched Si3N4/mask measurements and detection limits for selectivity; repeat/run IDs and data reuse scope"
+  ],
+  "rawExperimentalDatasets": 0
+}

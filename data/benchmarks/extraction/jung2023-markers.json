@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "jung2023",
+  "doi": "10.3390/ma16103611",
+  "pdfURL": "https://mdpi-res.com/d_attachment/materials/materials-16-03611/article_deploy/materials-16-03611.pdf",
+  "pdfSHA256": "093716e9dc77079aa2a313c7c141dcfeecac29276b08b6028dbfda60d652b2c0",
+  "attribution": "Junho Jung and Kyongnam Kim, Materials 16 (2023) 3611, Figures 3, 5, 6, CC BY 4.0. Coordinates transcribed from the original embedded images; no figure image is redistributed.",
+  "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+  "method": "Manual reading of marker centers and labelled linear-axis anchors in original embedded rasters, nearest whole pixel. Affine coordinate conversion only; no curve fitting, smoothing, interpolation or reaction model.",
+  "measurementUncertainty": null,
+  "errorBars": "Visible, but their statistical definition and numerical values are not reported in the captions. Error bars are not converted into measurement uncertainty.",
+  "series": [
+    {
+      "id": "jung2023-fig3-sputter",
+      "figure": "3",
+      "page": 5,
+      "pdfImageXref": 147,
+      "imageSHA256": "3c28e35c99ef74ff436de15ef06ae792e9de79bddf3534a2ed92924e3b65c05b",
+      "dimensions": [1301, 1108],
+      "x": {"quantity": "bias_voltage", "unit": "V", "anchors": [[389, 0], [896, 25]], "decimals": 1},
+      "y": {"quantity": "sputtering_per_cycle", "unit": "nm/cycle", "anchors": [[972, 0], [484, 0.12]], "decimals": 3},
+      "points": [[673, 867], [775, 741], [815, 672], [896, 488]],
+      "excluded": "Near-zero markers at 0 V and about 7 V intersect the bottom axis. They are not registered as exact zero etch measurements. The paper labels this sputtering per cycle; the complete adsorption protocol is not independently specified for this sweep. It is not a full ALE energy-yield curve."
+    },
+    {
+      "id": "jung2023-fig5-time",
+      "figure": "5",
+      "page": 6,
+      "pdfImageXref": 204,
+      "imageSHA256": "a9a4200761a31e0d1764dafabf9f8ee69ab0d7a778171f09ce99e6189a11adae",
+      "dimensions": [885, 812],
+      "x": {"quantity": "adsorption_time", "unit": "s", "anchors": [[183, 0], [783, 30]], "decimals": 0},
+      "y": {"quantity": "epc", "unit": "nm/cycle", "anchors": [[693, 0], [40, 0.2]], "decimals": 3},
+      "points": [[243, 356], [283, 288], [383, 290], [583, 305], [783, 324]],
+      "excluded": "The 0 s marker is clipped by the bottom axis. The text's approximate plateau value is not substituted for individual plotted points."
+    },
+    {
+      "id": "jung2023-fig6-depth",
+      "figure": "6",
+      "page": 7,
+      "pdfImageXref": 237,
+      "imageSHA256": "bc8dd9b9ab892fbb0d98df12c76874b8cae2c5eac0657c896097a63ee37fa6cc",
+      "dimensions": [645, 529],
+      "x": {"quantity": "cycle_count", "unit": "cycle", "anchors": [[108, 0], [511, 40]], "decimals": 0},
+      "y": {"quantity": "cumulative_etch_depth", "unit": "nm", "anchors": [[415, 0], [16, 5]], "decimals": 2},
+      "points": [[208, 329], [309, 234], [410, 142], [511, 53]],
+      "excluded": "The origin is a baseline, not an additional independently measured EPC. Depth and EPC from this figure are correlated, not separate validation samples."
+    },
+    {
+      "id": "jung2023-fig6-epc",
+      "figure": "6",
+      "page": 7,
+      "pdfImageXref": 237,
+      "imageSHA256": "bc8dd9b9ab892fbb0d98df12c76874b8cae2c5eac0657c896097a63ee37fa6cc",
+      "dimensions": [645, 529],
+      "x": {"quantity": "cycle_count", "unit": "cycle", "anchors": [[108, 0], [511, 40]], "decimals": 0},
+      "y": {"quantity": "epc", "unit": "Å/cycle", "anchors": [[455, 0], [16, 2]], "decimals": 2},
+      "points": [[208, 218], [309, 196], [410, 200], [511, 207]],
+      "excluded": "Blue markers use the RIGHT axis in Å/cycle, not the left nm axis. Values are not an instantaneous per-cycle etch history."
+    }
+  ]
+}
